@@ -7,17 +7,17 @@ A niche product catalog that AI agents query directly instead of browsing the we
 
 ## Use it in Claude
 
-The catalog is a read-only MCP connector. Its URL is **`https://<your-service>.onrender.com/mcp`**. *Not deployed yet: replace this with the real URL after the Render deploy in section 4.*
+The catalog is a read-only MCP connector. Its URL is **`https://ski-catalog.onrender.com/mcp`** (live on Render's free plan since Dec 16, 2026; the first request after 15 idle minutes can take up to a minute while it wakes up). Open **https://ski-catalog.onrender.com** in a browser for the landing page.
 
 - **Claude (web or desktop), Pro or Max plans:** Customize > Connectors > "+ Add" > "Add custom connector", then paste the URL including `/mcp`.
 - **Team or Enterprise plans:** an owner adds it under Organization settings > Connectors.
-- **Claude Code:** `claude mcp add --transport http ski-catalog https://<your-service>.onrender.com/mcp`
+- **Claude Code:** `claude mcp add --transport http ski-catalog https://ski-catalog.onrender.com/mcp`
 
 Then ask, for example: "Find me used all-mountain skis around 160cm." Claude searches the catalog and links the real listings it finds. The catalog holds 27 real listings from evo.com and SidelineSwap, collected on Dec 16–17, 2026; some may have sold since, so check the original page.
 
 **Someone new starts at the server's address.** Opening it in a browser (without `/mcp`) shows a landing page that says what the catalog is, gives the connector address with a copy button, the steps for Claude, Claude Code and other MCP apps, three example requests, and what is in the catalog now. Each example is checked by a test to find at least one real listing, so the page never promises what the catalog does not have.
 
-![The landing page a new user sees at the server's address](docs/images/landing_page.jpg)
+![The live landing page at https://ski-catalog.onrender.com, on a narrow screen](docs/images/landing_page.jpg)
 
 ## Contents
 
@@ -100,7 +100,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
 | Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. |
-| Tests | `tests/` | 107 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Tests | `tests/` | 108 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -117,7 +117,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 107 tests
+.venv/bin/python -m pytest                 # 108 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -164,11 +164,11 @@ The repository includes a `Dockerfile` and a Render Blueprint (`render.yaml`). T
    git push -u origin main
    ```
 2. **Create the service on Render.** Sign up at render.com with your GitHub account, then go to Dashboard > New > Blueprint, pick the repository and click Apply. Render reads `render.yaml`: a free Docker web service named `ski-catalog`, health check `/health`, `RATE_LIMIT=60`, and `CLIENT_IP_HEADER=cf-connecting-ip`.
-3. **Wait for the deploy to go live,** then open `https://<your-service>.onrender.com/health`. It should show `{"status":"ok","listings":27,"in_stock":27}`.
+3. **Wait for the deploy to go live,** then open `https://ski-catalog.onrender.com/health`. It should show `{"status":"ok","listings":27,"in_stock":27}`.
 4. **Test the public URL:**
    ```bash
-   npx @modelcontextprotocol/inspector --cli https://<your-service>.onrender.com/mcp --transport http --method tools/list
-   claude mcp add --transport http ski-catalog https://<your-service>.onrender.com/mcp
+   npx @modelcontextprotocol/inspector --cli https://ski-catalog.onrender.com/mcp --transport http --method tools/list
+   claude mcp add --transport http ski-catalog https://ski-catalog.onrender.com/mcp
    ```
 5. **Put the URL in "Use it in Claude"** at the top of this README.
 
@@ -206,7 +206,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 107 of 107 pass |
+| Automated tests | 108 of 108 pass |
 
 **What the SidelineSwap test showed.** Its 15 errors share the same few causes that evo showed before Phase 1:
 - **Condition (8/13):** SidelineSwap's own "New" field isn't read, because there is no SidelineSwap adapter yet. Each source needs its own adapter.
@@ -218,7 +218,7 @@ Under the project's evaluation rule these are not fixed against this set. It is 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **30.75 hours are logged so far**, with 14.25 to go. How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **31.25 hours are logged so far**, with 13.75 to go. How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -250,7 +250,8 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-16 | Claude Code session, Phases 2-3: remote MCP server over HTTP, rate limit, read-only checks, MCP Inspector test, Dockerfile and Render config | Implementation | 0.25 |
 | 2026-12-16 | Documented the prework (Lovable prototype, meetings with the co-builder), filled in this log, scheduled the next work sessions | Documentation, hour log and submission | 0.5 |
 | 2026-12-16 | Landing page for new users at the server address (connect steps, examples checked against real listings), walked through it as a newcomer in a browser; set up the Phase 4 agent-task sheet | Implementation | 0.25 |
-| | **Logged so far** | | **30.75** |
+| 2026-12-16 | Pushed to GitHub (private) and deployed on Render; tested the public connector and landing page from outside; fixed the connector address being cut off on phones | Implementation | 0.5 |
+| | **Logged so far** | | **31.25** |
 
 **Plan vs logged**
 
@@ -258,10 +259,10 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 |---|---|---|
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 7 |
-| Implementation | 20 | 5.5 |
+| Implementation | 20 | 6 |
 | Testing, evaluation and iteration | 10 | 4.25 |
 | Documentation, hour log and submission | 5 | 1.5 |
-| **Total** | **45** | **30.75** |
+| **Total** | **45** | **31.25** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
@@ -328,7 +329,7 @@ ski-agent-catalog/
 │   ├── label_test_set.py   terminal labelling helper
 │   ├── agent_tasks.md      Phase 4 sheet: buyer requests with vs without the connector
 │   └── eval_report.md      latest results
-├── tests/                  107 automated tests
+├── tests/                  108 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled

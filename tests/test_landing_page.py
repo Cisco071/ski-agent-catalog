@@ -86,3 +86,11 @@ def test_every_example_on_the_page_finds_a_real_listing(real_catalog, prompt, fi
 ])
 def test_collection_dates_read_naturally(lo, hi, expected):
     assert server.date_range(lo, hi) == expected
+
+
+def test_connector_address_and_command_wrap_on_narrow_screens():
+    # On a phone the address and the Claude Code command were cut off and scrolled sideways,
+    # so a newcomer could copy half an address.
+    css = server._PAGE_CSS.replace(" ", "")
+    assert ".urlcode{" in css and "word-break:break-all" in css.split(".urlcode{", 1)[1].split("}", 1)[0]
+    assert "white-space:pre-wrap" in css.split("pre{", 1)[1].split("}", 1)[0]
