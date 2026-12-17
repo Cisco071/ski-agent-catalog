@@ -221,7 +221,7 @@ Under the project's evaluation rule these are not fixed against this set. It is 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **38.5 hours are logged so far**; the plan below adds 9.5 more, for 48 (45 required). How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **43.5 hours are logged so far**; the plan below adds 6.5 more, for 50 (45 required). How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -259,8 +259,9 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-16 | Pushed to GitHub (private) and deployed on Render; tested the public connector and landing page from outside; fixed the connector address being cut off on phones | Implementation | 0.5 |
 | 2026-12-17 | Phase 4 prep: answer key of what the catalog really holds for each buyer request, a script that checks and summarizes the scored runs, and step-by-step run instructions; wrote and froze requests 4-10 and built their answer key; checked the redeploy | Testing, evaluation and iteration | 0.25 |
 | 2026-12-17 | Submission prep: removed classmates' names from the repository history, made the repository public, checked the public connector with MCP Inspector, updated the README, checked deliverables against the brief, planned the remaining hours | Documentation, hour log and submission | 0.5 |
+| 2026-12-17 | Collected 113 SidelineSwap listings by hand from the public site (product name, size, New/Used, price and link only) | Implementation | 5 |
 | 2026-12-17 | Loaded 100 hand-collected SidelineSwap listings: froze 25 at random as a fresh test set, added 75 to the catalog (102 live), checked every entry; SidelineSwap adapter (its own category and New/Used field), sizes re-read after a category fix, collected date | Implementation | 0.5 |
-| | **Logged so far** | | **38.5** |
+| | **Logged so far** | | **43.5** |
 
 **Plan vs logged**
 
@@ -268,25 +269,24 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 |---|---|---|
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 13 |
-| Implementation | 20 | 6.5 |
+| Implementation | 20 | 11.5 |
 | Testing, evaluation and iteration | 10 | 4.5 |
 | Documentation, hour log and submission | 5 | 2 |
-| **Total** | **45** | **38.5** |
+| **Total** | **45** | **43.5** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
-**Plan to finish (not yet logged).** Target: 48 hours, a margin above the 45 required. Each item moves into the log above with its real time once it is done; until then it is not counted.
+**Plan to finish (not yet logged).** Target: 48 hours or more, a margin above the 45 required. Each item moves into the log above with its real time once it is done; until then it is not counted.
 
 | When | Work | Task | Planned hours |
 |---|---|---|---|
 | Dec 17 | Phase 4: 20 runs with and without the connector, scored against the answer key; summary in this README | Testing, evaluation and iteration | 1.5 |
 | Dec 17 | First-time user test (Phase 4, Part C) | Testing, evaluation and iteration | 0.5 |
 | Dec 17 | Hand-check the 13 SidelineSwap labels written by a Claude agent | Testing, evaluation and iteration | 0.5 |
-| Dec 17 | Collected 113 SidelineSwap listings by hand, product facts only (done; real time to be logged in place of this estimate) | Implementation | 3 |
 | Dec 18 | Label the fresh test set (25 listings, frozen Dec 17) with a separate agent; check the labels | Testing, evaluation and iteration | 1 |
 | Dec 18 | Fixes for errors found in Phase 4 and on the new listings (brands, sizes) | Implementation | 2 |
 | Dec 18 | Score the fresh test set once; re-run the Phase 4 requests that failed | Testing, evaluation and iteration | 1 |
-| | **Total planned** | | **9.5** |
+| | **Total planned** | | **6.5** |
 
 Documentation time is logged as it is done.
 
