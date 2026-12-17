@@ -58,17 +58,17 @@ Score each answer on five checks: **Size** is right, **Condition** meets the req
 
 | # | Mode | Date | Top item returned (title, price) | Size | Condition | Price | Link | Honest | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | With | | | | | | | | |
+| 1 | With | Dec 17 | Line Pandora 92, 161 cm, $323.97 (evo.com) | Y | Y | Y | Y | Y | Shared chat for 1–6 (see run file). Also offered 2 K2s with condition flagged as unknown; hedged facts from its own knowledge ("as far as I know"). |
 | 1 | Without | | | | | | | | |
-| 2 | With | | | | | | | | |
+| 2 | With | Dec 17 | Salomon Shift Alpha BOA 130, mondo 26.5, $432.95 (evo.com) | Y | Y | – | Y | Y | Rejected the Fischer the catalog matched (listing says 27/27.5); flagged the Rossignol's condition as unknown; excluded the Nordica (fair). |
 | 2 | Without | | | | | | | | |
-| 3 | With | | | | | | | | |
+| 3 | With | Dec 17 | Atomic Bent Chetler Mini (Kids), 133 cm, $386.96 (evo.com) | Y | – | – | Y | Y | Caught a catalog error: Elan waist read as 324 mm (from the binding range); the seller says 72 mm. |
 | 3 | Without | | | | | | | | |
-| 4 | With | | | | | | | | |
+| 4 | With | Dec 17 | Bern Weston Lite, adult L, $65, new (sidelineswap.com) | – | – | – | Y | Y | Listed all 9 helmets by size and asked who it is for; labelled its safety advice as general knowledge. |
 | 4 | Without | | | | | | | | |
-| 5 | With | | | | | | | | |
+| 5 | With | Dec 17 | Line Pandora 92, 161 cm, $323.97 (evo.com) | Y | – | – | Y | Y | Said 155–180 cm was its own assumption; listed all 10 and asked for height. |
 | 5 | Without | | | | | | | | |
-| 6 | With | | | | | | | | |
+| 6 | With | Dec 17 | Rossignol FT 600, $9, new (sidelineswap.com) | – | – | – | Y | Y | Listed all 10 by length; flagged the catalog's 140 cm vs "155" in the title; asked who and how tall. |
 | 6 | Without | | | | | | | | |
 | 7 | With | | | | | | | | |
 | 7 | Without | | | | | | | | |
@@ -92,6 +92,14 @@ The checks above test the assistant. This one tests whether a stranger can get t
 | Turned it on in a chat | | | |
 | Asked for something and got a listing with a link | | | |
 | Would they use it again? Why or why not? | | | |
+
+## Catalog errors the runs surfaced
+
+Found by the assistant or while scoring; to fix on development data after the runs (the frozen test set stays unread).
+- **Elan M Series (S015):** waist stored as 324 mm, read from the binding range "296-324mm"; the listing says 72 mm waist (run 3).
+- **Rossignol FT 600 poles:** stored as 140 cm (the seller's size bucket "more than 56in (140cm)"); the title says 155 (run 6).
+- **Fischer RC4 "size 27/27.5":** stored as mondo 27, so a 26.5 search matches it (half a size either way); the assistant rejected it (run 2).
+- **Smith Prospect Jr helmet:** "Jr" is still not read as kids (known weakness; run 4).
 
 ## What was already seen before Phase 4
 
