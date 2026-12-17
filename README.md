@@ -2,6 +2,7 @@
 
 **MBA 293 Applied Agentic AI Independent Study, Fall B 2026** (Oct 26 – Dec 18)
 Jose Francisco Martinez · Faculty sponsor: Prof. Alexandre Mas · 1 unit (45 hours)
+Code: https://github.com/Cisco071/ski-agent-catalog · Live connector: https://ski-catalog.onrender.com
 
 A niche product catalog that AI agents query directly instead of browsing the web, starting with secondhand ski gear. It turns messy free-text listings ("salomon qst 98 171 cm good condition") into structured, agent-readable records and exposes them to Claude through an MCP server.
 
@@ -110,7 +111,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 - *Traceability:* each record keeps the seller's original text, its missing fields and its source.
 - *Workflow design:* a cheap deterministic first pass, with seller follow-up for gaps, before any more expensive model call.
 
-**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap the same day (product name, size, condition, price and link only). No personal seller data is stored. The project was built with Claude as a coding assistant.
+**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap on Dec 16–17 (product name, size, condition, price and link only). No personal seller data is stored. The project was built with Claude as a coding assistant.
 
 ## 4. Run it
 
@@ -267,13 +268,7 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
-**Scheduled next** (Berkeley calendar, 10:00–11:30 am PT; hours are logged after each session):
-
-| Date | Session | Task |
-|---|---|---|
-| 2026-12-17 | Go live: push to GitHub, deploy on Render, try the connector in Claude | Implementation |
-| 2026-12-21 | Phase 4: write buyer tasks, run them with and without the connector, record results | Testing, evaluation and iteration |
-| 2026-12-22 | Phase 5 design: seller sign-in, SidelineSwap adapter and fresh test set, Spring 2027 plan | Research and project design |
+**After submission** (Dec 17, 2026, end of Fall B): the study continues in AI Entrepreneurship, Spring 2027, with the next steps in section 7.
 
 ## 7. Limitations and next steps
 
@@ -283,13 +278,16 @@ Problem definition took longer than planned because the idea was narrowed in sev
 - Skis listed "with bindings" but without the word "skis" can still be filed as bindings; "shell" in a boot name reads as outerwear; "Jr" is not read as kids.
 - Only evo has a source adapter; other sources' condition fields (such as SidelineSwap's New/Used) are not yet read.
 - The SidelineSwap labels were written by a Claude agent and are not yet checked by hand.
-- Mostly synthetic data plus 14 real listings; no photos, no live marketplace feed, no payments or seller identity yet.
-- The connector is ready to deploy to Render (`Dockerfile`, `render.yaml`) but not yet live, so other Claude users can't add it yet. The Docker image was not built locally (no Docker on the build machine); its steps were checked by running them in a clean folder.
-- The public catalog has only 27 real listings, collected on 2026-12-16, so items may have sold since; results tell Claude to confirm on the original page.
+- Only 27 real listings (14 from evo.com, 13 from SidelineSwap); the synthetic listings are used only for development and tests. No photos, no live marketplace feed, no payments or seller identity yet.
+- The connector runs on Render's free plan: it sleeps after 15 idle minutes, and the first request after that can take about a minute. Render builds the Docker image; it was never built locally (no Docker on the build machine).
+- The listings were collected on Dec 16–17, 2026, so items may have sold since; results tell Claude to confirm on the original page.
 
 **Next steps**
 
-The build brief for Claude Code (`docs/CLAUDE_CODE_BRIEF.md`, with project rules in `CLAUDE.md`) covers the next phases: fix the bugs found on real listings, add source adapters, serve the catalog as a hosted MCP connector that any Claude user can add by URL, and compare Claude's answers with and without the connector. Continuing in AI Entrepreneurship, Spring 2027:
+Phases 1–4 of the build brief for Claude Code (`docs/CLAUDE_CODE_BRIEF.md`, with project rules in `CLAUDE.md`) are done: fixes for the bugs found on real listings, source adapters, the hosted connector, and the with/without comparison. Continuing in AI Entrepreneurship, Spring 2027:
+
+- Phase 5 of the brief, design first: `create_listing` and `update_listing` tools for sellers, behind OAuth sign-in and kept apart from the public read-only tools.
+- A SidelineSwap adapter and fixes for the errors in section 5, scored on a fresh test set frozen before any fix.
 
 - Fill the catalog with a live feed from one or two niche secondhand marketplaces (Dec 1 interview).
 - Seller onboarding that asks the missing-field questions before a listing goes live, and seller-side agent tools so agents can list items as well as buy them (Dec 1 interview).
