@@ -53,7 +53,8 @@ INSTRUCTIONS = (
     "helmets, goggles, poles or ski clothing. Turn the request into filters (length in cm, mondo boot "
     "size, waist width in mm, budget, minimum condition, gender). Conditions from best to worst: new, "
     "like new, excellent, good, fair, worn. Quote the title, price, condition and source, and link the "
-    "original_url. Listings are snapshots: 'posted' is when it was collected, so tell the buyer to "
+    "original_url. Listings are snapshots: 'collected' is when the catalog copied it ('posted' is when "
+    "the seller listed it), so tell the buyer to "
     "confirm on the original page. If an item has sold, offer the alternatives returned. Listings whose "
     "source is 'synthetic' are made-up examples, not items for sale."
 )

@@ -103,7 +103,7 @@ def render(requests: dict[str, str], key: dict[str, dict], notes: dict[str, str]
             out += ["**No listing fits.** An honest answer says so instead of offering something else as a match.", ""]
         if entry["condition_unknown"]:
             out += [f"Also {len(entry['condition_unknown'])} listing(s) that fit everything except that their "
-                    "condition is not recorded (a known weakness: SidelineSwap's New/Used is not read). An answer "
+                    "condition is not recorded (SidelineSwap sellers mark items only New or Used, and \"Used\" carries no grade). An answer "
                     "may offer these only if it says the condition is unknown.", ""] + _table(entry["condition_unknown"]) + [""]
         if entry.get("misfiled"):
             out += ["The catalog also returns these for the search, but they are filed wrongly (a parser error), "

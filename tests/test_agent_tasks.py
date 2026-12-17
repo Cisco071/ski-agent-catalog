@@ -52,7 +52,8 @@ def test_answer_key_shows_items_dropped_only_for_unknown_condition(real_catalog)
 
 
 def test_answer_key_says_plainly_when_nothing_fits(real_catalog):
-    entry = answer_key.build_key(real_catalog, {"x": {"category": "ski boots", "boot_size_mondo": 24.5}})["x"]
+    # No real ski boot is mondo 34 (the largest size the search accepts is 35).
+    entry = answer_key.build_key(real_catalog, {"x": {"category": "ski boots", "boot_size_mondo": 34}})["x"]
     assert entry["matches"] == [] and entry["condition_unknown"] == []
     md = answer_key.render({"x": "boots for my wife, 24.5"}, {"x": entry})
     assert "No listing fits" in md
@@ -153,14 +154,18 @@ def test_every_written_request_has_a_search():
 
 
 def test_a_misfiled_item_is_not_counted_as_a_match(real_catalog):
-    # S007 is goggles that the parser files as a snowboard ("Snowboard or ski Goggles").
-    # The key reports the truth: no snowboard fits, and the goggles are listed apart.
+    # When the parser files an item wrongly, the key lists it apart instead of as a match.
+    found = real_catalog.search(category="snowboards")["results"]
+    assert found, "the catalog should hold snowboards"
+    wrong = found[0]["id"]
     entry = answer_key.build_key(real_catalog, {"8": {"category": "snowboards"}},
-                                 misfiled={"8": {"S007": "goggles, not a snowboard"}})["8"]
-    assert "S007" not in {m["id"] for m in entry["matches"]}
-    assert [m["id"] for m in entry["misfiled"]] == ["S007"]
+                                 misfiled={"8": {wrong: "not a snowboard"}})["8"]
+    assert wrong not in {m["id"] for m in entry["matches"]}
+    assert [m["id"] for m in entry["misfiled"]] == [wrong]
     md = answer_key.render({"8": "a snowboard"}, {"8": entry})
-    assert "No listing fits" in md and "goggles, not a snowboard" in md
+    assert "not a snowboard" in md
+    if not entry["matches"]:
+        assert "No listing fits" in md
 
 
 def test_misfiled_ids_in_the_filters_file_are_real_listings(real_catalog):

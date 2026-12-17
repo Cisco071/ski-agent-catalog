@@ -314,6 +314,8 @@ def enrich(raw: dict[str, Any]) -> dict[str, Any]:
         "target_country": "US",
         "location": raw.get("location"),
         "posted": raw.get("posted"),
+        # When the catalog copied the listing; older snapshots only have "posted", which was the collection date.
+        "collected": raw.get("collected") or raw.get("posted"),
         "original_url": raw.get("original_url"),
         "description": text,
         "url": f"/listing/{raw['id']}",
@@ -322,6 +324,10 @@ def enrich(raw: dict[str, Any]) -> dict[str, Any]:
     }
     # The source's own fields (such as a retailer's condition grade) beat the free-text guess.
     rec.update(adapt(raw))
+    if rec["category"] != category:
+        # The adapter corrected the category, so read the sizes again for the right kind of item.
+        category = rec["category"]
+        rec.update(_find_sizes(text, category))
     rec["age_group"] = "kids" if rec["gender"] == "kids" else "adult"
     rec["style"] = ski_style(rec["waist_mm"]) if category == "skis" else None
     title_bits = [brand, model,

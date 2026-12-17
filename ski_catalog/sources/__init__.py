@@ -5,10 +5,11 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from . import evo
+from . import evo, sidelineswap
 
 ADAPTERS: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {
     "evo.com": evo.adapt,
+    "sidelineswap.com": sidelineswap.adapt,
 }
 
 

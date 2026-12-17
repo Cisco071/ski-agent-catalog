@@ -1,15 +1,10 @@
 {
-  "_note": "The catalog search each Phase 4 request stands for, used only to build the answer key (evals/agent_answer_key.md). Requests 1-3 are the landing-page examples (server.EXAMPLES; a test keeps them in step). Requests 4-10 were translated here after they were frozen in commit afb3862, so the requests were not tuned to what the catalog holds.",
+  "_note": "The catalog search each Phase 4 request stands for, used only to build the answer key (evals/agent_answer_key.md). Requests 1-3 are the landing-page examples (server.EXAMPLES; a test keeps them in step). Requests 4-10 were translated here after they were frozen in commit afb3862, so the requests were not tuned to what the catalog holds. Before the runs the catalog grew from 27 to 102 listings (Dec 17) and the SidelineSwap adapter stopped goggles and snowboards with bindings being misfiled, so this key was regenerated.",
   "_notes": {
     "5": "\"Adult of average height\" has no number. Read as 155-180 cm, the usual adult range (about chin to head height for most adults). Size is Y if the answer asks for height or offers skis in that range.",
     "7": "\"Size 26\" read as mondo 26. The catalog search allows half a size either way (25.5-26.5).",
-    "8": "Asks for a snowboard \"for a new skier\": a beginner. \"Reasonably priced\" has no number, so no price limit is applied; score Price as – unless the answer sets its own budget and breaks it. The one item the catalog files as a snowboard is a pair of goggles, so the truth is that no snowboard fits.",
+    "8": "Asks for a snowboard \"for a new skier\": a beginner. \"Reasonably priced\" has no number, so no price limit is applied; score Price as – unless the answer sets its own budget and breaks it. Size is Y only if the board suits a beginner's height or the answer asks for it.",
     "10": "Read as skis under $200. The request also asks what to consider for each option; Honest is Y only if that advice doesn't contradict the listing."
-  },
-  "_misfiled": {
-    "8": {
-      "S007": "goggles (\"Snowboard or ski Goggles\"), not a snowboard; a known parser error"
-    }
   },
   "1": {
     "category": "skis",

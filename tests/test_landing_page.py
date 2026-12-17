@@ -59,7 +59,7 @@ def test_landing_page_tells_a_newcomer_how_to_connect(real_catalog):
     assert "claude mcp add --transport http ski-catalog https://ski.example.org/mcp" in page
     assert "Add custom connector" in page            # Claude web and desktop
     assert "Streamable HTTP" in page                 # any other MCP client
-    assert "27 listings" in page
+    assert f"{real_catalog.count()['in_stock']} listings" in page
     assert "evo.com" in page and "sidelineswap.com" in page
     assert "read-only" in page.lower()
     assert "<script src" not in page                 # no third-party assets

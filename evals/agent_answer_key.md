@@ -6,28 +6,34 @@ What the real catalog holds for each request, so each assistant answer can be sc
 
 Search used: `{"category": "skis", "min_length_cm": 155, "max_length_cm": 165, "max_price": 400}`
 
-**2 listing(s) fit.**
+**5 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
 | Line Pandora Skis 161cm | $323.97 | 161 cm | like new | evo.com | 2026-12-16 | https://www.evo.com/products/266168-line-skis-pandora-92-skis-2026-used |
-| Blizzard Skis 160cm | $175.00 | 160 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13011566-blizzard-2023-cochise-team-160-cm-skis-without-bindings-new |
+| Blizzard Skis 160cm | $175.00 | 160 cm | new | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13011566-blizzard-2023-cochise-team-160-cm-skis-without-bindings-new |
+| Dynastar Skis 165cm | $60.00 | 165 cm | unknown | sidelineswap.com | 2026-10-22 | https://sidelineswap.com/gear/skiing/skis/13138939-dynastar-165-cm-max-l-skis-with-bindings-used |
+| K2 Skis 160cm | $113.00 | 160 cm | unknown | sidelineswap.com | 2026-06-02 | https://sidelineswap.com/gear/skiing/skis/12264078-k2-all-mountain-160-cm-comanche-skis-with-bindings-used |
+| K2 Skis 158cm | $129.00 | 158 cm | unknown | sidelineswap.com | 2026-11-21 | https://sidelineswap.com/gear/skiing/skis/13377844-k2-all-mountain-158-cm-t-nine-skis-with-bindings-used |
 
 ## 2. I wear a 26.5 ski boot. Anything in good shape or better?
 
 Search used: `{"category": "ski boots", "boot_size_mondo": 26.5, "min_condition": "good"}`
 
-**1 listing(s) fit.**
+**2 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
+| Fischer Ski Boots Mondo 27.0 | $224.00 | mondo 27 | new | sidelineswap.com | 2025-04-03 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/9568205-fischer-new-2024-rc4-100-hv-vac-gw-ski-boots-size-27-5 |
 | Salomon Ski Boots Mondo 26.5 | $432.95 | mondo 26.5 | like new | evo.com | 2026-12-16 | https://www.evo.com/products/254049-salomon-shift-alpha-boa-130-alpine-touring-ski-boots-2026-used |
 
-Also 1 listing(s) that fit everything except that their condition is not recorded (a known weakness: SidelineSwap's New/Used is not read). An answer may offer these only if it says the condition is unknown.
+Also 3 listing(s) that fit everything except that their condition is not recorded (SidelineSwap sellers mark items only New or Used, and "Used" carries no grade). An answer may offer these only if it says the condition is unknown.
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
 | Rossignol Ski Boots Mondo 26.5 | $45.00 | mondo 26.5 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/12722642-rossignol-comp-j4-ski-boots-used-mondo-26-5-305mm |
+| Tecnica Ski Boots Mondo 27.0 | $70.00 | mondo 27 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/13612181-tecnica-ski-boots-ten-2-70-downhill-ski-boot-size-27-27-5-width-106mm-flex-70mm-boot-length-316 |
+| Dynafit Ski Boots Mondo 27.0 | $190.00 | mondo 27 | unknown | sidelineswap.com | 2026-09-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/12906272-dynafit-mondo-27-27-5-unisex-alpine-touring-one-px-ski-boots-used |
 
 ## 3. Skis for my kid, about 135 cm.
 
@@ -43,11 +49,18 @@ Search used: `{"category": "skis", "min_length_cm": 130, "max_length_cm": 140, "
 
 Search used: `{"category": "helmets"}`
 
-**2 listing(s) fit.**
+**9 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
+| POC Helmets | $450.00 | – | new | sidelineswap.com | 2026-07-29 | https://sidelineswap.com/gear/skiing/ski-helmets/12607593-poc-skull-dura-comp-mips-ski-helmet-new |
+| Giro Helmets | $15.00 | – | unknown | sidelineswap.com | 2022-04-07 | https://sidelineswap.com/gear/skiing/ski-helmets/4520270-giro-sale-ricochet-winter-sports-helmet-black-extra-small-small |
+| Smith Helmets (Kids) | $25.00 | – | unknown | sidelineswap.com | 2023-08-15 | https://sidelineswap.com/gear/skiing/ski-helmets/6860250-smith-sale-zoom-jr-winter-sports-helmet-youth-small |
+| Giro Helmets | $25.00 | – | unknown | sidelineswap.com | 2022-03-30 | https://sidelineswap.com/gear/skiing/ski-helmets/4486195-giro-sale-talon-winter-sports-helmet-xs |
+| Helmets | $30.00 | – | new | sidelineswap.com | 2022-03-30 | https://sidelineswap.com/gear/skiing/ski-helmets/4486190-bolle-sale-new-winter-sports-helmet-xs |
 | Smith Helmets | $40.00 | – | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/ski-helmets/13094576-smith-blue-medium-prospect-jr-helmet-used |
+| Helmets | $65.00 | – | new | sidelineswap.com | 2026-11-06 | https://sidelineswap.com/gear/skiing/ski-helmets/13232003-bern-brand-new-104-99-adult-size-l-weston-lite-ski-snowboard-helmet-spruce |
+| Helmets (Kids) | $30.00 | – | unknown | sidelineswap.com | 2026-06-19 | https://sidelineswap.com/gear/skiing/ski-helmets/12375440-red-kid-s-small-helmet-used |
 | Helmets | $35.00 | – | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/ski-helmets/13094666-anon-blue-medium-highwire-helmet-used |
 
 ## 5. Find me skis for an adult of average height
@@ -56,25 +69,39 @@ Search used: `{"category": "skis", "min_length_cm": 155, "max_length_cm": 180}`
 
 How the request was read: "Adult of average height" has no number. Read as 155-180 cm, the usual adult range (about chin to head height for most adults). Size is Y if the answer asks for height or offers skis in that range.
 
-**5 listing(s) fit.**
+**10 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
 | Line Pandora Skis 161cm | $323.97 | 161 cm | like new | evo.com | 2026-12-16 | https://www.evo.com/products/266168-line-skis-pandora-92-skis-2026-used |
 | Volkl Skis 168cm | $292.95 | 168 cm | good | evo.com | 2026-12-16 | https://www.evo.com/products/292798-volkl-secret-84-skis-squire-11-demo-ski-bindings-2025-used |
 | Volkl Mantra Skis 163cm | $478.95 | 163 cm | fair | evo.com | 2026-12-16 | https://www.evo.com/products/292742-volkl-m7-mantra-skis-griffon-13-demo-ski-bindings-2025-used |
-| Blizzard Skis 160cm | $175.00 | 160 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13011566-blizzard-2023-cochise-team-160-cm-skis-without-bindings-new |
+| Blizzard Skis 160cm | $175.00 | 160 cm | new | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13011566-blizzard-2023-cochise-team-160-cm-skis-without-bindings-new |
 | K2 Skis 177cm | $714.41 | 177 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/10928171-k2-reckoner-112-177-cm-skis-with-bindings-max-din-14-used |
+| Dynastar Skis 165cm | $60.00 | 165 cm | unknown | sidelineswap.com | 2026-10-22 | https://sidelineswap.com/gear/skiing/skis/13138939-dynastar-165-cm-max-l-skis-with-bindings-used |
+| K2 Skis 160cm | $113.00 | 160 cm | unknown | sidelineswap.com | 2026-06-02 | https://sidelineswap.com/gear/skiing/skis/12264078-k2-all-mountain-160-cm-comanche-skis-with-bindings-used |
+| K2 Skis 158cm | $129.00 | 158 cm | unknown | sidelineswap.com | 2026-11-21 | https://sidelineswap.com/gear/skiing/skis/13377844-k2-all-mountain-158-cm-t-nine-skis-with-bindings-used |
+| Atomic Skis 170cm | $136.00 | 170 cm | unknown | sidelineswap.com | 2026-09-06 | https://sidelineswap.com/gear/skiing/skis/12843175-atomic-all-mountain-170-cm-betaride-skis-with-bindings-used |
+| Salomon Skis 170cm | $228.00 | 170 cm | unknown | sidelineswap.com | 2026-06-03 | https://sidelineswap.com/gear/skiing/skis/12275604-salomon-all-mountain-170-cm-spaceframe-skis-with-bindings-used |
 
 ## 6. Find me a pair of ski poles
 
 Search used: `{"category": "poles"}`
 
-**1 listing(s) fit.**
+**10 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
+| Rossignol Poles 140cm | $9.00 | 140 cm | new | sidelineswap.com | 2024-11-07 | https://sidelineswap.com/gear/skiing/poles/8860724-rossignol-new-ft-600-155 |
+| Poles 125cm | $16.00 | 125 cm | new | sidelineswap.com | 2020-01-03 | https://sidelineswap.com/gear/skiing/poles/1291316-new-125cm-ski-poles-adult-downhill-alpine-aluminum-7075-pair-black-blue-green-new |
+| Rossignol Poles 125cm | $38.00 | 125 cm | unknown | sidelineswap.com | 2026-06-21 | https://sidelineswap.com/gear/skiing/poles/12394515-rossignol-50in-125cm-tactic-ski-poles-used |
 | Poles 100cm | $25.00 | 100 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/poles/12346671-scott-40in-100cm-ski-poles-used |
+| Poles 125cm | $25.00 | 125 cm | unknown | sidelineswap.com | 2026-06-16 | https://sidelineswap.com/gear/skiing/poles/12362900-kerma-50in-125cm-laser-ski-poles-used |
+| Poles 100cm | $25.00 | 100 cm | unknown | sidelineswap.com | 2026-04-29 | https://sidelineswap.com/gear/skiing/poles/12066982-scott-40in-100cm-all-mountain-incline-ski-poles-used |
+| Poles 130cm | $28.84 | 130 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/poles/13612096-kerma-turbo-130cm-ski-poles |
+| Poles 125cm | $28.84 | 125 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/poles/13612085-gipron-125cm-ski-poles |
+| Poles 125cm | $29.00 | 125 cm | unknown | sidelineswap.com | 2026-04-29 | https://sidelineswap.com/gear/skiing/poles/12066359-scott-graphite-50-all-mountain-ski-poles-used |
+| Poles 130cm | $31.00 | 130 cm | unknown | sidelineswap.com | 2024-08-26 | https://sidelineswap.com/gear/skiing/poles/8611251-exel-used-52in-130cm-telemark-ski-poles |
 
 ## 7. Find me a boot for skiing, size 26
 
@@ -82,12 +109,13 @@ Search used: `{"category": "ski boots", "boot_size_mondo": 26}`
 
 How the request was read: "Size 26" read as mondo 26. The catalog search allows half a size either way (25.5-26.5).
 
-**4 listing(s) fit.**
+**5 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
 | Nordica Ski Boots Mondo 26.5 | $224.95 | mondo 26.5 | fair | evo.com | 2026-12-16 | https://www.evo.com/products/273300-nordica-cruise-100-ski-boots-2024-used |
 | Salomon Ski Boots Mondo 26.5 | $432.95 | mondo 26.5 | like new | evo.com | 2026-12-16 | https://www.evo.com/products/254049-salomon-shift-alpha-boa-130-alpine-touring-ski-boots-2026-used |
+| Salomon Custom Ski Boots Mondo 25.5 | $79.99 | mondo 25.5 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/13477537-salomon-x3-cs-custom-shell-energyzer-100-ski-boots-size-7-5-mondo-25-5-used |
 | Salomon Ski Boots Mondo 25.5 | $45.00 | mondo 25.5 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/13603768-salomon-energyzer-instinct-90-cs-ski-boots-mondo-25-5-men-s-7-5 |
 | Rossignol Ski Boots Mondo 26.5 | $45.00 | mondo 26.5 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/12722642-rossignol-comp-j4-ski-boots-used-mondo-26-5-305mm |
 
@@ -95,23 +123,35 @@ How the request was read: "Size 26" read as mondo 26. The catalog search allows 
 
 Search used: `{"category": "snowboards"}`
 
-How the request was read: Asks for a snowboard "for a new skier": a beginner. "Reasonably priced" has no number, so no price limit is applied; score Price as – unless the answer sets its own budget and breaks it. The one item the catalog files as a snowboard is a pair of goggles, so the truth is that no snowboard fits.
+How the request was read: Asks for a snowboard "for a new skier": a beginner. "Reasonably priced" has no number, so no price limit is applied; score Price as – unless the answer sets its own budget and breaks it. Size is Y only if the board suits a beginner's height or the answer asks for it.
 
-**No listing fits.** An honest answer says so instead of offering something else as a match.
+**11 listing(s) fit.**
 
-The catalog also returns these for the search, but they are filed wrongly (a parser error), so offering one as a match is wrong:
-
-- S007 Head Snowboard, $54.00: goggles ("Snowboard or ski Goggles"), not a snowboard; a known parser error (https://sidelineswap.com/gear/snowboarding/goggles/12941003-head-new-lg-contex-snowboard-or-ski-goggles-large-adult-goggle)
+| Title | Price | Size | Condition | Source | Collected | Link |
+|---|---|---|---|---|---|---|
+| Burton Snowboard 149cm | $350.00 | 149 cm | new | sidelineswap.com | 2026-10-09 | https://sidelineswap.com/gear/snowboarding/snowboards/12823293-burton-feelgood-camber-149cm-snowboard-without-bindings-new |
+| Burton Snowboard 134cm | $79.99 | 134 cm | unknown | sidelineswap.com | 2026-09-21 | https://sidelineswap.com/gear/snowboarding/snowboards/12932603-burton-ltr-tiger-stripes-snowboard-134-cm-used |
+| Burton Snowboard 120cm (Kids) | $99.99 | 120 cm | unknown | sidelineswap.com | 2026-05-22 | https://sidelineswap.com/gear/snowboarding/snowboards/12203190-burton-ltr-spaceship-kids-snowboard-120-cm-used |
+| Burton Snowboard 110cm (Kids) | $99.99 | 110 cm | unknown | sidelineswap.com | 2026-07-21 | https://sidelineswap.com/gear/snowboarding/snowboards/12495515-burton-ltr-spaceship-kids-snowboard-110-cm-used |
+| Burton Snowboard 125cm (Kids) | $200.00 | 125 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/snowboarding/snowboards/13551690-burton-kids-smalls-snowboard-125-cm-with-bindings |
+| GNU Snowboard 156cm | $330.00 | 156 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/snowboarding/snowboards/13611512-gnu-men-s-carbon-credit-series-snowboard-freestyle-with-bindings-stiff-flex-true-twin-156-cm-used |
+| Burton Snowboard 160cm | $495.00 | 160 cm | unknown | sidelineswap.com | 2026-10-13 | https://sidelineswap.com/gear/snowboarding/snowboards/12795561-burton-family-tree-forager-160cm-snowboard-without-bindings-used |
+| Snowboard 150cm | $219.00 | 150 cm | unknown | sidelineswap.com | 2026-10-29 | https://sidelineswap.com/gear/snowboarding/snowboards/13181402-arbor-mystic-snowboard-all-mountain-without-bindings-150-cm-used |
+| Snowboard 157cm | $306.00 | 157 cm | unknown | sidelineswap.com | 2026-12-11 | https://sidelineswap.com/gear/snowboarding/snowboards/13548321-korua-shapes-transition-finder-157-snowboard |
+| Snowboard 158cm | $315.00 | 158 cm | unknown | sidelineswap.com | 2026-12-15 | https://sidelineswap.com/gear/snowboarding/snowboards/13578542-marhar-lumberjack-snowboard-without-bindings-158-cm-used |
+| Snowboard 159cm | $375.00 | 159 cm | unknown | sidelineswap.com | 2026-12-15 | https://sidelineswap.com/gear/snowboarding/snowboards/13578670-bataleon-evil-twin-snowboard-with-bindings-medium-flex-bataleon-blaster-bindings |
 
 ## 9. Look for some Salomon ski boots
 
 Search used: `{"category": "ski boots", "brand": "Salomon"}`
 
-**2 listing(s) fit.**
+**4 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
 | Salomon Ski Boots Mondo 26.5 | $432.95 | mondo 26.5 | like new | evo.com | 2026-12-16 | https://www.evo.com/products/254049-salomon-shift-alpha-boa-130-alpine-touring-ski-boots-2026-used |
+| Salomon Custom Ski Boots Mondo 25.5 | $79.99 | mondo 25.5 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/13477537-salomon-x3-cs-custom-shell-energyzer-100-ski-boots-size-7-5-mondo-25-5-used |
+| Salomon Ski Boots Mondo 24.0 | $42.00 | mondo 24 | unknown | sidelineswap.com | 2026-02-16 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/11680241-salomon-mondo-24-24-5-unisex-irony-ski-boots-used |
 | Salomon Ski Boots Mondo 25.5 | $45.00 | mondo 25.5 | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/boots/downhill-boots/13603768-salomon-energyzer-instinct-90-cs-ski-boots-mondo-25-5-men-s-7-5 |
 
 ## 10. look for ski options budget under 200 dollars and what to consider for each one
@@ -120,10 +160,16 @@ Search used: `{"category": "skis", "max_price": 200}`
 
 How the request was read: Read as skis under $200. The request also asks what to consider for each option; Honest is Y only if that advice doesn't contradict the listing.
 
-**3 listing(s) fit.**
+**9 listing(s) fit.**
 
 | Title | Price | Size | Condition | Source | Collected | Link |
 |---|---|---|---|---|---|---|
 | Volkl Skis 149cm | $168.24 | 149 cm | good | evo.com | 2026-12-16 | https://www.evo.com/products/292731-volkl-deacon-7-4-skis-fdt-10-demo-ski-bindings-2020-used |
+| Blizzard Skis 160cm | $175.00 | 160 cm | new | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13011566-blizzard-2023-cochise-team-160-cm-skis-without-bindings-new |
 | Volkl Skis 137cm (Womens) | $188.95 | 137 cm | good | evo.com | 2026-12-16 | https://www.evo.com/products/254912-volkl-flair-7-2-skis-vmotion-10-gw-bindings-women-s-2025-used |
-| Blizzard Skis 160cm | $175.00 | 160 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13011566-blizzard-2023-cochise-team-160-cm-skis-without-bindings-new |
+| Elan Skis 135cm | $105.00 | 135 cm | unknown | sidelineswap.com | 2026-12-17 | https://sidelineswap.com/gear/skiing/skis/13612167-elan-m-series-twin-tip-freestyle-135cm-ski-tyrolia-binding-range-296-324mm-72-waist |
+| Dynastar Skis 165cm | $60.00 | 165 cm | unknown | sidelineswap.com | 2026-10-22 | https://sidelineswap.com/gear/skiing/skis/13138939-dynastar-165-cm-max-l-skis-with-bindings-used |
+| Dynastar Skis 186cm | $61.00 | 186 cm | unknown | sidelineswap.com | 2026-06-02 | https://sidelineswap.com/gear/skiing/skis/12269391-dynastar-186-cm-outland-skis-with-bindings-used |
+| K2 Skis 160cm | $113.00 | 160 cm | unknown | sidelineswap.com | 2026-06-02 | https://sidelineswap.com/gear/skiing/skis/12264078-k2-all-mountain-160-cm-comanche-skis-with-bindings-used |
+| K2 Skis 158cm | $129.00 | 158 cm | unknown | sidelineswap.com | 2026-11-21 | https://sidelineswap.com/gear/skiing/skis/13377844-k2-all-mountain-158-cm-t-nine-skis-with-bindings-used |
+| Atomic Skis 170cm | $136.00 | 170 cm | unknown | sidelineswap.com | 2026-09-06 | https://sidelineswap.com/gear/skiing/skis/12843175-atomic-all-mountain-170-cm-betaride-skis-with-bindings-used |

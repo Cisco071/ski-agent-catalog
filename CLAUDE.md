@@ -27,7 +27,8 @@ python evals/run_evals.py        # regenerates evals/eval_report.md
 
 ## Known weaknesses (from the SidelineSwap test, evals/eval_report.md)
 
-- Only evo has a source adapter; SidelineSwap's New/Used condition is not read (condition 8/13).
+- evo and SidelineSwap have adapters. SidelineSwap's "Used" carries no grade, so most of its listings have no condition.
+- `data/real_*_sidelineswap2.json` (25 listings, frozen 2026-12-17) is the current test set: not yet labelled or scored, kept out of the catalog (`UNSCORED_TEST_SETS`). Do not open its listings; check it only with `evals/check_test_set.py sidelineswap2`.
 - Unknown brands are missed (Full Tilt, Scott, Obermeyer, Anon, Whitewood); a fixed brand list does not scale.
 - "Custom Shell" in a boot name is read as outerwear; "Snowboard or ski Goggles" is read as a snowboard.
 - "Jr" is not read as kids.

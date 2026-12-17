@@ -27,13 +27,19 @@ MAX_QUERY_CHARS = 200
 MAX_QUERY_TERMS = 20
 
 
+# Frozen test sets not yet scored (CLAUDE.md rule 1). Their listings stay out of the public catalog,
+# so nobody reads them through search results before the one scoring run. Remove a name once scored.
+UNSCORED_TEST_SETS = {"sidelineswap2"}
+
+
 def REAL_LISTING_FILES() -> list[Path]:
-    """Hand-collected real listing snapshots (data/real_listings_<source>.json)."""
-    return sorted((ROOT / "data").glob("real_listings_*.json"))
+    """Hand-collected real listing snapshots (data/real_listings_<source>.json), minus unscored test sets."""
+    held = {f"real_listings_{n}.json" for n in UNSCORED_TEST_SETS}
+    return sorted(p for p in (ROOT / "data").glob("real_listings_*.json") if p.name not in held)
 
 COLUMNS = ["id", "title", "brand", "model", "category", "condition", "gender", "age_group", "year",
            "length_cm", "waist_mm", "boot_size_mondo", "brake_width_mm", "style", "price", "currency", "availability",
-           "target_country", "location", "posted", "original_url", "description", "url",
+           "target_country", "location", "posted", "collected", "original_url", "description", "url",
            "category_page", "completeness", "source", "source_condition"]
 JSON_COLUMNS = ["missing_fields", "seller_prompts", "faqs"]
 
@@ -111,7 +117,7 @@ class Catalog:
             return dict(self.con.execute(
                 f"SELECT COALESCE({col}, 'other'), COUNT(*) FROM listings {live} "
                 f"GROUP BY 1 ORDER BY 2 DESC, 1").fetchall())
-        lo, hi = self.con.execute(f"SELECT MIN(posted), MAX(posted) FROM listings {live}").fetchone()
+        lo, hi = self.con.execute(f"SELECT MIN(collected), MAX(collected) FROM listings {live}").fetchone()
         return {"categories": counts("category"), "sources": counts("source"),
                 "collected_from": lo, "collected_to": hi}
 
@@ -122,7 +128,7 @@ class Catalog:
         if not full:
             d = {k: d[k] for k in ("id", "title", "price", "currency", "condition", "length_cm",
                                    "waist_mm", "boot_size_mondo", "brake_width_mm", "gender", "location", "availability",
-                                   "url", "category_page", "source", "original_url", "posted")}
+                                   "url", "category_page", "source", "original_url", "posted", "collected")}
         return {k: v for k, v in d.items() if v is not None}
 
     def search(self, query: str = "", category: str | None = None, brand: str | None = None,
@@ -188,8 +194,9 @@ class Catalog:
             rows = self.con.execute(sql, params + [limit]).fetchall()
         results = [self._row(r) for r in rows]
         return {"count": len(results), "results": results,
-                "note": ("Prices in USD. Each result names its source; 'posted' is when the listing was posted or "
-                         "collected, so confirm it is still available at original_url before buying.")}
+                "note": ("Prices in USD. Each result names its source; 'collected' is when the catalog copied the "
+                         "listing and 'posted' when the seller listed it, so confirm it is still available at "
+                         "original_url before buying.")}
 
     def get(self, listing_id: str) -> dict[str, Any]:
         row = self.con.execute("SELECT * FROM listings WHERE id = ?", [listing_id.upper()]).fetchone()
