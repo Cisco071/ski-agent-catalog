@@ -2,6 +2,19 @@
 
 A test set is frozen before any extraction rule is changed, and scored exactly once with the rules frozen (CLAUDE.md rule 1). The hashes below prove the files were not edited after freezing: check with `shasum -a 256 <file>`.
 
+## SidelineSwap 2 (fresh test set, frozen 2026-12-17, not yet scored)
+
+| File | Frozen | SHA-256 |
+|---|---|---|
+| `data/real_listings_sidelineswap2.json` (25 listings) | 2026-12-17, before any extraction change against the new listings | `d5985728755ba2800afb6a09659ab7e99dac5e719fbce3ae147b5f80cf2591ba` |
+| `data/real_gold_sidelineswap2.json` | not yet labelled | |
+
+**Where it came from.** On 2026-12-17 Francisco collected 113 SidelineSwap listings by hand (`sidelineswap_listings.json`, SHA-256 `b7e1c99d8eb494a5b8970e08dfbcea3f2f7eb1d0dcf2e81e7470f751eddcc804`, kept out of git). 13 were the existing S001–S013, unchanged. Of the 100 new ones (S014–S113), 25 were picked at random (`random.Random(20261217).sample` over the sorted ids) as this test set; the other 75 went into the public catalog as `data/real_listings_sidelineswap_dec17.json`. The split was done by script and printed only ids, so the session that changes the parser has not read these 25 listings.
+
+Test ids: S014 S018 S019 S020 S022 S024 S028 S036 S044 S046 S048 S050 S055 S056 S061 S062 S063 S064 S071 S077 S078 S082 S086 S098 S110.
+
+**Rules until it is scored.** The listings are kept out of the public catalog (`UNSCORED_TEST_SETS` in `ski_catalog/catalog.py`; a test checks none is served). Labels are written by a separate agent from the listing text only, with the same condition mapping as below. Check the files only with `python evals/check_test_set.py sidelineswap2`. Score once, with the rules frozen, then remove the name from `UNSCORED_TEST_SETS` so the 25 join the catalog.
+
 ## SidelineSwap (Phase 1 unseen test set)
 
 | File | Frozen | SHA-256 |
