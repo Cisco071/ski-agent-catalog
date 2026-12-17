@@ -184,6 +184,8 @@ The server works with the `mcp` Python SDK 2.x (`MCPServer`) and 1.x (`FastMCP`)
 - `search_catalog` for all-mountain skis of 150–170cm (waist 85–105mm) returns the evo listing Line Pandora 92, 161cm, $323.97, like new, with its link.
 - A bad filter (`min_condition=mint`) returns a tool error that lists the allowed values.
 
+**Checked again on the public URL** (MCP Inspector CLI, 2026-12-17) against `https://ski-catalog.onrender.com/mcp`: the same four read-only tools, and a search for 150–170 cm skis returns five real listings, led by the Line Pandora 161 cm, $323.97, from evo.com.
+
 Many real listings don't state a waist width, so a strict "all-mountain" filter finds few of them. A length-only search for 150–170cm returns five. `catalog.db` is no longer committed: it is built locally on first run and at deploy time.
 
 ## 5. Evaluation results
