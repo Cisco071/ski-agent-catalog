@@ -122,7 +122,7 @@ curl http://localhost:8000/health                   # {"status":"ok","listings":
 | `HOST`, `PORT` | `127.0.0.1`, `8000` | where it listens (`HOST=0.0.0.0` in a container) |
 | `CATALOG_DB` | `catalog.db` | catalog to open, read-only; in HTTP mode it must already exist |
 | `RATE_LIMIT` | `60` | requests per minute per client IP (`/health` is exempt) |
-| `TRUST_PROXY` | off | `1` takes the client IP from `X-Forwarded-For`; set it only behind the host's proxy |
+| `CLIENT_IP_HEADER` | none | header with the real client IP, set by a proxy that overwrites what the caller sends (Render: `cf-connecting-ip`). `X-Forwarded-For` is never trusted: callers can set its first entry. |
 | `ALLOWED_HOSTS` | none | optional comma-separated Host names to accept (DNS-rebinding protection) |
 
 The server works with the `mcp` Python SDK 2.x (`MCPServer`) and 1.x (`FastMCP`); it was tested with 2.3.0.

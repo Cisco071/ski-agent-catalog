@@ -12,7 +12,9 @@ Environment:
     HOST, PORT      where the HTTP server listens (default 127.0.0.1:8000; use HOST=0.0.0.0 in a container)
     CATALOG_DB      catalog database to open read-only (default catalog.db)
     RATE_LIMIT      requests per minute per client IP in HTTP mode (default 60)
-    TRUST_PROXY     1 to take the client IP from X-Forwarded-For (only behind a trusted proxy)
+    CLIENT_IP_HEADER  header holding the real client IP, set by a trusted proxy that overwrites
+                    any value the caller sends (on Render: cf-connecting-ip). Never X-Forwarded-For,
+                    whose first entry the caller controls.
     ALLOWED_HOSTS   optional comma-separated Host values to accept (DNS-rebinding protection)
 """
 from __future__ import annotations
@@ -119,15 +121,16 @@ async def health(request: Request) -> JSONResponse:
 class RateLimit:
     """Per-IP sliding-window rate limit for the HTTP server (pure ASGI, so lifespan passes through)."""
 
-    def __init__(self, app, per_minute: int = 60, trust_proxy: bool = False, exempt=("/health",)):
-        self.app, self.per_minute, self.trust_proxy, self.exempt = app, per_minute, trust_proxy, set(exempt)
+    def __init__(self, app, per_minute: int = 60, client_ip_header: str | None = None, exempt=("/health",)):
+        self.app, self.per_minute, self.exempt = app, per_minute, set(exempt)
+        self.header = client_ip_header.lower().encode("latin-1") if client_ip_header else None
         self.hits: dict[str, deque] = {}
 
     def _ip(self, scope) -> str:
-        if self.trust_proxy:
+        if self.header:
             for k, v in scope.get("headers", []):
-                if k == b"x-forwarded-for":
-                    return v.decode("latin-1").split(",")[0].strip()
+                if k == self.header and v.strip():
+                    return v.decode("latin-1").strip()[:64]
         client = scope.get("client")
         return client[0] if client else "unknown"
 
@@ -170,7 +173,7 @@ def http_app():
             mcp.settings.transport_security = security
         app = mcp.streamable_http_app()
     return RateLimit(app, per_minute=int(os.environ.get("RATE_LIMIT", "60")),
-                     trust_proxy=os.environ.get("TRUST_PROXY") == "1")
+                     client_ip_header=os.environ.get("CLIENT_IP_HEADER") or None)
 
 
 if __name__ == "__main__":

@@ -133,12 +133,20 @@ def test_rate_limit_per_ip(monkeypatch, tmp_path):
     assert _call(app, path="/health") == 200, "health checks are never limited"
 
 
-def test_rate_limit_uses_forwarded_ip_only_when_trusted(monkeypatch, tmp_path):
+def test_rate_limit_ignores_spoofable_x_forwarded_for(monkeypatch, tmp_path):
+    # Render's proxy appends to X-Forwarded-For, so its first entry is whatever the caller sent.
     srv = _load_server_module(monkeypatch, tmp_path)
-    fwd = [(b"x-forwarded-for", b"9.9.9.9, 10.0.0.1")]
-    trusted = srv.RateLimit(_ok_app, per_minute=1, trust_proxy=True)
-    assert [_call(trusted, headers=fwd) for _ in range(2)] == [200, 429]
-    assert _call(trusted, headers=[(b"x-forwarded-for", b"8.8.8.8")]) == 200
-    untrusted = srv.RateLimit(_ok_app, per_minute=1, trust_proxy=False)
-    assert _call(untrusted, headers=fwd) == 200
-    assert _call(untrusted, headers=[(b"x-forwarded-for", b"8.8.8.8")]) == 429, "spoofed header is ignored"
+    app = srv.RateLimit(_ok_app, per_minute=1, client_ip_header="cf-connecting-ip")
+    assert _call(app, headers=[(b"x-forwarded-for", b"1.1.1.1")]) == 200
+    assert _call(app, headers=[(b"x-forwarded-for", b"2.2.2.2")]) == 429, "a new spoofed XFF must not reset the limit"
+
+
+def test_rate_limit_uses_the_named_proxy_header(monkeypatch, tmp_path):
+    srv = _load_server_module(monkeypatch, tmp_path)
+    app = srv.RateLimit(_ok_app, per_minute=1, client_ip_header="cf-connecting-ip")
+    cf = lambda ip: [(b"cf-connecting-ip", ip)]
+    assert [_call(app, headers=cf(b"9.9.9.9")) for _ in range(2)] == [200, 429]
+    assert _call(app, headers=cf(b"8.8.8.8")) == 200, "each real client gets its own limit"
+    plain = srv.RateLimit(_ok_app, per_minute=1)
+    assert _call(plain, headers=cf(b"9.9.9.9")) == 200
+    assert _call(plain, headers=cf(b"8.8.8.8")) == 429, "without the setting, the header is ignored"
