@@ -67,11 +67,12 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 
 | Piece | File | What it does |
 |---|---|---|
-| Enrichment | `ski_catalog/enrich.py` | Extracts brand, model, category, length, waist width, boot size, condition, gender and year from free text; builds a title, FAQs and a stable category page; lists missing fields and questions for the seller. |
+| Enrichment | `ski_catalog/enrich.py` | Extracts brand, model, category, length, waist width, boot size, binding brake width, condition, gender and year from free text; builds a title, FAQs and a stable category page; lists missing fields and questions for the seller. |
+| Source adapters | `ski_catalog/sources/` | One small module per source maps that source's own fields to the catalog; `evo.py` reads evo's condition grades with evo's Gear Condition Guide. Listings from a source without an adapter use the free-text rules. Every record keeps its `source` (`evo.com`, `seller`, `synthetic`), shown in search results. |
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Its instructions tell Claude to turn a request into filters and quote price, condition and pickup location. |
-| Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. |
-| Tests | `tests/` | 10 automated tests, including one that starts the server over MCP the way Claude Desktop does. |
+| Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. |
+| Tests | `tests/` | 64 automated tests, including one that starts the server over MCP the way Claude Desktop does. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -81,15 +82,15 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 - *Traceability:* each record keeps the seller's original text, its missing fields and its source.
 - *Workflow design:* a cheap deterministic first pass, with seller follow-up for gaps, before any more expensive model call.
 
-**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16 (product name, size, condition grade, price and link only). No personal seller data is stored. The project was built with Claude as a coding assistant.
+**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap the same day (product name, size, condition, price and link only). No personal seller data is stored. The project was built with Claude as a coding assistant.
 
 ## 4. Run it
 
 ```bash
-pip install -r requirements.txt
-python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json
-python -m pytest                 # 10 tests
-python evals/run_evals.py        # writes evals/eval_report.md
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json
+.venv/bin/python -m pytest                 # 64 tests
+.venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
 **Connect it to Claude Desktop.** Add this to `claude_desktop_config.json` (Settings > Developer > Edit Config) with your own path, then restart Claude Desktop:
@@ -109,22 +110,34 @@ Then ask, for example: "Find me used all-mountain skis around 175cm under $400 n
 
 ## 5. Evaluation results
 
-On listings it had never seen, the catalog extracted 87% of fields correctly, and searches returned the right items with 89% precision and 76% recall. On 14 real listings from evo.com, scored with the rules unchanged, it got 80% of fields right. Full detail in `evals/eval_report.md`.
+**On 13 real SidelineSwap listings that the rules were never changed against, the catalog extracted 84% of fields correctly (76 of 91).** That is the honest number. The listings were frozen, hashed and labelled before any Phase 1 fix, and scored once with the rules committed (commit `eb8765a`). The labels were written by a separate Claude agent from the listing text, without seeing the parser, and have not yet been checked by hand (`docs/test_sets.md`). Full detail is in `evals/eval_report.md`.
 
-| Test | Result |
+Scores are reported by the role each set played:
+
+| Set | Role | Before Phase 1 | After Phase 1 |
+|---|---|---|---|
+| 13 real SidelineSwap listings | **Test**: frozen before the fixes, scored once | not collected | **76/91 (84%)** |
+| 14 real evo.com listings | Development: Phase 1 fixes were made against these | 78/98 (80%) | 98/98 (100%) |
+| 15 synthetic held-out listings | Held-out, but partly used to choose Phase 1 fixes | 91/105 (87%) | 96/105 (91%) |
+| 30 synthetic development listings | Development: rules written against these | 210/210 | 210/210 |
+
+The evo and development scores are optimistic by construction. The held-out score is no longer unseen: four brands and the snowboard-boots category that Phase 1 added first appeared as held-out errors.
+
+| Other tests | Result |
 |---|---|
-| Enrichment accuracy, 15 held-out listings (written after the rules were frozen) | 91 of 105 fields correct (87%) |
-| Enrichment accuracy, 14 real listings from evo.com (rules unchanged) | 78 of 98 fields correct (80%) |
-| Enrichment accuracy, 30 development listings (rules written against these, so optimistic) | 210 of 210 fields correct |
 | Search on held-out listings, 8 buyer requests | 89% precision, 76% recall |
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 10 of 10 pass |
+| Automated tests | 64 of 64 pass |
 
-Every missed search result traces back to an enrichment error. For example, two pairs of skis listed "with bindings" were filed as bindings, so a search for skis missed them.
+**What the SidelineSwap test showed.** Its 15 errors share the same few causes that evo showed before Phase 1:
+- **Condition (8/13):** SidelineSwap's own "New" field isn't read, because there is no SidelineSwap adapter yet. Each source needs its own adapter.
+- **Brand (8/13):** five brands aren't in the dictionary (Full Tilt, Scott, Obermeyer, Anon, Whitewood). A fixed brand list won't scale, which argues for asking sellers for the brand or a model fallback.
+- **Category (11/13):** "Custom Shell" ski boots are filed as outerwear, and "Snowboard or ski Goggles" as a snowboard.
+- **Gender (12/13):** "Jr" isn't read as kids.
 
-The real listings exposed a gap the synthetic ones could not: retailers grade condition on their own scale (evo: Premium, Standard Plus, Standard, Value), so condition was missed on all 14. Each source needs a small adapter that maps its fields to the catalog's; this is the first task in the build brief (`docs/CLAUDE_CODE_BRIEF.md`).
+Under the project's evaluation rule these are not fixed against this set. It is now development data, and the next fixes need a fresh test set.
 
 ## 6. Hours report
 
@@ -164,9 +177,10 @@ The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also 
 
 **Limitations**
 
-- Rule-based extraction misses brands and models it does not know (Faction, POC, Tyrolia, Arc'teryx in the held-out set) and slang conditions such as "beat up" or "ok condition".
-- Skis listed "with bindings" can be filed as bindings, and snowboard boots as snowboards.
-- Retailer condition grades (evo: Premium, Standard, Value) are not yet understood; "Ski Bindings" is misfiled as skis; the "W" suffix for women's models is missed.
+- Rule-based extraction misses brands it does not know (on the SidelineSwap test: Full Tilt, Scott, Obermeyer, Anon, Whitewood) and slang conditions such as "beat up" or "ok condition".
+- Skis listed "with bindings" but without the word "skis" can still be filed as bindings; "shell" in a boot name reads as outerwear; "Jr" is not read as kids.
+- Only evo has a source adapter; other sources' condition fields (such as SidelineSwap's New/Used) are not yet read.
+- The SidelineSwap labels were written by a Claude agent and are not yet checked by hand.
 - Mostly synthetic data plus 14 real listings; no photos, no live marketplace feed, no payments or seller identity yet.
 - Runs locally only; not yet hosted as a public connector that other Claude users can add.
 
@@ -192,20 +206,28 @@ ski-agent-catalog/
 ├── ski_catalog/
 │   ├── enrich.py           free text -> structured record
 │   ├── catalog.py          SQLite catalog, search, category pages
-│   └── build.py            python -m ski_catalog.build
+│   ├── build.py            python -m ski_catalog.build
+│   └── sources/            one adapter per source (evo.py)
 ├── data/
 │   ├── raw_listings.json       30 development listings (synthetic)
 │   ├── gold_labels.json        hand labels for them
 │   ├── heldout_listings.json   15 held-out listings (synthetic)
 │   ├── heldout_gold.json       hand labels for them
-│   ├── real_listings_evo.json  14 real listings from evo.com
-│   └── real_gold_evo.json      hand labels for them
+│   ├── real_listings_evo.json  14 real listings from evo.com (development)
+│   ├── real_gold_evo.json      hand labels for them
+│   ├── real_listings_sidelineswap.json  13 real listings from SidelineSwap (test, scored once)
+│   └── real_gold_sidelineswap.json      labels for them
 ├── evals/
 │   ├── buyer_queries.json  15 buyer requests
 │   ├── run_evals.py        evaluation script
+│   ├── test_set_scores.json  the one-time test-set score
+│   ├── check_test_set.py   validates a test set without showing it
+│   ├── label_test_set.py   terminal labelling helper
 │   └── eval_report.md      latest results
-├── tests/                  10 automated tests
+├── tests/                  64 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
+    ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled
+    ├── new_test_set.md         how to collect and label a new test set
     └── CLAUDE_CODE_BRIEF.md    build brief for the hosted connector
 ```

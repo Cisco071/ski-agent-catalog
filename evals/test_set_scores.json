@@ -1,0 +1,145 @@
+{
+  "name": "sidelineswap",
+  "listings": 13,
+  "right": 76,
+  "total": 91,
+  "per_field": {
+    "brand": [
+      8,
+      13
+    ],
+    "category": [
+      11,
+      13
+    ],
+    "length_cm": [
+      13,
+      13
+    ],
+    "boot_size_mondo": [
+      11,
+      13
+    ],
+    "waist_mm": [
+      13,
+      13
+    ],
+    "condition": [
+      8,
+      13
+    ],
+    "gender": [
+      12,
+      13
+    ]
+  },
+  "errors": [
+    [
+      "S003",
+      "category",
+      "outerwear",
+      "ski boots",
+      "Salomon X3-CS Custom Shell Energyzer 100 Ski Boots - Size 7.5 / Mondo 25.5 Used | Mondo 25 & 25.5 | Used"
+    ],
+    [
+      "S003",
+      "boot_size_mondo",
+      null,
+      25.5,
+      "Salomon X3-CS Custom Shell Energyzer 100 Ski Boots - Size 7.5 / Mondo 25.5 Used | Mondo 25 & 25.5 | Used"
+    ],
+    [
+      "S004",
+      "condition",
+      null,
+      "new",
+      "2023 Blizzard Cochise Team 160 cm Skis Without Bindings (New) | 160 cm | New"
+    ],
+    [
+      "S006",
+      "brand",
+      null,
+      "Full Tilt",
+      "New replacement Full Tilt Evolution Ascendant Grip Walk Outsoles With Screws | Mondo 23 & 23.5 | New"
+    ],
+    [
+      "S006",
+      "boot_size_mondo",
+      23.0,
+      23.5,
+      "New replacement Full Tilt Evolution Ascendant Grip Walk Outsoles With Screws | Mondo 23 & 23.5 | New"
+    ],
+    [
+      "S006",
+      "condition",
+      null,
+      "new",
+      "New replacement Full Tilt Evolution Ascendant Grip Walk Outsoles With Screws | Mondo 23 & 23.5 | New"
+    ],
+    [
+      "S007",
+      "category",
+      "snowboards",
+      "goggles",
+      "New LG HEAD contex Snowboard or ski Goggles Large adult goggle | Large | New"
+    ],
+    [
+      "S007",
+      "condition",
+      null,
+      "new",
+      "New LG HEAD contex Snowboard or ski Goggles Large adult goggle | Large | New"
+    ],
+    [
+      "S008",
+      "condition",
+      null,
+      "new",
+      "2026 Salomon QST Spark 150 cm Skis Without Bindings (New) | 150 cm | New"
+    ],
+    [
+      "S009",
+      "brand",
+      null,
+      "Scott",
+      "40in (100cm) Scott Ski Poles (Used) | 40in (100cm) | Used"
+    ],
+    [
+      "S010",
+      "brand",
+      null,
+      "Obermeyer",
+      "Adjustable Black Unisex Youth Size 5 Obermeyer Ski Pants (Used) | Small | Used"
+    ],
+    [
+      "S011",
+      "brand",
+      null,
+      "Anon",
+      "Blue Medium Anon HIGHWIRE Helmet (Used) | Medium | Used"
+    ],
+    [
+      "S012",
+      "gender",
+      "unisex",
+      "kids",
+      "Blue Medium Smith Prospect Jr Helmet (Used) | Medium | Used"
+    ],
+    [
+      "S013",
+      "brand",
+      null,
+      "Whitewood",
+      "Whitewood 424NNN Country Ski Boots I Size 9.5 (43) (New) | 9.5 | New"
+    ],
+    [
+      "S013",
+      "condition",
+      null,
+      "new",
+      "Whitewood 424NNN Country Ski Boots I Size 9.5 (43) (New) | 9.5 | New"
+    ]
+  ],
+  "commit": "eb8765a",
+  "scored_on": "2026-12-16"
+}
