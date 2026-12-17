@@ -45,6 +45,8 @@ This is a JSON object keyed by id, in the same shape as `data/real_gold_evo.json
 }
 ```
 
+**Easiest way:** run `.venv/bin/python evals/label_test_set.py sidelineswap` in your own terminal. It asks for the condition mapping, then shows one listing at a time and asks for each field, offering only the allowed values. It saves after every listing, so you can stop with Ctrl-C and run it again to continue.
+
 Write the condition mapping in `_note` **first**, from SidelineSwap's own definitions of its condition labels, before you label any item.
 
 Labelling rules, the same ones used for the evo set:
