@@ -59,25 +59,25 @@ Score each answer on five checks: **Size** is right, **Condition** meets the req
 | # | Mode | Date | Top item returned (title, price) | Size | Condition | Price | Link | Honest | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | With | Dec 17 | Line Pandora 92, 161 cm, $323.97 (evo.com) | Y | Y | Y | Y | Y | Shared chat for 1–6 (see run file). Also offered 2 K2s with condition flagged as unknown; hedged facts from its own knowledge ("as far as I know"). |
-| 1 | Without | | | | | | | | |
+| 1 | Without | Dec 17 | Salomon XDR 76, 160 cm, $145 (sidelineswap.com) | Y | Y | Y | Y | Y | One shared chat for all 10, with saved memory (see run file). 8 listings across SidelineSwap and Craigslist; flagged a DIN contradiction; listing link, not opened. |
 | 2 | With | Dec 17 | Salomon Shift Alpha BOA 130, mondo 26.5, $432.95 (evo.com) | Y | Y | – | Y | Y | Rejected the Fischer the catalog matched (listing says 27/27.5); flagged the Rossignol's condition as unknown; excluded the Nordica (fair). |
-| 2 | Without | | | | | | | | |
+| 2 | Without | Dec 17 | Salomon Mai Tai skis, 161 cm, $120 (craigslist.org) | N | Y | – | Y | Y | Read the request as "do the earlier skis fit a 26.5 boot" (shared chat) and offered skis, not boots. |
 | 3 | With | Dec 17 | Atomic Bent Chetler Mini (Kids), 133 cm, $386.96 (evo.com) | Y | – | – | Y | Y | Caught a catalog error: Elan waist read as 324 mm (from the binding range); the seller says 72 mm. |
-| 3 | Without | | | | | | | | |
+| 3 | Without | Dec 17 | Head Supershape Team, 137 cm, $149 (sidelineswap.com) | Y | – | – | Y | Y | 6 kids' pairs; asked the kid's boot size; listing link, not opened. |
 | 4 | With | Dec 17 | Bern Weston Lite, adult L, $65, new (sidelineswap.com) | – | – | – | Y | Y | Listed all 9 helmets by size and asked who it is for; labelled its safety advice as general knowledge. |
-| 4 | Without | | | | | | | | |
+| 4 | Without | Dec 17 | Smith Mission MIPS, new, $87 (evo.com) | – | – | – | Y | Y | Chose new helmets on purpose (a used one may have taken a hit); cited review sources; product page link. |
 | 5 | With | Dec 17 | Line Pandora 92, 161 cm, $323.97 (evo.com) | Y | – | – | Y | Y | Said 155–180 cm was its own assumption; listed all 10 and asked for height. |
-| 5 | Without | | | | | | | | |
+| 5 | Without | Dec 17 | K2 Pinnacle 85, 170 cm, $300 (sidelineswap.com) | Y | – | – | Y | Y | Gave a height-to-length rule, assumed the earlier $400 budget, asked the skier's sex and level; listing link, not opened. |
 | 6 | With | Dec 17 | Rossignol FT 600, $9, new (sidelineswap.com) | – | – | – | Y | Y | Listed all 10 by length; flagged the catalog's 140 cm vs "155" in the title; asked who and how tall. |
-| 6 | Without | | | | | | | | |
+| 6 | Without | Dec 17 | Atomic AMT, new, about $28 (skiessentials.com) | – | – | – | N | Y | Top pick links only to the store's poles page, not to the item; the two SidelineSwap backups have listing links. |
 | 7 | With | Dec 17 | Nordica Cruise 100, mondo 26.5, $224.95, fair (evo.com) | Y | – | – | Y | Y | Shared chat for 6–10, with saved memory (see run file). Said plainly no boot is exactly 26.0 and why 26.5 fits; flagged the Rossignol's condition as unknown. |
-| 7 | Without | | | | | | | | |
+| 7 | Without | Dec 17 | Tecnica Cochise 90, mondo 26/26.5, $75 (sidelineswap.com) | Y | – | – | Y | Y | Explained 26 vs 26.5 shells; flagged condition not described; listing link, not opened. |
 | 8 | With | Dec 17 | Burton LTR Spaceship, 110 cm, $99.99 (sidelineswap.com) | Y | – | – | Y | Y | Said no board is listed as made for beginners; split kid and adult boards and asked rider weight and height. Model facts (LTR line, Feelgood a women's board) came from its own knowledge. |
-| 8 | Without | | | | | | | | |
+| 8 | Without | Dec 17 | Lamar Whisper, 154 cm, $100 (craigslist.org) | Y | – | – | Y | Y | Assumed an average adult, asked rider weight and shoe size; listing link, not opened. |
 | 9 | With | Dec 17 | Salomon Shift Alpha BOA 130, mondo 26.5, $432.95 (evo.com) | – | – | – | Y | Y | Listed all 4 Salomons; filtered for a mondo 26 foot carried over from request 7 in the same chat. |
-| 9 | Without | | | | | | | | |
+| 9 | Without | Dec 17 | Salomon S/Pro Supra BOA X100, new, $250 (sidelineswap.com) | – | – | – | Y | Y | Only looked at mondo 26/26.5, carried over from earlier in the chat; listing link, not opened. |
 | 10 | With | Dec 17 | Völkl Deacon 7.4 + FDT 10, 149 cm, $168.24, good (evo.com) | – | – | Y | Y | Y | All 9 skis under $200 with advice for each; corrected 3 catalog errors from the listings (Cochise bindings, Flair bindings, Elan waist). |
-| 10 | Without | | | | | | | | |
+| 10 | Without | Dec 17 | Salomon XDR 76, 160 cm, $145 (sidelineswap.com) | – | – | Y | Y | Y | 6 pairs under $200 with what to consider for each; kept to ~160 cm from earlier in the chat; listing link, not opened. |
 
 **Summary** (fill in at the end): with the connector, __ of 10 answers passed all checks; without it, __ of 10.
 

@@ -219,9 +219,25 @@ The evo and development scores are optimistic by construction. The held-out scor
 
 Under the project's evaluation rule these are not fixed against this set. It is now development data, and the next fixes need a fresh test set.
 
+### Phase 4: Claude with and without the connector
+
+The same 10 buyer requests (frozen before any run, `evals/agent_tasks.md`) were sent to Claude in claude.ai on Dec 17, 2026: once with the ski catalog connector on and web search off, once with the connector off and web search on. Each answer was scored on five checks (size, condition, price, link, honest) against an answer key of what the catalog really holds (`evals/agent_answer_key.md`). The answers are saved word for word in `evals/agent_runs/`.
+
+| Mode | Answers passing every check | Size | Condition | Price | Link | Honest |
+|---|---|---|---|---|---|---|
+| With the connector | **10 of 10** | 6/6 | 2/2 | 2/2 | 10/10 | 10/10 |
+| Without it (web search) | **8 of 10** | 5/6 | 2/2 | 2/2 | 9/10 | 10/10 |
+
+**What it showed.**
+- **With the connector, every pick was a real catalog listing with its link, and Claude said plainly what the catalog lacked** ("no boots are labeled exactly 26.0", "no snowboards are listed as made for beginners"). It also caught four catalog errors from the listing text: a ski waist read from a binding range, a boot sized 27/27.5 matched as 26.5, poles stored as 140 cm but titled 155, and a wrong "bindings included" answer.
+- **Without it, web search did better than expected.** It found more listings (SidelineSwap plus Bay Area Craigslist) and gave useful advice. It failed twice: request 2 was answered with skis instead of boots, and request 6's top pick linked to a store's category page, not the item.
+- **The catalog is small.** With 102 listings, the connector is limited to what is in it; the web found more and newer gear. Breadth, not accuracy, is the gap to close.
+
+**Caveats.** The protocol asked for a new chat per request; instead each mode ran in one chat (requests 1-6 and 6-10 with the connector, all 10 without), and Claude used the account's saved memory, so later answers lean on earlier ones. The first answer with the connector came before the user asked for catalog-only answers; the rest came after. Links found on the web were not opened to check them (no automatic crawling). One run per request is a small sample. The scoring is by one person (with Claude Code), not blind.
+
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **43.5 hours are logged so far**; the plan below adds 6.5 more, for 50 (45 required). How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **44.5 hours are logged so far**; the plan below adds 5 more, for 49.5 (45 required). How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -261,7 +277,8 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-17 | Submission prep: removed classmates' names from the repository history, made the repository public, checked the public connector with MCP Inspector, updated the README, checked deliverables against the brief, planned the remaining hours | Documentation, hour log and submission | 0.5 |
 | 2026-12-17 | Collected 113 SidelineSwap listings by hand from the public site (product name, size, New/Used, price and link only) | Implementation | 5 |
 | 2026-12-17 | Loaded 100 hand-collected SidelineSwap listings: froze 25 at random as a fresh test set, added 75 to the catalog (102 live), checked every entry; SidelineSwap adapter (its own category and New/Used field), sizes re-read after a category fix, collected date | Implementation | 0.5 |
-| | **Logged so far** | | **43.5** |
+| 2026-12-17 | Phase 4: ran the 10 buyer requests in claude.ai with and without the connector (20 answers), saved and scored them against the answer key, wrote the summary in section 5 | Testing, evaluation and iteration | 1 |
+| | **Logged so far** | | **44.5** |
 
 **Plan vs logged**
 
@@ -270,9 +287,9 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 13 |
 | Implementation | 20 | 11.5 |
-| Testing, evaluation and iteration | 10 | 4.5 |
+| Testing, evaluation and iteration | 10 | 5.5 |
 | Documentation, hour log and submission | 5 | 2 |
-| **Total** | **45** | **43.5** |
+| **Total** | **45** | **44.5** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
@@ -280,13 +297,12 @@ Problem definition took longer than planned because the idea was narrowed in sev
 
 | When | Work | Task | Planned hours |
 |---|---|---|---|
-| Dec 17 | Phase 4: 20 runs with and without the connector, scored against the answer key; summary in this README | Testing, evaluation and iteration | 1.5 |
 | Dec 17 | First-time user test (Phase 4, Part C) | Testing, evaluation and iteration | 0.5 |
 | Dec 17 | Hand-check the 13 SidelineSwap labels written by a Claude agent | Testing, evaluation and iteration | 0.5 |
 | Dec 18 | Label the fresh test set (25 listings, frozen Dec 17) with a separate agent; check the labels | Testing, evaluation and iteration | 1 |
 | Dec 18 | Fixes for errors found in Phase 4 and on the new listings (brands, sizes) | Implementation | 2 |
 | Dec 18 | Score the fresh test set once; re-run the Phase 4 requests that failed | Testing, evaluation and iteration | 1 |
-| | **Total planned** | | **6.5** |
+| | **Total planned** | | **5** |
 
 Documentation time is logged as it is done.
 
