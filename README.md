@@ -99,8 +99,8 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Source adapters | `ski_catalog/sources/` | One small module per source maps that source's own fields to the catalog; `evo.py` reads evo's condition grades with evo's Gear Condition Guide. Listings from a source without an adapter use the free-text rules. Every record keeps its `source` (`evo.com`, `seller`, `synthetic`), shown in search results. |
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
-| Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. |
-| Tests | `tests/` | 108 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. For Phase 4, `evals/answer_key.py` writes what the catalog really holds for each buyer request (the truth each assistant answer is scored against) and `evals/summarize_agent_tasks.py` checks and totals the hand-scored runs in `evals/agent_tasks.md`. |
+| Tests | `tests/` | 121 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -117,7 +117,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 108 tests
+.venv/bin/python -m pytest                 # 121 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -206,7 +206,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 108 of 108 pass |
+| Automated tests | 121 of 121 pass |
 
 **What the SidelineSwap test showed.** Its 15 errors share the same few causes that evo showed before Phase 1:
 - **Condition (8/13):** SidelineSwap's own "New" field isn't read, because there is no SidelineSwap adapter yet. Each source needs its own adapter.
@@ -218,7 +218,7 @@ Under the project's evaluation rule these are not fixed against this set. It is 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **31.25 hours are logged so far**, with 13.75 to go. How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **31.5 hours are logged so far**, with 13.5 to go. How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -251,7 +251,8 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-16 | Documented the prework (Lovable prototype, meetings with the co-builder), filled in this log, scheduled the next work sessions | Documentation, hour log and submission | 0.5 |
 | 2026-12-16 | Landing page for new users at the server address (connect steps, examples checked against real listings), walked through it as a newcomer in a browser; set up the Phase 4 agent-task sheet | Implementation | 0.25 |
 | 2026-12-16 | Pushed to GitHub (private) and deployed on Render; tested the public connector and landing page from outside; fixed the connector address being cut off on phones | Implementation | 0.5 |
-| | **Logged so far** | | **31.25** |
+| 2026-12-17 | Phase 4 prep: answer key of what the catalog really holds for each buyer request, a script that checks and summarizes the scored runs, and step-by-step run instructions; checked the redeploy | Testing, evaluation and iteration | 0.25 |
+| | **Logged so far** | | **31.5** |
 
 **Plan vs logged**
 
@@ -260,9 +261,9 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 7 |
 | Implementation | 20 | 6 |
-| Testing, evaluation and iteration | 10 | 4.25 |
+| Testing, evaluation and iteration | 10 | 4.5 |
 | Documentation, hour log and submission | 5 | 1.5 |
-| **Total** | **45** | **31.25** |
+| **Total** | **45** | **31.5** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
@@ -327,9 +328,13 @@ ski-agent-catalog/
 │   ├── test_set_scores.json  the one-time test-set score
 │   ├── check_test_set.py   validates a test set without showing it
 │   ├── label_test_set.py   terminal labelling helper
-│   ├── agent_tasks.md      Phase 4 sheet: buyer requests with vs without the connector
+│   ├── agent_tasks.md      Phase 4 sheet: buyer requests with vs without the connector, and how to run them
+│   ├── agent_task_filters.json  the catalog search each Phase 4 request stands for
+│   ├── answer_key.py       writes agent_answer_key.md: what the catalog really holds per request
+│   ├── summarize_agent_tasks.py  checks and totals the scored Phase 4 runs
+│   ├── agent_runs/         saved assistant answers, one file per run
 │   └── eval_report.md      latest results
-├── tests/                  108 automated tests
+├── tests/                  121 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled

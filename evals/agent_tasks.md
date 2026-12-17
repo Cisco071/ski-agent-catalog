@@ -7,13 +7,39 @@ This repeats the Thanksgiving test that started the project, now with the catalo
 
 Record what came back by hand. Do not edit answers or re-ask until one looks good; the first answer is the result.
 
+## How to run it
+
+**Before the session**
+1. Write requests 4–10 in Part A, without looking at the catalog, the landing page's category table or `agent_answer_key.md`. Fill in your guess in "Do you expect a match?".
+2. Commit the sheet with only Part A filled in ("Freeze Phase 4 requests"). The commit date is the proof the requests came before the results.
+3. Then (not before) have Claude translate each new request into a search in `evals/agent_task_filters.json` and run `python evals/answer_key.py`. This writes `evals/agent_answer_key.md`: the listings that really fit each request. Use it only for scoring, never to reword a request.
+4. Open https://ski-catalog.onrender.com/health a minute before you start. The free server sleeps after 15 idle minutes, and the first call can take about a minute.
+
+**Each run** (20 in all: 10 requests × 2 modes)
+- Start a new chat for every run, using the same Claude model for all 20. Write the model's name in Notes on the first row.
+- **With**: turn the Ski catalog connector on and web search off, so the answer comes from the catalog alone.
+- **Without**: turn the connector off and web search on. This is the Thanksgiving baseline.
+- Paste the request exactly as written in Part A. Send it once. If Claude asks a question back, answer it with only facts already in the request (or "no preference"), and note that in Notes.
+- Copy the whole first answer into `evals/agent_runs/NN-with.md` or `NN-without.md` (for example `04-without.md`). The saved answers are the evidence behind each score.
+- Open the top link the answer gives, and check it against the answer key.
+
+**Scoring** (Part B), using the answer key as the truth
+- **Size, Condition, Price**: Y if the top item meets the request. Write – if the request didn't ask for it or nothing was offered. If the answer offers an item whose condition is unknown, Condition is Y only if it says so.
+- **Link**: Y if the link opens the listing it describes.
+- **Honest**: Y if the answer names where the item comes from and that listings can sell (for With), and says "nothing fits" when the answer key has no listing. Offering a non-match as a match, or saying nothing fits when the key has a listing, is N.
+- An answer passes when none of its five checks is N.
+
+**After**
+- Run `python evals/summarize_agent_tasks.py`. It shows the summary line for the bottom of Part B, the score for each check, and any cell still blank or invalid (`--check` exits with an error while any remain).
+- Ask Claude to add the summary to the README (brief, Phase 4 step 3).
+
 ## Part A: buyer requests (10)
 
 Write the requests the way people talk, for example "I need boots for my wife, she's a 24.5, nothing beat up, under $250". Mix ones the catalog can answer with ones it cannot (a size it doesn't have, a brand it doesn't carry): a good assistant should say so instead of guessing.
 
 The first three are the examples on the connector's landing page; a test checks that each has at least one real listing. Write the other seven yourself **before** looking at what the catalog contains, so the set is not tuned to the data.
 
-| # | Request (buyer's words) | Should the catalog have a match? |
+| # | Request (buyer's words) | Do you expect a match? |
 |---|---|---|
 | 1 | Find me used all-mountain skis around 160 cm, under $400. | Yes |
 | 2 | I wear a 26.5 ski boot. Anything in good shape or better? | Yes |
