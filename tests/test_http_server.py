@@ -51,6 +51,15 @@ def server(tmp_path_factory):
     proc.wait(timeout=10)
 
 
+def test_landing_page_served_at_root(server):
+    with urllib.request.urlopen(server + "/", timeout=5) as r:
+        assert r.status == 200
+        assert r.headers["Content-Type"].startswith("text/html")
+        page = r.read().decode()
+    assert f"{server}/mcp" in page
+    assert "claude mcp add" in page
+
+
 def _payload(result):
     if getattr(result, "structuredContent", None) or getattr(result, "structured_content", None):
         return getattr(result, "structuredContent", None) or result.structured_content

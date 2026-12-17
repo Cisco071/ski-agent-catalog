@@ -104,6 +104,17 @@ class Catalog:
             "SELECT COUNT(*), SUM(availability = 'in_stock') FROM listings").fetchone()
         return {"listings": total, "in_stock": live or 0}
 
+    def overview(self) -> dict[str, Any]:
+        """What is live in the catalog: items per category and per source, and when they were collected."""
+        live = "WHERE availability = 'in_stock'"
+        def counts(col):
+            return dict(self.con.execute(
+                f"SELECT COALESCE({col}, 'other'), COUNT(*) FROM listings {live} "
+                f"GROUP BY 1 ORDER BY 2 DESC, 1").fetchall())
+        lo, hi = self.con.execute(f"SELECT MIN(posted), MAX(posted) FROM listings {live}").fetchone()
+        return {"categories": counts("category"), "sources": counts("source"),
+                "collected_from": lo, "collected_to": hi}
+
     def _row(self, row: sqlite3.Row, full: bool = False) -> dict[str, Any]:
         d = dict(row)
         for c in JSON_COLUMNS:
