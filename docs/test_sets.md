@@ -2,6 +2,19 @@
 
 A test set is frozen before any extraction rule is changed, and scored exactly once with the rules frozen (CLAUDE.md rule 1). The hashes below prove the files were not edited after freezing: check with `shasum -a 256 <file>`.
 
+## SidelineSwap 3 (fresh test set, frozen 2026-12-17, not yet labelled or scored)
+
+| File | Frozen | SHA-256 |
+|---|---|---|
+| `data/real_listings_sidelineswap3.json` (100 listings) | 2026-12-17, before any extraction change against the new listings | `3717fdd74a1994f71311926352689019b48007bf6106117475e07453d33befc3` |
+| `data/real_gold_sidelineswap3.json` | not yet labelled | |
+
+**Where it came from.** On 2026-12-17 Francisco reported copying 1,000 more SidelineSwap listings by hand (`ski_listings_1000_2026-12-17.json`, SHA-256 `0256c77025e32b2f0f0372830706a0946e9ded159f7f0971a3d667b5c8f6e869`, kept out of git in `data/incoming/`). Each row gave the category, title, size, New/Used, price, link and posted date; no seller data. None duplicated a listing already in the catalog. They became S114–S1113. 100 were picked at random (`random.Random(20261218).sample` over the sorted ids) as this test set; the other 900 went into the catalog as `data/real_listings_sidelineswap_dec17b.json`.
+
+**What the parser session has seen.** Before the split, a summary printed by mistake showed about 60 of the 1,000 titles (mostly skis) to the session that changes the parser. Which of them landed in the test set is not known. The one fix made afterwards (mondo size read before a US size, `tests/test_enrich_phase4_fixes.py`) came from development listings in `real_listings_sidelineswap_dec17b.json`, not from the test set.
+
+**Rules until it is scored.** Same as set 2: kept out of the catalog (`UNSCORED_TEST_SETS`), labelled by a separate agent from the listing text only, checked only with `python evals/check_test_set.py sidelineswap3`, scored once with the rules frozen (switch `TEST_SET` and `SCORES` in `evals/run_evals.py` first), then released into the catalog.
+
 ## SidelineSwap 2 (fresh test set, frozen 2026-12-17, not yet scored)
 
 | File | Frozen | SHA-256 |
