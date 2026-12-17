@@ -111,7 +111,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 - *Traceability:* each record keeps the seller's original text, its missing fields and its source.
 - *Workflow design:* a cheap deterministic first pass, with seller follow-up for gaps, before any more expensive model call.
 
-**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap on Dec 16–17 (product name, size, condition, price and link only). On Dec 17, 100 more SidelineSwap listings were collected by hand: 75 are in the catalog (`data/real_listings_sidelineswap_dec17.json`) and 25, picked at random, were a fresh test set kept out of the catalog until it was scored once on Dec 17; they are now in the catalog too (`data/real_listings_sidelineswap2.json`, see `docs/test_sets.md`). Later on Dec 17, Francisco reported copying 1,000 more by hand: 900 are in the catalog (`data/real_listings_sidelineswap_dec17b.json`) and 100, picked at random, are the next test set, kept out of the catalog until it is scored (`data/real_listings_sidelineswap3.json`). Each listing records when it was `collected`; `posted` is when the seller listed it. No personal seller data is stored. The project was built with Claude as a coding assistant.
+**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap on Dec 16–17 (product name, size, condition, price and link only). On Dec 17, 100 more SidelineSwap listings were collected by hand: 75 are in the catalog (`data/real_listings_sidelineswap_dec17.json`) and 25, picked at random, were a fresh test set kept out of the catalog until it was scored once on Dec 17; they are now in the catalog too (`data/real_listings_sidelineswap2.json`, see `docs/test_sets.md`). Later on Dec 17, Francisco collected 1,000 more: he took screenshots of SidelineSwap's public listing pages and had an AI assistant transcribe them into rows (no automated crawling), so transcription errors are possible; 900 are in the catalog (`data/real_listings_sidelineswap_dec17b.json`) and 100, picked at random, are the next test set, kept out of the catalog until it is scored (`data/real_listings_sidelineswap3.json`). Each listing records when it was `collected`; `posted` is when the seller listed it. No personal seller data is stored. The project was built with Claude as a coding assistant.
 
 ## 4. Run it
 
@@ -234,7 +234,7 @@ The same 10 buyer requests (frozen before any run, `evals/agent_tasks.md`) were 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **45 hours are logged so far**; the plan below adds 1.5 more, for 46.5 (45 required). How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **51 hours are logged so far** (45 required); the plan below adds 1.5 more, for 52.5. How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -276,8 +276,9 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-17 | Loaded 100 hand-collected SidelineSwap listings: froze 25 at random as a fresh test set, added 75 to the catalog (102 live), checked every entry; SidelineSwap adapter (its own category and New/Used field), sizes re-read after a category fix, collected date | Implementation | 0.5 |
 | 2026-12-17 | Phase 4: ran the 10 buyer requests in claude.ai with and without the connector (20 answers), saved and scored them against the answer key, wrote the summary in section 5 | Testing, evaluation and iteration | 1 |
 | 2026-12-17 | Fresh test set: had a separate agent label the 25 listings blind and froze the labels; fixed the Phase 4 and Phase 1 errors test-first on development data; scored the test set once (97%) and added it to the catalog | Testing, evaluation and iteration | 0.25 |
-| 2026-12-17 | Loaded 1,000 more hand-collected SidelineSwap listings: checked every entry (links, duplicates, no seller data), froze 100 at random as the next test set, added 900 to the catalog (1,027 live); fixed mondo sizes read from a US size first | Implementation | 0.25 |
-| | **Logged so far** | | **45** |
+| 2026-12-17 | Collected 1,000 more SidelineSwap listings: screenshots of the public listing pages, transcribed into rows by an AI assistant, then checked | Implementation | 6 |
+| 2026-12-17 | Loaded the 1,000 SidelineSwap listings: checked every entry (links, duplicates, no seller data), froze 100 at random as the next test set, added 900 to the catalog (1,027 live); fixed mondo sizes read from a US size first | Implementation | 0.25 |
+| | **Logged so far** | | **51** |
 
 **Plan vs logged**
 
@@ -285,10 +286,10 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 |---|---|---|
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 13 |
-| Implementation | 20 | 11.75 |
+| Implementation | 20 | 17.75 |
 | Testing, evaluation and iteration | 10 | 5.75 |
 | Documentation, hour log and submission | 5 | 2 |
-| **Total** | **45** | **45** |
+| **Total** | **45** | **51** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
@@ -300,7 +301,7 @@ Problem definition took longer than planned because the idea was narrowed in sev
 | Dec 17 | Hand-check the 38 SidelineSwap labels written by a Claude agent (13 from Phase 1, 25 from test set 2) | Testing, evaluation and iteration | 1 |
 | | **Total planned** | | **1.5** |
 
-Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, so the plan now reaches 46.5; documentation work makes up the rest of the 48-hour target.
+Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, and collecting the 1,000 listings added 6, so the log is past the 48-hour target.
 
 **After submission** (Dec 17, 2026, end of Fall B): the study continues in AI Entrepreneurship, Spring 2027, with the next steps in section 7.
 
