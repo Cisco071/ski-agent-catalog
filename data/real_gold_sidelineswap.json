@@ -1,0 +1,16 @@
+{
+  "_note": "Real listings copied by hand from SidelineSwap's public ski and snowboard listings on 2026-12-16 (title, size, condition, price, link only; no seller data). Labelled by a separate Claude agent that did not see the parser code, from the listing text only; not yet checked by hand. SidelineSwap sellers choose only New or Used; mapped as New -> new, Used -> null unless the listing's own wording gives a grade.",
+  "S001": {"brand": "Salomon", "category": "ski boots", "length_cm": null, "boot_size_mondo": 25.5, "waist_mm": null, "condition": null, "gender": "mens"},
+  "S002": {"brand": "K2", "category": "skis", "length_cm": 177, "boot_size_mondo": null, "waist_mm": 112, "condition": null, "gender": "unisex"},
+  "S003": {"brand": "Salomon", "category": "ski boots", "length_cm": null, "boot_size_mondo": 25.5, "waist_mm": null, "condition": null, "gender": "unisex"},
+  "S004": {"brand": "Blizzard", "category": "skis", "length_cm": 160, "boot_size_mondo": null, "waist_mm": null, "condition": "new", "gender": "unisex"},
+  "S005": {"brand": "Rossignol", "category": "ski boots", "length_cm": null, "boot_size_mondo": 26.5, "waist_mm": null, "condition": null, "gender": "unisex"},
+  "S006": {"brand": "Full Tilt", "category": "ski boots", "length_cm": null, "boot_size_mondo": 23.5, "waist_mm": null, "condition": "new", "gender": "unisex"},
+  "S007": {"brand": "Head", "category": "goggles", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "new", "gender": "unisex"},
+  "S008": {"brand": "Salomon", "category": "skis", "length_cm": 150, "boot_size_mondo": null, "waist_mm": null, "condition": "new", "gender": "unisex"},
+  "S009": {"brand": "Scott", "category": "poles", "length_cm": 100, "boot_size_mondo": null, "waist_mm": null, "condition": null, "gender": "unisex"},
+  "S010": {"brand": "Obermeyer", "category": "outerwear", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": null, "gender": "kids"},
+  "S011": {"brand": "Anon", "category": "helmets", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": null, "gender": "unisex"},
+  "S012": {"brand": "Smith", "category": "helmets", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": null, "gender": "kids"},
+  "S013": {"brand": "Whitewood", "category": "ski boots", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "new", "gender": "unisex"}
+}

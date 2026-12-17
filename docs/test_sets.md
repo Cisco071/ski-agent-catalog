@@ -7,7 +7,7 @@ A test set is frozen before any extraction rule is changed, and scored exactly o
 | File | Frozen | SHA-256 |
 |---|---|---|
 | `data/real_listings_sidelineswap.json` (13 listings, S001–S013) | 2026-12-16, before any Phase 1 code change | `839859b5f3d632e1ef5abc515bc5a401c3e28450a95d03aefc75988c3c968670` |
-| `data/real_gold_sidelineswap.json` | *pending: hand labels not yet written* | |
+| `data/real_gold_sidelineswap.json` (13 labels) | 2026-12-16, before any Phase 1 code change | `2e668e82e509ec95efc21b1ba5ee16ed2d125ecb991474420ecb7b3d27e4f513` |
 
 **Condition mapping (decided 2026-12-16, before any labels were written).** SidelineSwap sellers choose only *New* (never used) or *Used* ([SidelineSwap help](https://help.sidelineswap.com/hc/en-us/articles/360010361259-What-is-the-Definition-of-a-New-Item)). Mapping to the catalog scale:
 
@@ -15,5 +15,7 @@ A test set is frozen before any extraction rule is changed, and scored exactly o
 - Used -> `null` (no grade), unless the listing's own wording gives one (for example "like new" -> `like new`, "beat up" -> `fair`), in which case that wording is labelled.
 
 "Used" alone says nothing about wear, so it is not guessed as `good`.
+
+**How the labels were made.** A separate Claude agent wrote them from the listing text only. It started with no conversation context, did not read the parser code, did not run the parser, and did not open the listing pages. Its report back gave only ids and field names, so the session that fixes the parser has not seen the listings or labels. The labels are not yet checked by hand. The labeller flagged 7 labels as uncertain: S004 gender, S005 gender, S006 category, S006 boot_size_mondo, S008 gender, S012 gender, S013 boot_size_mondo.
 
 Status: not yet scored.
