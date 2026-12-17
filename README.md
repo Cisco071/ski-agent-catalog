@@ -125,7 +125,14 @@ curl http://localhost:8000/health                   # {"status":"ok","listings":
 | `TRUST_PROXY` | off | `1` takes the client IP from `X-Forwarded-For`; set it only behind the host's proxy |
 | `ALLOWED_HOSTS` | none | optional comma-separated Host names to accept (DNS-rebinding protection) |
 
-The server works with the `mcp` Python SDK 2.x (`MCPServer`) and 1.x (`FastMCP`); it was tested with 2.3.0. `catalog.db` is no longer committed: it is built locally on first run and at deploy time.
+The server works with the `mcp` Python SDK 2.x (`MCPServer`) and 1.x (`FastMCP`); it was tested with 2.3.0.
+
+**Checked with MCP Inspector** (`npx @modelcontextprotocol/inspector --cli`, v2.19.0, 2026-12-16) against `http://localhost:8000/mcp` on the real catalog:
+- `tools/list` shows the four tools, each with `readOnlyHint: true` and `destructiveHint: false`.
+- `search_catalog` for all-mountain skis of 150–170cm (waist 85–105mm) returns the evo listing Line Pandora 92, 161cm, $323.97, like new, with its link.
+- A bad filter (`min_condition=mint`) returns a tool error that lists the allowed values.
+
+Many real listings don't state a waist width, so a strict "all-mountain" filter finds few of them. A length-only search for 150–170cm returns five. `catalog.db` is no longer committed: it is built locally on first run and at deploy time.
 
 ## 5. Evaluation results
 
