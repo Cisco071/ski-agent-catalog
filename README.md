@@ -36,13 +36,17 @@ Agents trust stable, structured product data. Secondhand listings are free text 
 
 | Date | Step | What came out of it |
 |---|---|---|
-| Oct 30 and Nov 1 | **Prototype in Lovable** (solo), "AI-Ready Merchant Compass". Built during the Haas Tech and AI Summit 2026 on Oct 30 (2 hours), then explored further on Sunday, Nov 1 (1 hour). In the app, an AI agent evaluates how agent-friendly an online shopping site is. Link: https://ai-ready-merchant-compass.lovable.app (on Dec 16, 2026 this address showed "No Lovable project found", so the app may be unpublished). | Scoring sites is not the solution: a low score does not make a site's products any easier for an agent to use. What agents need is the sellers' content itself, moved out of individual sites into a shared repository that connects sellers and agents. That became the core idea of this project. |
+| Oct 30 and Nov 1 | **Prototype in Lovable** (solo): **Merchant Ready**, built during the Haas Tech and AI Summit 2026 on Oct 30 (2 hours) and explored further on Sunday, Nov 1 (1 hour). For online stores in Mexico and Latin America: it audits a store's catalog, from its URL (a sample of up to 8 product pages) or an uploaded CSV, checks whether AI shopping assistants such as Google AI Mode and Gemini can find and buy its products, and suggests fixes in Spanish and English that the merchant approves and exports as CSV. [Live prototype](https://ai-ready-merchant-compass.lovable.app); screenshot below. | Scoring sites is not the solution: a low score does not make a site's products any easier for an agent to use. What agents need is the sellers' content itself, moved out of individual sites into a shared repository that connects sellers and agents. That became the core idea of this project. |
 | Nov 3 | **Meeting with a classmate (co-builder)** (classmate, co-builder at the time). | Proposed a layer that lets AI agents find each other and exchange work with a verifiable record of what each side authorized. The scope was sent to Prof. Mas, who confirmed it was in scope. |
 | Nov 10 | **"Applied AI chat" with the co-builder and an Evening & Weekend MBA student** (12:00–12:30, per the calendar). The second student is an Evening & Weekend MBA student who was going to join the team. | Kept building the idea together. The three-person team did not move forward. |
 | After Nov 10 | **The co-builder left the project.** | The project continued with Francisco as the sole author, and with the AI Entrepreneurship team for the weekly touchpoints from Dec 2. |
 | Nov 12 onward | **Narrowing through research** (section 2). | From the agent-to-agent layer to its first piece: finding trustworthy, structured information about what is for sale, starting with one niche (secondhand ski gear) chosen from the Thanksgiving test and the Dec 1 interview. |
 
 The Lovable prototype and the meetings with the co-builder are prework: they set the problem but share no code with this repository.
+
+![Merchant Ready, the Lovable prototype: "Are your products ready for AI shopping assistants?"](docs/images/lovable_merchant_ready.jpg)
+
+*Merchant Ready (Lovable, Oct 30 2026). It audits one merchant's site at a time; this project instead collects listings from many sellers into one catalog that agents can query.*
 
 **Success criteria**
 
@@ -214,7 +218,7 @@ The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also 
 | Date | Activity | Task | Hours |
 |---|---|---|---|
 | 2026-10-23 | Reviewed the study plan template; submitted the independent study request | Project selection and problem definition | *add* |
-| 2026-10-30 | Lovable prototype ("AI-Ready Merchant Compass") during the Tech and AI Summit: an agent that rates how agent-friendly a shopping site is | Project selection and problem definition | 2 |
+| 2026-10-30 | Lovable prototype (Merchant Ready) during the Tech and AI Summit: audits whether a store's catalog is ready for AI shopping assistants | Project selection and problem definition | 2 |
 | 2026-11-01 | Lovable prototype, continued: concluded that rating sites is not the way forward; seller content should move into a shared repository instead | Project selection and problem definition | 1 |
 | 2026-11-03 | Meeting with a classmate (co-builder): scoped the agent-to-agent idea; sent scope to Prof. Mas | Project selection and problem definition | *add* |
 | 2026-11-10 | "Applied AI chat" with the co-builder and an Evening & Weekend MBA student (Evening & Weekend MBA), 12:00–12:30 | Project selection and problem definition | 0.5 |
@@ -303,5 +307,6 @@ ski-agent-catalog/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled
     ├── new_test_set.md         how to collect and label a new test set
-    └── CLAUDE_CODE_BRIEF.md    build brief for the hosted connector
+    ├── CLAUDE_CODE_BRIEF.md    build brief for the hosted connector
+    └── images/                 prework screenshots (Lovable prototype)
 ```
