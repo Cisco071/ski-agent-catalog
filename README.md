@@ -5,6 +5,16 @@ Jose Francisco Martinez · Faculty sponsor: Prof. Alexandre Mas · 1 unit (45 ho
 
 A niche product catalog that AI agents query directly instead of browsing the web, starting with secondhand ski gear. It turns messy free-text listings ("salomon qst 98 171 cm good condition") into structured, agent-readable records and exposes them to Claude through an MCP server.
 
+## Use it in Claude
+
+The catalog is a read-only MCP connector. Its URL is **`https://<your-service>.onrender.com/mcp`**. *Not deployed yet: replace this with the real URL after the Render deploy in section 4.*
+
+- **Claude (web or desktop), Pro or Max plans:** Customize > Connectors > "+ Add" > "Add custom connector", then paste the URL including `/mcp`.
+- **Team or Enterprise plans:** an owner adds it under Organization settings > Connectors.
+- **Claude Code:** `claude mcp add --transport http ski-catalog https://<your-service>.onrender.com/mcp`
+
+Then ask, for example: "Find me used all-mountain skis around 160cm." Claude searches the catalog and links the real listings it finds. The catalog holds 27 real listings from evo.com and SidelineSwap, collected on 2026-12-16; some may have sold since, so check the original page.
+
 ## Contents
 
 1. [Problem](#1-problem)
@@ -72,7 +82,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
 | Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. |
-| Tests | `tests/` | 81 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Tests | `tests/` | 85 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -89,7 +99,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 81 tests
+.venv/bin/python -m pytest                 # 85 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -125,6 +135,28 @@ curl http://localhost:8000/health                   # {"status":"ok","listings":
 | `CLIENT_IP_HEADER` | none | header with the real client IP, set by a proxy that overwrites what the caller sends (Render: `cf-connecting-ip`). `X-Forwarded-For` is never trusted: callers can set its first entry. |
 | `ALLOWED_HOSTS` | none | optional comma-separated Host names to accept (DNS-rebinding protection) |
 
+### Deploy to Render
+
+The repository includes a `Dockerfile` and a Render Blueprint (`render.yaml`). The image installs the requirements, builds `catalog.db` from the real listings only, makes it read-only, and runs the HTTP server as a non-root user. Render's free plan is enough. A free service sleeps after about 15 minutes without traffic, so the first request after that can take up to a minute.
+
+1. **Put the repository on GitHub.** Create an empty repository at github.com/new (private is fine), then:
+   ```bash
+   git remote add origin https://github.com/<you>/<repo>.git
+   git push -u origin main
+   ```
+2. **Create the service on Render.** Sign up at render.com with your GitHub account, then go to Dashboard > New > Blueprint, pick the repository and click Apply. Render reads `render.yaml`: a free Docker web service named `ski-catalog`, health check `/health`, `RATE_LIMIT=60`, and `CLIENT_IP_HEADER=cf-connecting-ip`.
+3. **Wait for the deploy to go live,** then open `https://<your-service>.onrender.com/health`. It should show `{"status":"ok","listings":27,"in_stock":27}`.
+4. **Test the public URL:**
+   ```bash
+   npx @modelcontextprotocol/inspector --cli https://<your-service>.onrender.com/mcp --transport http --method tools/list
+   claude mcp add --transport http ski-catalog https://<your-service>.onrender.com/mcp
+   ```
+5. **Put the URL in "Use it in Claude"** at the top of this README.
+
+Every push to `main` redeploys. To add listings, add `data/real_listings_<source>.json` and push; the catalog is rebuilt during the deploy.
+
+**Rate limiting on Render.** Traffic reaches the app through Cloudflare and Render's load balancer. Render appends to `X-Forwarded-For` instead of replacing it, so its first entry is whatever the caller sent. The server therefore keys its limit on `CF-Connecting-IP`, which Cloudflare overwrites on every request.
+
 The server works with the `mcp` Python SDK 2.x (`MCPServer`) and 1.x (`FastMCP`); it was tested with 2.3.0.
 
 **Checked with MCP Inspector** (`npx @modelcontextprotocol/inspector --cli`, v2.19.0, 2026-12-16) against `http://localhost:8000/mcp` on the real catalog:
@@ -155,7 +187,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 64 of 64 pass |
+| Automated tests | 85 of 85 pass |
 
 **What the SidelineSwap test showed.** Its 15 errors share the same few causes that evo showed before Phase 1:
 - **Condition (8/13):** SidelineSwap's own "New" field isn't read, because there is no SidelineSwap adapter yet. Each source needs its own adapter.
@@ -208,7 +240,7 @@ The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also 
 - Only evo has a source adapter; other sources' condition fields (such as SidelineSwap's New/Used) are not yet read.
 - The SidelineSwap labels were written by a Claude agent and are not yet checked by hand.
 - Mostly synthetic data plus 14 real listings; no photos, no live marketplace feed, no payments or seller identity yet.
-- The remote server runs and is tested locally but is not yet deployed, so other Claude users can't add it yet (Phase 3).
+- The connector is ready to deploy to Render (`Dockerfile`, `render.yaml`) but not yet live, so other Claude users can't add it yet. The Docker image was not built locally (no Docker on the build machine); its steps were checked by running them in a clean folder.
 - The public catalog has only 27 real listings, collected on 2026-12-16, so items may have sold since; results tell Claude to confirm on the original page.
 
 **Next steps**
@@ -230,6 +262,8 @@ ski-agent-catalog/
 ├── README.md               this file
 ├── CLAUDE.md               project rules for Claude Code
 ├── server.py               MCP server for Claude (stdio or Streamable HTTP)
+├── Dockerfile              image for the hosted connector (real listings only)
+├── render.yaml             Render Blueprint (free Docker web service)
 ├── ski_catalog/
 │   ├── enrich.py           free text -> structured record
 │   ├── catalog.py          SQLite catalog, search, category pages
@@ -251,7 +285,7 @@ ski-agent-catalog/
 │   ├── check_test_set.py   validates a test set without showing it
 │   ├── label_test_set.py   terminal labelling helper
 │   └── eval_report.md      latest results
-├── tests/                  81 automated tests
+├── tests/                  85 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled

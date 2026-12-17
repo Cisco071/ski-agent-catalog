@@ -1,0 +1,15 @@
+# Render Blueprint: Dashboard > New > Blueprint, pick this repository, Apply.
+services:
+  - type: web
+    name: ski-catalog
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: RATE_LIMIT
+        value: "60"
+      # Cloudflare sits in front of every Render web service and overwrites this header with the
+      # real client IP, so the per-IP rate limit can't be dodged by sending a fake header.
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
