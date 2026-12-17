@@ -70,13 +70,13 @@ Score each answer on five checks: **Size** is right, **Condition** meets the req
 | 5 | Without | | | | | | | | |
 | 6 | With | Dec 17 | Rossignol FT 600, $9, new (sidelineswap.com) | – | – | – | Y | Y | Listed all 10 by length; flagged the catalog's 140 cm vs "155" in the title; asked who and how tall. |
 | 6 | Without | | | | | | | | |
-| 7 | With | | | | | | | | |
+| 7 | With | Dec 17 | Nordica Cruise 100, mondo 26.5, $224.95, fair (evo.com) | Y | – | – | Y | Y | Shared chat for 6–10, with saved memory (see run file). Said plainly no boot is exactly 26.0 and why 26.5 fits; flagged the Rossignol's condition as unknown. |
 | 7 | Without | | | | | | | | |
-| 8 | With | | | | | | | | |
+| 8 | With | Dec 17 | Burton LTR Spaceship, 110 cm, $99.99 (sidelineswap.com) | Y | – | – | Y | Y | Said no board is listed as made for beginners; split kid and adult boards and asked rider weight and height. Model facts (LTR line, Feelgood a women's board) came from its own knowledge. |
 | 8 | Without | | | | | | | | |
-| 9 | With | | | | | | | | |
+| 9 | With | Dec 17 | Salomon Shift Alpha BOA 130, mondo 26.5, $432.95 (evo.com) | – | – | – | Y | Y | Listed all 4 Salomons; filtered for a mondo 26 foot carried over from request 7 in the same chat. |
 | 9 | Without | | | | | | | | |
-| 10 | With | | | | | | | | |
+| 10 | With | Dec 17 | Völkl Deacon 7.4 + FDT 10, 149 cm, $168.24, good (evo.com) | – | – | Y | Y | Y | All 9 skis under $200 with advice for each; corrected 3 catalog errors from the listings (Cochise bindings, Flair bindings, Elan waist). |
 | 10 | Without | | | | | | | | |
 
 **Summary** (fill in at the end): with the connector, __ of 10 answers passed all checks; without it, __ of 10.
@@ -100,6 +100,7 @@ Found by the assistant or while scoring; to fix on development data after the ru
 - **Rossignol FT 600 poles:** stored as 140 cm (the seller's size bucket "more than 56in (140cm)"); the title says 155 (run 6).
 - **Fischer RC4 "size 27/27.5":** stored as mondo 27, so a 26.5 search matches it (half a size either way); the assistant rejected it (run 2).
 - **Smith Prospect Jr helmet:** "Jr" is still not read as kids (known weakness; run 4).
+- **"Are bindings included?" FAQ:** says "Yes" for the Blizzard Cochise listed "Without Bindings", and "Not stated" for the Völkl Flair listed "Skis + vMotion 10 GW Bindings" (run 10).
 
 ## What was already seen before Phase 4
 
