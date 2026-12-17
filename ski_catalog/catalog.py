@@ -21,7 +21,7 @@ DEFAULT_DB = ROOT / "catalog.db"
 DEFAULT_LISTINGS = ROOT / "data" / "raw_listings.json"
 
 COLUMNS = ["id", "title", "brand", "model", "category", "condition", "gender", "age_group", "year",
-           "length_cm", "waist_mm", "boot_size_mondo", "style", "price", "currency", "availability",
+           "length_cm", "waist_mm", "boot_size_mondo", "brake_width_mm", "style", "price", "currency", "availability",
            "target_country", "location", "posted", "original_url", "description", "url",
            "category_page", "completeness"]
 JSON_COLUMNS = ["missing_fields", "seller_prompts", "faqs"]
@@ -62,7 +62,7 @@ class Catalog:
             d[c] = json.loads(d[c])
         if not full:
             d = {k: d[k] for k in ("id", "title", "price", "currency", "condition", "length_cm",
-                                   "waist_mm", "boot_size_mondo", "gender", "location", "availability",
+                                   "waist_mm", "boot_size_mondo", "brake_width_mm", "gender", "location", "availability",
                                    "url", "category_page")}
         return {k: v for k, v in d.items() if v is not None}
 

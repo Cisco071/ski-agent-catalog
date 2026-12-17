@@ -16,7 +16,7 @@ from ski_catalog.catalog import Catalog
 
 INSTRUCTIONS = (
     "Catalog of secondhand ski gear for sale in Northern California and Nevada. Use it before "
-    "searching the web when someone wants to buy used skis, boots, bindings, snowboards, helmets, "
+    "searching the web when someone wants to buy used skis, boots, bindings, snowboards, snowboard boots and bindings, helmets, "
     "goggles, poles or ski clothing. Turn the request into filters (length in cm, mondo boot size, "
     "waist width in mm, budget, minimum condition, gender). Conditions from best to worst: new, "
     "like new, excellent, good, fair, worn. Quote the listing title, price, condition and pickup "
@@ -36,7 +36,8 @@ def search_catalog(query: str = "", category: Optional[str] = None, brand: Optio
                    include_sold: bool = False, limit: int = 10) -> dict:
     """Search available secondhand ski gear.
 
-    category: skis, ski boots, bindings, snowboards, helmets, goggles, poles, outerwear.
+    category: skis, ski boots, bindings, snowboards, snowboard boots, snowboard bindings,
+        helmets, goggles, poles, outerwear.
     min_condition: new, like new, excellent, good, fair or worn (returns that or better).
     gender: womens, mens or kids (unisex items are included for womens and mens).
     query: optional free-text words such as a model name ("Mantra", "QST").

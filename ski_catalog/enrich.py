@@ -18,9 +18,16 @@ BRANDS = [
     "The North Face", "Black Crows", "Atomic", "Salomon", "Rossignol", "Volkl", "Völkl",
     "K2", "Head", "Nordica", "Blizzard", "Line", "Armada", "Burton", "Tecnica", "Lange",
     "Fischer", "Elan", "Dynastar", "Look", "Marker", "Smith", "Giro", "Oakley",
-    "Patagonia", "Leki",
+    "Patagonia", "Leki", "Dalbello", "Faction", "POC", "Tyrolia", "Arc'teryx", "Arc’teryx",
+    "Arcteryx", "Scarpa", "Dynafit", "Lib Tech", "Lib-Tech", "GNU", "Jones", "CAPiTA", "Union",
 ]
-BRAND_CANONICAL = {"völkl": "Volkl"}
+BRAND_CANONICAL = {"völkl": "Volkl", "arc’teryx": "Arc'teryx", "arcteryx": "Arc'teryx",
+                   "lib-tech": "Lib Tech", "capita": "CAPiTA"}
+# "Season" is a snowboard brand but also an everyday word ("used one season"), so it only
+# counts when capitalised and not counted or qualified like a span of time.
+_SEASON_BRAND = re.compile(r"(?<![A-Za-z])Season(?![A-Za-z])")
+_SEASON_AS_TIME = re.compile(r"(?:\d+|one|two|three|a|this|last|next|per|the|full|whole|half|every|each)"
+                             r"\s*$", re.IGNORECASE)
 
 # Known models -> category. Lets the parser classify listings that never say "ski".
 KNOWN_MODELS = {
@@ -46,6 +53,11 @@ def _find_brand(text: str) -> str | None:
         m = re.search(r"(?<![a-z])" + re.escape(b.lower()) + r"(?![a-z])", low)
         if m and (best is None or m.start() < best[0]):
             best = (m.start(), b)
+    for m in _SEASON_BRAND.finditer(text):
+        if not _SEASON_AS_TIME.search(text[:m.start()]):
+            if best is None or m.start() < best[0]:
+                best = (m.start(), "Season")
+            break
     if not best:
         return None
     return BRAND_CANONICAL.get(best[1].lower(), best[1])
@@ -64,8 +76,17 @@ def _find_model(text: str) -> tuple[str | None, str | None]:
     return hits[0][1], hits[0][2]
 
 
-def _find_category(text: str, model_cat: str | None) -> str | None:
+# Brands that make snowboard gear only, so their boots and bindings are snowboard boots and bindings.
+SNOWBOARD_ONLY_BRANDS = {"Burton", "Union", "Lib Tech", "GNU", "CAPiTA"}
+
+
+def _find_category(text: str, model_cat: str | None, brand: str | None = None) -> str | None:
     low = text.lower()
+    if "snowboard" in low or brand in SNOWBOARD_ONLY_BRANDS:
+        if re.search(r"\bboots?\b", low):
+            return "snowboard boots"
+        if re.search(r"\bbindings?\b", low):
+            return "snowboard bindings"
     if "snowboard" in low:
         return "snowboards"
     if re.search(r"\bhelmet", low):
@@ -78,6 +99,9 @@ def _find_category(text: str, model_cat: str | None) -> str | None:
         return "outerwear"
     if re.search(r"\bboots?\b", low) or "mondo" in low:
         return "ski boots"
+    # "Ski Bindings" names bindings; "Skis + ... Ski Bindings" is a pair of skis sold with bindings.
+    if re.search(r"\bski bindings?\b", low) and not re.search(r"\bskis\b", low):
+        return "bindings"
     if model_cat:
         return model_cat
     if re.search(r"\bskis?\b", low):
@@ -98,7 +122,7 @@ def _numbers(text: str) -> list[tuple[float, str, int]]:
 def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
     low = text.lower()
     nums = _numbers(low)
-    length = waist = mondo = None
+    length = waist = mondo = brake = None
     years = {n for n, _, _ in nums if 2000 <= n <= 2030}
 
     if category in ("skis", "snowboards", "poles"):
@@ -125,6 +149,12 @@ def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
                         continue
                     length = n
                     break
+    if category == "bindings":
+        # On ski bindings a width in mm is the brake width (it must be at least the ski's waist).
+        for n, after, _ in nums:
+            if after.lstrip().startswith("mm"):
+                brake = n
+                break
     if category == "ski boots":
         m = re.search(r"(?:mondo|size)\s*(\d{2}(?:\.5)?)", low) or re.search(r"(\d{2}(?:\.5)?)\s*mondo", low)
         if m:
@@ -135,7 +165,8 @@ def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
                     mondo = n
                     break
     as_int = lambda v: int(v) if v is not None and v == int(v) else v
-    return {"length_cm": as_int(length), "waist_mm": as_int(waist), "boot_size_mondo": mondo}
+    return {"length_cm": as_int(length), "waist_mm": as_int(waist), "boot_size_mondo": mondo,
+            "brake_width_mm": as_int(brake)}
 
 
 def _find_condition(text: str) -> str | None:
@@ -162,6 +193,10 @@ def _find_gender(text: str) -> str:
     if re.search(r"\b(kids?|junior|youth)\b", low):
         return "kids"
     if re.search(r"\bwom[ae]n'?s?\b", low):
+        return "womens"
+    # A standalone capital W after a model number or letter ("90 C W", "Cruise 95 W") marks a
+    # women's model. Not "GW" (GripWalk soles) and not "W/" ("with").
+    if re.search(r"(?:\d\s?|(?<![A-Za-z])[A-Z]\s)W(?![\w/'’])", text):
         return "womens"
     if re.search(r"\bmen'?s\b", low):
         return "mens"
@@ -210,6 +245,8 @@ def _faqs(rec: dict[str, Any], text: str) -> list[dict[str, str]]:
         size_bits.append(f"{rec['waist_mm']} mm underfoot")
     if rec.get("boot_size_mondo"):
         size_bits.append(f"mondo size {rec['boot_size_mondo']}")
+    if rec.get("brake_width_mm"):
+        size_bits.append(f"{rec['brake_width_mm']} mm brake (fits skis up to that waist width)")
     faqs.append({"q": "What size is it?",
                  "a": ", ".join(size_bits) if size_bits else "The seller has not given a size yet."})
     faqs.append({"q": "What condition is it in?",
@@ -230,6 +267,8 @@ def _faqs(rec: dict[str, Any], text: str) -> list[dict[str, str]]:
 REQUIRED_FOR_AGENTS = {
     "skis": ["brand", "model", "length_cm", "waist_mm", "condition", "year"],
     "snowboards": ["brand", "model", "length_cm", "condition", "year"],
+    "snowboard boots": ["brand", "model", "condition", "year"],
+    "snowboard bindings": ["brand", "model", "condition"],
     "ski boots": ["brand", "model", "boot_size_mondo", "condition", "year"],
     "bindings": ["brand", "model", "condition"],
 }
@@ -250,7 +289,7 @@ def enrich(raw: dict[str, Any]) -> dict[str, Any]:
     text = raw["text"].strip()
     brand = _find_brand(text)
     model, model_cat = _find_model(text)
-    category = _find_category(text, model_cat)
+    category = _find_category(text, model_cat, brand)
     sizes = _find_sizes(text, category)
     rec: dict[str, Any] = {
         "id": raw["id"],
@@ -279,6 +318,8 @@ def enrich(raw: dict[str, Any]) -> dict[str, Any]:
         title_bits.append(f"{rec['length_cm']}cm")
     if rec["boot_size_mondo"]:
         title_bits.append(f"Mondo {rec['boot_size_mondo']}")
+    if rec["brake_width_mm"]:
+        title_bits.append(f"{rec['brake_width_mm']}mm brake")
     if rec["gender"] in ("womens", "kids"):
         title_bits.append(f"({rec['gender'].title()})")
     rec["title"] = " ".join(b for b in title_bits if b)
