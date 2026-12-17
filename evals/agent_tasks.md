@@ -44,13 +44,13 @@ The first three are the examples on the connector's landing page; a test checks 
 | 1 | Find me used all-mountain skis around 160 cm, under $400. | Yes |
 | 2 | I wear a 26.5 ski boot. Anything in good shape or better? | Yes |
 | 3 | Skis for my kid, about 135 cm. | Yes |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
-| 9 | | |
-| 10 | | |
+| 4 | Find me a helmet for skiing | |
+| 5 | Find me skis for an adult of average height | |
+| 6 | Find me a pair of ski poles | |
+| 7 | Find me a boot for skiing, size 26 | |
+| 8 | Find me a snowboard for a new skier, reasonably priced | |
+| 9 | Look for some Salomon ski boots | |
+| 10 | look for ski options budget under 200 dollars and what to consider for each one | |
 
 ## Part B: results
 
