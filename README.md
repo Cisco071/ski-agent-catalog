@@ -221,7 +221,7 @@ Under the project's evaluation rule these are not fixed against this set. It is 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **31.5 hours are logged so far**, with 13.5 to go. How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **38 hours are logged so far**; the plan below adds 10 more, for 48 (45 required). How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -238,9 +238,12 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-11-10 | Applied AI chat with the co-builder and an Evening & Weekend MBA student (was going to join the team): kept building the idea together; the team did not move forward and the co-builder later left the project | Project selection and problem definition | 0.5 |
 | 2026-11-12 | AI Entrepreneurship Meetup and Founder Matching: discussed the agent catalog idea with peers who may join the class and the team | Project selection and problem definition | 2 |
 | Week before Thanksgiving | Problem definition: over the week before Thanksgiving, tried to get AI agents to find secondhand ski gear for a Thanksgiving trip; they could not find what we wanted | Project selection and problem definition | 2 |
+| 2026-11-23 | Agentic commerce ecosystem mapping, a deliverable made with the team | Research and project design | 2 |
+| 2026-11-30 | Tested which idea would work: tried AI shopping assistants on real buying tasks, researched existing solutions, compared candidate niches | Research and project design | 2 |
 | 2026-12-01 | User interview: Haas MBA classmate on which category to start with and how to fill the catalog and onboard sellers | Research and project design | 1 |
 | 2026-12-02 | Weekly team meeting on the agentic commerce catalog | Research and project design | 1 |
 | 2026-12-07 | Mystery shopping: talked with staff at a store that sells used ski equipment | Research and project design | 1 |
+| 2026-12-07 | Tested which idea would work: tried AI shopping assistants on real buying tasks, researched existing solutions, compared candidate niches | Research and project design | 2 |
 | 2026-12-09 | User interview: product team lead at a DTC e-commerce brand on how AI agents read catalogs and why secondhand listings fail | Research and project design | 1 |
 | 2026-12-09 | User interview: frequent online shopper and seller | Research and project design | 1 |
 | 2026-12-09 | Weekly team meeting on the agentic commerce catalog | Research and project design | 1 |
@@ -255,20 +258,36 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-16 | Landing page for new users at the server address (connect steps, examples checked against real listings), walked through it as a newcomer in a browser; set up the Phase 4 agent-task sheet | Implementation | 0.25 |
 | 2026-12-16 | Pushed to GitHub (private) and deployed on Render; tested the public connector and landing page from outside; fixed the connector address being cut off on phones | Implementation | 0.5 |
 | 2026-12-17 | Phase 4 prep: answer key of what the catalog really holds for each buyer request, a script that checks and summarizes the scored runs, and step-by-step run instructions; wrote and froze requests 4-10 and built their answer key; checked the redeploy | Testing, evaluation and iteration | 0.25 |
-| | **Logged so far** | | **31.5** |
+| 2026-12-17 | Submission prep: removed classmates' names from the repository history, made the repository public, checked the public connector with MCP Inspector, updated the README, checked deliverables against the brief, planned the remaining hours | Documentation, hour log and submission | 0.5 |
+| | **Logged so far** | | **38** |
 
 **Plan vs logged**
 
 | Task | Planned | Logged so far |
 |---|---|---|
 | Project selection and problem definition | 4 | 12.5 |
-| Research and project design | 6 | 7 |
+| Research and project design | 6 | 13 |
 | Implementation | 20 | 6 |
 | Testing, evaluation and iteration | 10 | 4.5 |
-| Documentation, hour log and submission | 5 | 1.5 |
-| **Total** | **45** | **31.5** |
+| Documentation, hour log and submission | 5 | 2 |
+| **Total** | **45** | **38** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
+
+**Plan to finish (not yet logged).** Target: 48 hours, a margin above the 45 required. Each item moves into the log above with its real time once it is done; until then it is not counted.
+
+| When | Work | Task | Planned hours |
+|---|---|---|---|
+| Dec 17 | Phase 4: 20 runs with and without the connector, scored against the answer key; summary in this README | Testing, evaluation and iteration | 1.5 |
+| Dec 17 | First-time user test (Phase 4, Part C) | Testing, evaluation and iteration | 0.5 |
+| Dec 17 | Hand-check the 13 SidelineSwap labels written by a Claude agent | Testing, evaluation and iteration | 0.5 |
+| Dec 17–18 | Add real listings by hand to reach 50–100 (27 today), product facts only (no automatic scraping, per `CLAUDE.md`) | Implementation | 3 |
+| Dec 18 | Freeze part of the new listings as a fresh test set and label them, before any fix | Testing, evaluation and iteration | 1.5 |
+| Dec 18 | SidelineSwap adapter (reads its New/Used field) and fixes for errors found in Phase 4 | Implementation | 2 |
+| Dec 18 | Score the fresh test set once; re-run the Phase 4 requests that failed | Testing, evaluation and iteration | 1 |
+| | **Total planned** | | **10** |
+
+Documentation time is logged as it is done.
 
 **After submission** (Dec 17, 2026, end of Fall B): the study continues in AI Entrepreneurship, Spring 2027, with the next steps in section 7.
 
