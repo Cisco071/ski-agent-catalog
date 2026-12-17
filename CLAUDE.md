@@ -18,19 +18,17 @@ python evals/run_evals.py        # regenerates evals/eval_report.md
 
 ## Rules
 
-1. **Keep the evaluation honest.** The newest real-listing set is test data. As of Phase 1, `data/real_*_sidelineswap.json` has been scored once and is now development data, like evo and `data/heldout_*`; the next fixes need a fresh test set, frozen first (see `docs/test_sets.md` and `docs/new_test_set.md`). Never change extraction rules while looking at a test set's errors and then report that set's score as unseen. If you tune on a set, move it to development and collect a fresh test set first. Report development and test scores separately.
+1. **Keep the evaluation honest.** The newest real-listing set is test data. `data/real_*_sidelineswap.json` (Phase 1) and `data/real_*_sidelineswap2.json` (Dec 17) have each been scored once and are now development data, like evo and `data/heldout_*`; the next fixes need a fresh test set, frozen first (see `docs/test_sets.md` and `docs/new_test_set.md`). Never change extraction rules while looking at a test set's errors and then report that set's score as unseen. If you tune on a set, move it to development and collect a fresh test set first. Report development and test scores separately.
 2. **Every change ships with a test.** Bug fixes start with a failing test that reproduces the bug.
 3. **Data sources.** Do not crawl or scrape websites automatically. Real listings come from (a) small hand-collected snapshots saved in `data/`, (b) a partner's official feed or API, or (c) sellers entering them. Store only product facts (name, size, condition, price, link, source, date collected). Never store seller names, phone numbers, emails or addresses. Always keep `original_url` and `source`.
 4. **Read-only by default.** Public MCP tools only read the catalog. Anything that writes (creating or editing listings) needs authentication and is a separate phase.
 5. **Secrets** (API keys, tokens) come from environment variables, never from files in the repo.
 6. **Keep the README current.** When behavior, setup or results change, update `README.md` and regenerate `evals/eval_report.md`.
 
-## Known weaknesses (from the SidelineSwap test, evals/eval_report.md)
+## Known weaknesses (from SidelineSwap test set 2, evals/eval_report.md)
 
-- evo and SidelineSwap have adapters. SidelineSwap's "Used" carries no grade, so most of its listings have no condition.
-- `data/real_*_sidelineswap2.json` (25 listings, frozen 2026-12-17) is the current test set: not yet labelled or scored, kept out of the catalog (`UNSCORED_TEST_SETS`). Do not open its listings; check it only with `evals/check_test_set.py sidelineswap2`.
-- Unknown brands are missed (Full Tilt, Scott, Obermeyer, Anon, Whitewood); a fixed brand list does not scale.
-- "Custom Shell" in a boot name is read as outerwear; "Snowboard or ski Goggles" is read as a snowboard.
-- "Jr" is not read as kids.
-- Slang conditions ("beat up", "ok condition") are not understood.
+- `data/real_*_sidelineswap2.json` (25 listings) was frozen, labelled blind and scored once on 2026-12-17: 169/175 (97%) at commit `4d18c61`. It is now development data and in the catalog. The next fixes need a new test set, frozen first.
+- Unknown brands are still the main miss (Olin, Shred, Red, Casco, Ramy); a fixed brand list does not scale.
+- SidelineSwap's "Used" carries no grade, so most of its listings have no condition.
+- Kids' items named without an explicit word ("Fun Girl") are read as unisex.
 - SidelineSwap labels were written by a Claude agent and are not yet checked by hand.

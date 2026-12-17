@@ -29,7 +29,7 @@ MAX_QUERY_TERMS = 20
 
 # Frozen test sets not yet scored (CLAUDE.md rule 1). Their listings stay out of the public catalog,
 # so nobody reads them through search results before the one scoring run. Remove a name once scored.
-UNSCORED_TEST_SETS = {"sidelineswap2"}
+UNSCORED_TEST_SETS: set[str] = set()  # sidelineswap2 was scored once on 2026-12-17 (commit 4d18c61)
 
 
 def REAL_LISTING_FILES() -> list[Path]:

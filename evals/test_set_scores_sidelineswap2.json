@@ -1,0 +1,82 @@
+{
+  "name": "sidelineswap2",
+  "listings": 25,
+  "right": 169,
+  "total": 175,
+  "per_field": {
+    "brand": [
+      20,
+      25
+    ],
+    "category": [
+      25,
+      25
+    ],
+    "length_cm": [
+      25,
+      25
+    ],
+    "boot_size_mondo": [
+      25,
+      25
+    ],
+    "waist_mm": [
+      25,
+      25
+    ],
+    "condition": [
+      25,
+      25
+    ],
+    "gender": [
+      24,
+      25
+    ]
+  },
+  "errors": [
+    [
+      "S028",
+      "brand",
+      null,
+      "Olin",
+      "All Mountain 170 cm Olin Dstl Skis With Bindings (Used) | 170 cm | Used"
+    ],
+    [
+      "S036",
+      "gender",
+      "unisex",
+      "kids",
+      "Rossignol Fun Girl Ski Boots | Mondo 22/22.5 | 265 mm Sole Length | Mondo 22 & 22.5 | Used"
+    ],
+    [
+      "S048",
+      "brand",
+      null,
+      "Shred",
+      "Shred GS Race Helmet-Small | Small | New"
+    ],
+    [
+      "S055",
+      "brand",
+      null,
+      "RED",
+      "Unisex Small Red Trace Helmet (Used) | Small | Used"
+    ],
+    [
+      "S061",
+      "brand",
+      null,
+      "Casco",
+      "SALE - NEW - CASCO Sport Goggles w/Changeable Lenses and Protective Case |  | New"
+    ],
+    [
+      "S098",
+      "brand",
+      null,
+      "Ramy",
+      "Ramy Canada 115cm Ski Poles | 46in (115cm) | Used"
+    ]
+  ],
+  "commit": "4d18c61",
+  "scored_on": "2026-12-17"
+}
