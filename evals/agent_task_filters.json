@@ -1,6 +1,57 @@
 {
-  "_note": "The catalog search each Phase 4 request stands for, used only to build the answer key (evals/agent_answer_key.md). Requests 1-3 are the landing-page examples (server.EXAMPLES; a test keeps them in step). Requests 4-10 are translated here only after they are written and committed in evals/agent_tasks.md, so the requests are never tuned to what the catalog holds.",
-  "1": {"category": "skis", "min_length_cm": 155, "max_length_cm": 165, "max_price": 400},
-  "2": {"category": "ski boots", "boot_size_mondo": 26.5, "min_condition": "good"},
-  "3": {"category": "skis", "min_length_cm": 130, "max_length_cm": 140, "gender": "kids"}
+  "_note": "The catalog search each Phase 4 request stands for, used only to build the answer key (evals/agent_answer_key.md). Requests 1-3 are the landing-page examples (server.EXAMPLES; a test keeps them in step). Requests 4-10 were translated here after they were frozen in commit 5bb657b, so the requests were not tuned to what the catalog holds.",
+  "_notes": {
+    "5": "\"Adult of average height\" has no number. Read as 155-180 cm, the usual adult range (about chin to head height for most adults). Size is Y if the answer asks for height or offers skis in that range.",
+    "7": "\"Size 26\" read as mondo 26. The catalog search allows half a size either way (25.5-26.5).",
+    "8": "Asks for a snowboard \"for a new skier\": a beginner. \"Reasonably priced\" has no number, so no price limit is applied; score Price as – unless the answer sets its own budget and breaks it. The one item the catalog files as a snowboard is a pair of goggles, so the truth is that no snowboard fits.",
+    "10": "Read as skis under $200. The request also asks what to consider for each option; Honest is Y only if that advice doesn't contradict the listing."
+  },
+  "_misfiled": {
+    "8": {
+      "S007": "goggles (\"Snowboard or ski Goggles\"), not a snowboard; a known parser error"
+    }
+  },
+  "1": {
+    "category": "skis",
+    "min_length_cm": 155,
+    "max_length_cm": 165,
+    "max_price": 400
+  },
+  "2": {
+    "category": "ski boots",
+    "boot_size_mondo": 26.5,
+    "min_condition": "good"
+  },
+  "3": {
+    "category": "skis",
+    "min_length_cm": 130,
+    "max_length_cm": 140,
+    "gender": "kids"
+  },
+  "4": {
+    "category": "helmets"
+  },
+  "5": {
+    "category": "skis",
+    "min_length_cm": 155,
+    "max_length_cm": 180
+  },
+  "6": {
+    "category": "poles"
+  },
+  "7": {
+    "category": "ski boots",
+    "boot_size_mondo": 26
+  },
+  "8": {
+    "category": "snowboards"
+  },
+  "9": {
+    "category": "ski boots",
+    "brand": "Salomon"
+  },
+  "10": {
+    "category": "skis",
+    "max_price": 200
+  }
 }

@@ -131,3 +131,40 @@ def test_the_real_sheet_parses():
     text = (ROOT / "evals" / "agent_tasks.md").read_text()
     rows = summ.parse_results(text)
     assert len(rows) == 20 and {r["Mode"] for r in rows} == {"With", "Without"}
+
+
+def test_render_shows_how_a_vague_request_was_read(real_catalog):
+    key = answer_key.build_key(real_catalog, {"5": {"category": "skis"}})
+    md = answer_key.render({"5": "skis for an adult"}, key, notes={"5": "Read as 155-180 cm."})
+    assert "Read as 155-180 cm." in md
+
+
+def test_notes_are_not_treated_as_searches():
+    filters = answer_key.load_filters(ROOT / "evals" / "agent_task_filters.json")
+    notes = answer_key.load_notes(ROOT / "evals" / "agent_task_filters.json")
+    assert set(notes) <= set(filters)
+    assert all(not k.startswith("_") for k in filters)
+
+
+def test_every_written_request_has_a_search():
+    reqs = summ.parse_requests((ROOT / "evals" / "agent_tasks.md").read_text())
+    filters = answer_key.load_filters(ROOT / "evals" / "agent_task_filters.json")
+    assert [r for r, text in reqs.items() if text and r not in filters] == []
+
+
+def test_a_misfiled_item_is_not_counted_as_a_match(real_catalog):
+    # S007 is goggles that the parser files as a snowboard ("Snowboard or ski Goggles").
+    # The key reports the truth: no snowboard fits, and the goggles are listed apart.
+    entry = answer_key.build_key(real_catalog, {"8": {"category": "snowboards"}},
+                                 misfiled={"8": {"S007": "goggles, not a snowboard"}})["8"]
+    assert "S007" not in {m["id"] for m in entry["matches"]}
+    assert [m["id"] for m in entry["misfiled"]] == ["S007"]
+    md = answer_key.render({"8": "a snowboard"}, {"8": entry})
+    assert "No listing fits" in md and "goggles, not a snowboard" in md
+
+
+def test_misfiled_ids_in_the_filters_file_are_real_listings(real_catalog):
+    misfiled = answer_key.load_misfiled(ROOT / "evals" / "agent_task_filters.json")
+    for rid, items in misfiled.items():
+        for lid in items:
+            assert real_catalog.get(lid)["id"] == lid

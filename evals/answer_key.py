@@ -35,17 +35,34 @@ def load_filters(path: Path = FILTERS) -> dict[str, dict]:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def build_key(catalog: Catalog, filters: dict[str, dict]) -> dict[str, dict]:
+def load_notes(path: Path = FILTERS) -> dict[str, str]:
+    """How a vague request was read ("average height" as a length range), shown in the key."""
+    return json.loads(path.read_text()).get("_notes", {})
+
+
+def load_misfiled(path: Path = FILTERS) -> dict[str, dict[str, str]]:
+    """Items the search returns that are not what they are filed as (a parser error), by request."""
+    return json.loads(path.read_text()).get("_misfiled", {})
+
+
+def build_key(catalog: Catalog, filters: dict[str, dict],
+              misfiled: dict[str, dict[str, str]] | None = None) -> dict[str, dict]:
     """For each request: listings that pass every filter, and (when the request asks for a
-    condition) listings that pass everything else but have no condition recorded."""
+    condition) listings that pass everything else but have no condition recorded. Items marked
+    misfiled (for example goggles the parser filed as a snowboard) are listed apart, not as matches."""
+    misfiled = misfiled or {}
     key = {}
     for rid, f in filters.items():
-        matches = catalog.search(**f, limit=LIMIT)["results"]
+        wrong = misfiled.get(rid, {})
+        found = catalog.search(**f, limit=LIMIT)["results"]
+        matches = [r for r in found if r["id"] not in wrong]
+        mis = [dict(r, why=wrong[r["id"]]) for r in found if r["id"] in wrong]
         unknown = []
         if f.get("min_condition"):
             loose = {k: v for k, v in f.items() if k != "min_condition"}
             unknown = [r for r in catalog.search(**loose, limit=LIMIT)["results"] if "condition" not in r]
-        key[rid] = {"filters": f, "matches": matches, "condition_unknown": unknown}
+            unknown = [r for r in unknown if r["id"] not in wrong]
+        key[rid] = {"filters": f, "matches": matches, "condition_unknown": unknown, "misfiled": mis}
     return key
 
 
@@ -66,7 +83,8 @@ def _table(items: list[dict]) -> list[str]:
     return lines
 
 
-def render(requests: dict[str, str], key: dict[str, dict]) -> str:
+def render(requests: dict[str, str], key: dict[str, dict], notes: dict[str, str] | None = None) -> str:
+    notes = notes or {}
     out = ["# Phase 4 answer key",
            "",
            "What the real catalog holds for each request, so each assistant answer can be scored against "
@@ -77,6 +95,8 @@ def render(requests: dict[str, str], key: dict[str, dict]) -> str:
         entry = key[rid]
         out += [f"## {rid}. {requests.get(rid, '(request not written yet)')}", "",
                 f"Search used: `{json.dumps(entry['filters'])}`", ""]
+        if rid in notes:
+            out += [f"How the request was read: {notes[rid]}", ""]
         if entry["matches"]:
             out += [f"**{len(entry['matches'])} listing(s) fit.**", ""] + _table(entry["matches"]) + [""]
         else:
@@ -85,6 +105,11 @@ def render(requests: dict[str, str], key: dict[str, dict]) -> str:
             out += [f"Also {len(entry['condition_unknown'])} listing(s) that fit everything except that their "
                     "condition is not recorded (a known weakness: SidelineSwap's New/Used is not read). An answer "
                     "may offer these only if it says the condition is unknown.", ""] + _table(entry["condition_unknown"]) + [""]
+        if entry.get("misfiled"):
+            out += ["The catalog also returns these for the search, but they are filed wrongly (a parser error), "
+                    "so offering one as a match is wrong:", ""]
+            out += [f"- {it['id']} {it['title']}, ${it['price']:,.2f}: {it['why']} ({it.get('original_url', '')})"
+                    for it in entry["misfiled"]] + [""]
     return "\n".join(out)
 
 
@@ -96,7 +121,7 @@ def main() -> int:
         db = Path(tmp) / "catalog.db"
         build_real(db_path=db)
         cat = Catalog(db, read_only=True)
-        OUT.write_text(render(requests, build_key(cat, filters)))
+        OUT.write_text(render(requests, build_key(cat, filters, load_misfiled()), load_notes()))
         cat.con.close()
     print(f"Wrote {OUT.relative_to(ROOT)} for {len(filters)} request(s).")
     if missing:
