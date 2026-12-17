@@ -187,7 +187,7 @@ Many real listings don't state a waist width, so a strict "all-mountain" filter 
 
 ## 5. Evaluation results
 
-**On 13 real SidelineSwap listings that the rules were never changed against, the catalog extracted 84% of fields correctly (76 of 91).** That is the honest number. The listings were frozen, hashed and labelled before any Phase 1 fix, and scored once with the rules committed (commit `eb8765a`). The labels were written by a separate Claude agent from the listing text, without seeing the parser, and have not yet been checked by hand (`docs/test_sets.md`). Full detail is in `evals/eval_report.md`.
+**On 13 real SidelineSwap listings that the rules were never changed against, the catalog extracted 84% of fields correctly (76 of 91).** That is the honest number. The listings were frozen, hashed and labelled before any Phase 1 fix, and scored once with the rules committed (commit `d3d0ecc`). The labels were written by a separate Claude agent from the listing text, without seeing the parser, and have not yet been checked by hand (`docs/test_sets.md`). Full detail is in `evals/eval_report.md`.
 
 Scores are reported by the role each set played:
 

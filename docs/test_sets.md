@@ -18,4 +18,6 @@ A test set is frozen before any extraction rule is changed, and scored exactly o
 
 **How the labels were made.** A separate Claude agent wrote them from the listing text only. It started with no conversation context, did not read the parser code, did not run the parser, and did not open the listing pages. Its report back gave only ids and field names, so the session that fixes the parser has not seen the listings or labels. The labels are not yet checked by hand. The labeller flagged 7 labels as uncertain: S004 gender, S005 gender, S006 category, S006 boot_size_mondo, S008 gender, S012 gender, S013 boot_size_mondo.
 
-**Status: scored once on 2026-12-16 at commit `eb8765a`: 76/91 fields correct (84%).** The hashes were re-checked just before scoring and matched. The result is in `evals/test_set_scores.json`. From now on this set is development data.
+*On 2026-12-17 the git history was rewritten once, to remove classmates' names before the repository was made public. Only README.md and docs/hours_log.csv changed; every commit keeps its original date and order, and the frozen files and their SHA-256 hashes are untouched. Commit IDs cited here are the new ones (`eb8765a` became `d3d0ecc`).*
+
+**Status: scored once on 2026-12-16 at commit `d3d0ecc`: 76/91 fields correct (84%).** The hashes were re-checked just before scoring and matched. The result is in `evals/test_set_scores.json`. From now on this set is development data.
