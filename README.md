@@ -32,7 +32,17 @@ AI shopping agents cannot reliably find secondhand gear. We saw this first-hand 
 
 Agents trust stable, structured product data. Secondhand listings are free text on short-lived pages, so agents skip them or describe them badly.
 
-**Scope history.** On November 3 we proposed a layer that lets AI agents find each other and exchange work with a verifiable record of what each side authorized; Prof. Mas confirmed it was in scope. The research below narrowed it to the first piece an agent needs before any transaction: finding trustworthy, structured information about what is for sale, starting with one niche.
+**Scope history: how the idea was narrowed.** The project started broader than a ski catalog. Each step below narrowed it:
+
+| Date | Step | What came out of it |
+|---|---|---|
+| Oct 30 – early Nov | **Prototype in Lovable** (solo). Built an app in which an AI agent evaluates how agent-friendly an online shopping site is. The Lovable account was opened on Oct 30. | Scoring sites is not the solution: a low score does not make a site's products any easier for an agent to use. What agents need is the sellers' content itself, moved out of individual sites into a shared repository that connects sellers and agents. That became the core idea of this project. |
+| Nov 3 | **Meeting with a classmate (co-builder)** (classmate, co-builder at the time). | Proposed a layer that lets AI agents find each other and exchange work with a verifiable record of what each side authorized. The scope was sent to Prof. Mas, who confirmed it was in scope. |
+| Nov 10 | **"Applied AI chat" with the co-builder and an Evening & Weekend MBA student** (12:00–12:30, per the calendar). | Kept building the idea together. *Confirm: is the second student the Evening & Weekend MBA student we met?* |
+| After Nov 10 | **The co-builder left the project.** | The project continued with Francisco as the sole author, and with the AI Entrepreneurship team for the weekly touchpoints from Dec 2. |
+| Nov 12 onward | **Narrowing through research** (section 2). | From the agent-to-agent layer to its first piece: finding trustworthy, structured information about what is for sale, starting with one niche (secondhand ski gear) chosen from the Thanksgiving test and the Dec 1 interview. |
+
+The Lovable prototype and the meetings with the co-builder are prework: they set the problem but share no code with this repository.
 
 **Success criteria**
 
@@ -199,12 +209,14 @@ Under the project's evaluation rule these are not fixed against this set. It is 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **11 hours are logged so far**, counting each interview as 1 hour; rows marked *add* still need the real time spent.
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **11.5 hours are logged so far**, counting each interview as 1 hour; rows marked *add* still need the real time spent.
 
 | Date | Activity | Task | Hours |
 |---|---|---|---|
 | 2026-10-23 | Reviewed the study plan template; submitted the independent study request | Project selection and problem definition | *add* |
-| 2026-11-03 | Scoped the agent-to-agent idea with a classmate (co-builder); sent scope to Prof. Mas | Project selection and problem definition | *add* |
+| 2026-10-30 | Lovable prototype: an agent that rates how agent-friendly a shopping site is; concluded the answer is moving seller content into a shared repository instead | Project selection and problem definition | *add* |
+| 2026-11-03 | Meeting with a classmate (co-builder): scoped the agent-to-agent idea; sent scope to Prof. Mas | Project selection and problem definition | *add* |
+| 2026-11-10 | "Applied AI chat" with the co-builder and an Evening & Weekend MBA student (12:00–12:30) | Project selection and problem definition | 0.5 |
 | 2026-11-12 | AI Entrepreneurship Meetup and Founder Matching: discussed the idea with peers who may join the class and team | Project selection and problem definition | 2 |
 | Week before Thanksgiving | Problem definition: tried, over several attempts, to get AI agents to find secondhand ski gear; they could not | Project selection and problem definition | 2 |
 | 2026-12-01 | Interview: Haas MBA classmate | Research and project design | 1 |
@@ -218,18 +230,18 @@ The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also 
 | 2026-12-16 | Built enrichment, catalog and MCP server (with Claude as coding assistant) | Implementation | *add* |
 | 2026-12-16 | Wrote tests and evaluation; reviewed held-out errors | Testing, evaluation and iteration | *add* |
 | 2026-12-17 | Wrote the delivery note, README and hours log | Documentation, hour log and submission | *add* |
-| | **Logged so far** | | **11** |
+| | **Logged so far** | | **11.5** |
 
 **Plan vs logged**
 
 | Task | Planned | Logged so far |
 |---|---|---|
-| Project selection and problem definition | 4 | 4 |
+| Project selection and problem definition | 4 | 4.5 |
 | Research and project design | 6 | 7 |
 | Implementation | 20 | 0 |
 | Testing, evaluation and iteration | 10 | 0 |
 | Documentation, hour log and submission | 5 | 0 |
-| **Total** | **45** | **11** |
+| **Total** | **45** | **11.5** |
 
 ## 7. Limitations and next steps
 
