@@ -190,7 +190,7 @@ Many real listings don't state a waist width, so a strict "all-mountain" filter 
 
 ## 5. Evaluation results
 
-**On 25 new real SidelineSwap listings that the rules were never changed against, the catalog extracted 97% of fields correctly (169 of 175).** That is the honest number. The 25 were picked at random from 100 hand-collected listings, frozen and hashed, then labelled blind by a separate Claude agent, all before the post-Phase 4 fixes; they were scored once with the rules committed (commit `4d18c61`). The first SidelineSwap test, in Phase 1, scored 84% (76 of 91) on 13 listings. The labels have not yet been checked by hand (`docs/test_sets.md`). Full detail is in `evals/eval_report.md`.
+**On 25 new real SidelineSwap listings that the rules were never changed against, the catalog extracted 97% of fields correctly (169 of 175).** That is the honest number. The 25 were picked at random from 100 hand-collected listings, frozen and hashed, then labelled blind by a separate Claude agent, all before the post-Phase 4 fixes; they were scored once with the rules committed (commit `4d18c61`). The first SidelineSwap test, in Phase 1, scored 84% (76 of 91) on 13 listings. Francisco checked all 38 SidelineSwap labels by hand on Dec 17 and approved them with no corrections (`docs/test_sets.md`). Full detail is in `evals/eval_report.md`.
 
 Scores are reported by the role each set played:
 
@@ -312,7 +312,7 @@ Documentation time is logged as it is done. The fixes and scoring planned at 4 h
 - Rule-based extraction misses brands it does not know (on the SidelineSwap test: Full Tilt, Scott, Obermeyer, Anon, Whitewood) and slang conditions such as "beat up" or "ok condition".
 - Skis listed "with bindings" but without the word "skis" can still be filed as bindings; "shell" in a boot name reads as outerwear; "Jr" is not read as kids.
 - Two sources have adapters (evo, SidelineSwap). SidelineSwap sellers can only mark an item New or Used, and "Used" carries no grade, so 639 of the 1,027 live listings have no graded condition and drop out of "good or better" searches. Every SidelineSwap result still shows the seller's New or Used (`source_condition`: 646 Used, 367 New), and the condition answer says "marked Used, no grade given"; a grade is kept when the listing text gives one.
-- The SidelineSwap labels were written by a Claude agent and are not yet checked by hand.
+- The SidelineSwap labels were written by a Claude agent; one person checked them by hand and approved them with no corrections, so they have no second-reader agreement figure.
 - 1,027 real listings (14 from evo.com, 1,013 from SidelineSwap), 351 of them with no recognized brand; the synthetic listings are used only for development and tests. No photos, no live marketplace feed, no payments or seller identity yet.
 - The connector runs on Render's free plan: it sleeps after 15 idle minutes, and the first request after that can take about a minute. Render builds the Docker image; it was never built locally (no Docker on the build machine).
 - The listings were collected on Dec 16–17, 2026, so items may have sold since; results tell Claude to confirm on the original page.

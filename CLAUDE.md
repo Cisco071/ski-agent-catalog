@@ -33,4 +33,4 @@ python evals/run_evals.py        # regenerates evals/eval_report.md
 - Unknown brands are still the main miss (Olin, Shred, Red, Casco, Ramy); a fixed brand list does not scale.
 - SidelineSwap's "Used" carries no grade, so most of its listings have no condition.
 - Kids' items named without an explicit word ("Fun Girl") are read as unisex.
-- SidelineSwap labels were written by a Claude agent and are not yet checked by hand.
+- SidelineSwap labels (sets 1 and 2) were written by a Claude agent and approved by Francisco on 2026-12-17 with no corrections.
