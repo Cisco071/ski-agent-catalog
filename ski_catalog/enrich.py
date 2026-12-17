@@ -1,0 +1,310 @@
+"""Turn a free-text secondhand listing into a structured, agent-readable catalog record.
+
+The fields follow the shape of the OpenAI product catalog (title, description, url,
+brand, availability, price, target country, category, age group, gender) and add the
+attributes a ski buyer actually filters on (length, boot size, waist width, condition).
+
+The enrichment is deterministic (dictionaries + regular expressions) so it is cheap,
+fast and fully testable. Every record also lists what is missing and the questions to
+ask the seller at onboarding, following the interview finding that secondhand listings
+fail with AI agents mainly because they lack structured data.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+BRANDS = [
+    "The North Face", "Black Crows", "Atomic", "Salomon", "Rossignol", "Volkl", "Völkl",
+    "K2", "Head", "Nordica", "Blizzard", "Line", "Armada", "Burton", "Tecnica", "Lange",
+    "Fischer", "Elan", "Dynastar", "Look", "Marker", "Smith", "Giro", "Oakley",
+    "Patagonia", "Leki",
+]
+BRAND_CANONICAL = {"völkl": "Volkl"}
+
+# Known models -> category. Lets the parser classify listings that never say "ski".
+KNOWN_MODELS = {
+    "bent": ("Bent", "skis"), "qst": ("QST", "skis"), "mantra": ("Mantra", "skis"),
+    "mindbender": ("Mindbender", "skis"), "black pearl": ("Black Pearl", "skis"),
+    "kore": ("Kore", "skis"), "pandora": ("Pandora", "skis"), "atris": ("Atris", "skis"),
+    "ranger": ("Ranger", "skis"), "arv": ("ARV", "skis"), "m-free": ("M-Free", "skis"),
+    "ripstick": ("Ripstick", "skis"), "experience": ("Experience", "skis"),
+    "enforcer": ("Enforcer", "skis"), "speedmachine": ("Speedmachine", "ski boots"),
+    "mach1": ("Mach1", "ski boots"), "rx": ("RX", "ski boots"),
+    "shift pro": ("Shift Pro", "ski boots"), "pivot": ("Pivot", "bindings"),
+    "duke": ("Duke PT", "bindings"), "custom": ("Custom", "snowboards"),
+    "flight deck": ("Flight Deck", "goggles"), "powder town": ("Powder Town", "outerwear"),
+}
+
+CONDITION_ORDER = ["new", "like new", "excellent", "good", "fair", "worn"]
+
+
+def _find_brand(text: str) -> str | None:
+    low = text.lower()
+    best = None
+    for b in BRANDS:
+        m = re.search(r"(?<![a-z])" + re.escape(b.lower()) + r"(?![a-z])", low)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), b)
+    if not best:
+        return None
+    return BRAND_CANONICAL.get(best[1].lower(), best[1])
+
+
+def _find_model(text: str) -> tuple[str | None, str | None]:
+    low = text.lower()
+    hits = []
+    for key, (name, cat) in KNOWN_MODELS.items():
+        m = re.search(r"(?<![a-z])" + re.escape(key) + r"(?![a-z])", low)
+        if m:
+            hits.append((m.start(), name, cat))
+    if not hits:
+        return None, None
+    hits.sort()
+    return hits[0][1], hits[0][2]
+
+
+def _find_category(text: str, model_cat: str | None) -> str | None:
+    low = text.lower()
+    if "snowboard" in low:
+        return "snowboards"
+    if re.search(r"\bhelmet", low):
+        return "helmets"
+    if re.search(r"\bgoggles?\b", low):
+        return "goggles"
+    if re.search(r"\bpoles?\b", low):
+        return "poles"
+    if re.search(r"\b(jacket|pants|bibs?|shell)\b", low):
+        return "outerwear"
+    if re.search(r"\bboots?\b", low) or "mondo" in low:
+        return "ski boots"
+    if model_cat:
+        return model_cat
+    if re.search(r"\bskis?\b", low):
+        return "skis"
+    if re.search(r"\bbindings?\b", low):
+        return "bindings"
+    return None
+
+
+def _numbers(text: str) -> list[tuple[float, str, int]]:
+    """Every number with the few characters that follow it (to spot units)."""
+    out = []
+    for m in re.finditer(r"(?<![\d.])(\d{2,3}(?:\.5)?)(?![\d.])", text):
+        out.append((float(m.group(1)), text[m.end():m.end() + 4].lower(), m.start()))
+    return out
+
+
+def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
+    low = text.lower()
+    nums = _numbers(low)
+    length = waist = mondo = None
+    years = {n for n, _, _ in nums if 2000 <= n <= 2030}
+
+    if category in ("skis", "snowboards", "poles"):
+        for n, after, _ in nums:
+            if after.lstrip().startswith("cm"):
+                length = n
+                break
+        if category == "skis":
+            for n, after, _ in nums:
+                if after.lstrip().startswith("mm"):
+                    waist = n
+                    break
+            if waist is None:
+                # Model numbers such as "QST 98" or "Mindbender 99Ti" give the waist width.
+                for n, after, _ in nums:
+                    if 70 <= n <= 125 and n != length and not after.lstrip().startswith("cm"):
+                        waist = n
+                        break
+        if length is None:
+            lo, hi = (100, 205) if category in ("skis", "snowboards") else (80, 150)
+            for n, after, _ in nums:
+                if lo <= n <= hi and n != waist and n not in years and not after.lstrip().startswith("mm"):
+                    if category == "skis" and n < 130 and waist is None:
+                        continue
+                    length = n
+                    break
+    if category == "ski boots":
+        m = re.search(r"(?:mondo|size)\s*(\d{2}(?:\.5)?)", low) or re.search(r"(\d{2}(?:\.5)?)\s*mondo", low)
+        if m:
+            mondo = float(m.group(1))
+        else:
+            for n, _, _ in nums:
+                if 15 <= n <= 33:
+                    mondo = n
+                    break
+    as_int = lambda v: int(v) if v is not None and v == int(v) else v
+    return {"length_cm": as_int(length), "waist_mm": as_int(waist), "boot_size_mondo": mondo}
+
+
+def _find_condition(text: str) -> str | None:
+    low = text.lower()
+    if "like new" in low or "never used" in low or re.search(r"worn \d+ days?", low):
+        return "like new"
+    if "brand new" in low or "new in box" in low or "bnib" in low:
+        return "new"
+    if "excellent" in low:
+        return "excellent"
+    if re.search(r"\b(fair|decent)\b", low):
+        return "fair"
+    if "damage" in low or "need tune" in low or "needs tune" in low or "worn edges" in low:
+        return "fair"
+    if "packed out" in low or re.search(r"\bworn\b", low):
+        return "worn"
+    if re.search(r"\bgood\b", low) or "lightly used" in low or "scratch" in low or "scuff" in low:
+        return "good"
+    return None
+
+
+def _find_gender(text: str) -> str:
+    low = text.lower()
+    if re.search(r"\b(kids?|junior|youth)\b", low):
+        return "kids"
+    if re.search(r"\bwom[ae]n'?s?\b", low):
+        return "womens"
+    if re.search(r"\bmen'?s\b", low):
+        return "mens"
+    return "unisex"
+
+
+def _find_year(text: str) -> int | None:
+    m = re.search(r"\b(20[012]\d)\b", text)
+    return int(m.group(1)) if m else None
+
+
+def ski_style(waist_mm: float | None) -> str | None:
+    if waist_mm is None:
+        return None
+    if waist_mm < 90:
+        return "frontside"
+    if waist_mm < 105:
+        return "all-mountain"
+    return "freeride"
+
+
+def category_page_slug(rec: dict[str, Any]) -> str:
+    """A stable page an agent can rely on even after a one-off listing sells."""
+    cat = rec["category"] or "other"
+    slug = cat.replace(" ", "-")
+    if cat in ("skis", "snowboards") and rec.get("length_cm"):
+        band = int(rec["length_cm"] // 10 * 10)
+        slug += f"/{band}-{band + 9}cm"
+        style = ski_style(rec.get("waist_mm"))
+        if style:
+            slug += f"/{style}"
+    elif cat == "ski boots" and rec.get("boot_size_mondo"):
+        slug += f"/mondo-{int(rec['boot_size_mondo'])}"
+    if rec.get("gender") in ("womens", "kids"):
+        slug += f"/{rec['gender']}"
+    return "/c/" + slug
+
+
+def _faqs(rec: dict[str, Any], text: str) -> list[dict[str, str]]:
+    low = text.lower()
+    faqs = []
+    size_bits = []
+    if rec.get("length_cm"):
+        size_bits.append(f"{rec['length_cm']} cm long")
+    if rec.get("waist_mm"):
+        size_bits.append(f"{rec['waist_mm']} mm underfoot")
+    if rec.get("boot_size_mondo"):
+        size_bits.append(f"mondo size {rec['boot_size_mondo']}")
+    faqs.append({"q": "What size is it?",
+                 "a": ", ".join(size_bits) if size_bits else "The seller has not given a size yet."})
+    faqs.append({"q": "What condition is it in?",
+                 "a": (f"Seller describes it as {rec['condition']}: \"{text}\"" if rec.get("condition")
+                       else "The seller has not described the condition yet.")})
+    if rec["category"] == "skis":
+        has_bindings = bool(re.search(r"(w/|with|incl\w*)\s*\w*\s*bindings|bindings included", low))
+        faqs.append({"q": "Are bindings included?",
+                     "a": "Yes, bindings are included." if has_bindings else "Not stated; assume skis only."})
+    faqs.append({"q": "How do I get it?",
+                 "a": f"Local pickup in {rec['location']}. Shipping is not offered unless the seller agrees."})
+    faqs.append({"q": "Is it still available?",
+                 "a": ("Yes, as of the last catalog update." if rec["availability"] == "in_stock"
+                       else f"No, it has sold. See similar items at {rec['category_page']}.")})
+    return faqs
+
+
+REQUIRED_FOR_AGENTS = {
+    "skis": ["brand", "model", "length_cm", "waist_mm", "condition", "year"],
+    "snowboards": ["brand", "model", "length_cm", "condition", "year"],
+    "ski boots": ["brand", "model", "boot_size_mondo", "condition", "year"],
+    "bindings": ["brand", "model", "condition"],
+}
+DEFAULT_REQUIRED = ["brand", "condition"]
+SELLER_PROMPTS = {
+    "brand": "What brand is it?",
+    "model": "What is the exact model name (as printed on the item)?",
+    "length_cm": "What length is it in cm (printed near the tail)?",
+    "waist_mm": "What is the waist width in mm (often in the model name)?",
+    "boot_size_mondo": "What mondo size is printed on the boot shell or liner?",
+    "condition": "How would you rate the condition: new, like new, excellent, good, fair or worn?",
+    "year": "What year or season was it bought?",
+    "original_url": "Can you paste a link to the original product page?",
+}
+
+
+def enrich(raw: dict[str, Any]) -> dict[str, Any]:
+    text = raw["text"].strip()
+    brand = _find_brand(text)
+    model, model_cat = _find_model(text)
+    category = _find_category(text, model_cat)
+    sizes = _find_sizes(text, category)
+    rec: dict[str, Any] = {
+        "id": raw["id"],
+        "brand": brand,
+        "model": model,
+        "category": category,
+        "condition": _find_condition(text),
+        "gender": _find_gender(text),
+        "year": _find_year(text),
+        **sizes,
+        "price": raw["price_usd"],
+        "currency": "USD",
+        "availability": "in_stock" if raw.get("status", "available") == "available" else "out_of_stock",
+        "target_country": "US",
+        "location": raw.get("location"),
+        "posted": raw.get("posted"),
+        "original_url": raw.get("original_url"),
+        "description": text,
+        "url": f"/listing/{raw['id']}",
+    }
+    rec["age_group"] = "kids" if rec["gender"] == "kids" else "adult"
+    rec["style"] = ski_style(rec["waist_mm"]) if category == "skis" else None
+    title_bits = [brand, model,
+                  {"skis": "Skis", "ski boots": "Ski Boots", "snowboards": "Snowboard"}.get(category or "", (category or "item").title())]
+    if rec["length_cm"]:
+        title_bits.append(f"{rec['length_cm']}cm")
+    if rec["boot_size_mondo"]:
+        title_bits.append(f"Mondo {rec['boot_size_mondo']}")
+    if rec["gender"] in ("womens", "kids"):
+        title_bits.append(f"({rec['gender'].title()})")
+    rec["title"] = " ".join(b for b in title_bits if b)
+    rec["category_page"] = category_page_slug(rec)
+
+    required = REQUIRED_FOR_AGENTS.get(category or "", DEFAULT_REQUIRED) + ["original_url"]
+    if category is None:
+        required = ["category"] + required
+    missing = [f for f in required if rec.get(f) in (None, "")]
+    rec["missing_fields"] = missing
+    rec["completeness"] = round(1 - len(missing) / len(required), 2)
+    rec["seller_prompts"] = [SELLER_PROMPTS[f] for f in missing if f in SELLER_PROMPTS]
+    rec["faqs"] = _faqs(rec, text)
+    return rec
+
+
+def raw_completeness(raw: dict[str, Any]) -> float:
+    """Share of the agent-required fields a raw listing exposes as structured data (before enrichment).
+
+    A raw marketplace listing only has free text, a price, a location and a status;
+    none of the product attributes are machine-readable fields.
+    """
+    rec = enrich(raw)
+    category = rec["category"]
+    required = REQUIRED_FOR_AGENTS.get(category or "", DEFAULT_REQUIRED) + ["original_url"]
+    if category is None:
+        required = ["category"] + required
+    present = 1 if raw.get("original_url") else 0
+    return round(present / len(required), 2)

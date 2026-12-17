@@ -1,0 +1,18 @@
+{
+  "_note": "Held-out listings written after the rules were finished. Used once to measure accuracy on unseen listings; the rules were not changed afterwards.",
+  "H001": {"brand": "Salomon", "category": "skis", "length_cm": 176, "boot_size_mondo": null, "waist_mm": 96, "condition": "good", "gender": "unisex"},
+  "H002": {"brand": "Atomic", "category": "ski boots", "length_cm": null, "boot_size_mondo": 25.5, "waist_mm": null, "condition": "good", "gender": "unisex"},
+  "H003": {"brand": "Rossignol", "category": "skis", "length_cm": 100, "boot_size_mondo": null, "waist_mm": null, "condition": null, "gender": "kids"},
+  "H004": {"brand": "Faction", "category": "skis", "length_cm": 178, "boot_size_mondo": null, "waist_mm": null, "condition": "fair", "gender": "unisex"},
+  "H005": {"brand": "POC", "category": "helmets", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "excellent", "gender": "unisex"},
+  "H006": {"brand": "Volkl", "category": "skis", "length_cm": 170, "boot_size_mondo": null, "waist_mm": 88, "condition": "good", "gender": "unisex"},
+  "H007": {"brand": "Tecnica", "category": "ski boots", "length_cm": null, "boot_size_mondo": 23.5, "waist_mm": null, "condition": "like new", "gender": "womens"},
+  "H008": {"brand": "Burton", "category": "snowboard boots", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "fair", "gender": "mens"},
+  "H009": {"brand": "Blizzard", "category": "skis", "length_cm": 180, "boot_size_mondo": null, "waist_mm": null, "condition": "excellent", "gender": "unisex"},
+  "H010": {"brand": "K2", "category": "skis", "length_cm": 150, "boot_size_mondo": null, "waist_mm": null, "condition": "fair", "gender": "kids"},
+  "H011": {"brand": "Arc'teryx", "category": "outerwear", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "good", "gender": "mens"},
+  "H012": {"brand": "Head", "category": "skis", "length_cm": 163, "boot_size_mondo": null, "waist_mm": null, "condition": "like new", "gender": "unisex"},
+  "H013": {"brand": "Nordica", "category": "skis", "length_cm": 158, "boot_size_mondo": null, "waist_mm": 93, "condition": "good", "gender": "womens"},
+  "H014": {"brand": "Tyrolia", "category": "bindings", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "good", "gender": "unisex"},
+  "H015": {"brand": "Lange", "category": "ski boots", "length_cm": null, "boot_size_mondo": 29.5, "waist_mm": null, "condition": "new", "gender": "unisex"}
+}

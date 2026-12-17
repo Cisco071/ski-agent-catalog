@@ -1,0 +1,17 @@
+{
+  "_note": "Real listings copied from evo.com's public used ski gear pages on 2026-12-16 (name, size, condition grade, price, link only). Correct values labelled by hand. Evo's condition grades are mapped to this catalog's scale using evo's Gear Condition Guide: New Blem and Damaged Packaging -> new, Premium ('practically new') -> like new, Standard Plus -> excellent, Standard -> good, Value -> fair, Bargain Bin -> worn. Gender is labelled only where the listing states it.",
+  "E001": {"brand": "Volkl", "category": "skis", "length_cm": 149, "boot_size_mondo": null, "waist_mm": null, "condition": "good", "gender": "unisex"},
+  "E002": {"brand": "Volkl", "category": "skis", "length_cm": 137, "boot_size_mondo": null, "waist_mm": null, "condition": "good", "gender": "womens"},
+  "E003": {"brand": "K2", "category": "skis", "length_cm": 148, "boot_size_mondo": null, "waist_mm": 90, "condition": "fair", "gender": "womens"},
+  "E004": {"brand": "Nordica", "category": "ski boots", "length_cm": null, "boot_size_mondo": 26.5, "waist_mm": null, "condition": "fair", "gender": "unisex"},
+  "E005": {"brand": "Dalbello", "category": "ski boots", "length_cm": null, "boot_size_mondo": 27.5, "waist_mm": null, "condition": "fair", "gender": "womens"},
+  "E006": {"brand": "Volkl", "category": "skis", "length_cm": 163, "boot_size_mondo": null, "waist_mm": null, "condition": "fair", "gender": "unisex"},
+  "E007": {"brand": "Salomon", "category": "skis", "length_cm": 148, "boot_size_mondo": null, "waist_mm": 100, "condition": "good", "gender": "unisex"},
+  "E008": {"brand": "Salomon", "category": "bindings", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "new", "gender": "unisex"},
+  "E009": {"brand": "Line", "category": "skis", "length_cm": 161, "boot_size_mondo": null, "waist_mm": 92, "condition": "like new", "gender": "unisex"},
+  "E010": {"brand": "Atomic", "category": "skis", "length_cm": 133, "boot_size_mondo": null, "waist_mm": null, "condition": "like new", "gender": "kids"},
+  "E011": {"brand": "Salomon", "category": "ski boots", "length_cm": null, "boot_size_mondo": 26.5, "waist_mm": null, "condition": "like new", "gender": "unisex"},
+  "E012": {"brand": "Tecnica", "category": "ski boots", "length_cm": null, "boot_size_mondo": 20.5, "waist_mm": null, "condition": "new", "gender": "kids"},
+  "E013": {"brand": "Atomic", "category": "bindings", "length_cm": null, "boot_size_mondo": null, "waist_mm": null, "condition": "like new", "gender": "unisex"},
+  "E014": {"brand": "Volkl", "category": "skis", "length_cm": 168, "boot_size_mondo": null, "waist_mm": 84, "condition": "good", "gender": "unisex"}
+}

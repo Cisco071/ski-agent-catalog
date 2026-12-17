@@ -1,0 +1,17 @@
+[
+  {"id": "Q01", "request": "All-mountain skis around 170-180cm under $400", "args": {"category": "skis", "min_length_cm": 170, "max_length_cm": 180, "min_waist_mm": 90, "max_waist_mm": 104, "max_price": 400}, "expected": ["L001", "L002", "L015", "L022"]},
+  {"id": "Q02", "request": "Women's skis, about 160-170cm", "args": {"category": "skis", "gender": "womens", "min_length_cm": 160, "max_length_cm": 170}, "expected": ["L011", "L013", "L025"]},
+  {"id": "Q03", "request": "Ski boots size 27.5", "args": {"category": "ski boots", "boot_size_mondo": 27.5}, "expected": ["L008"]},
+  {"id": "Q04", "request": "Ski boots mondo 26.5 in good condition or better", "args": {"category": "ski boots", "boot_size_mondo": 26.5, "min_condition": "good"}, "expected": []},
+  {"id": "Q05", "request": "Kids skis", "args": {"category": "skis", "gender": "kids"}, "expected": ["L004"]},
+  {"id": "Q06", "request": "Wide powder skis, 105mm or wider", "args": {"category": "skis", "min_waist_mm": 105}, "expected": ["L024"]},
+  {"id": "Q07", "request": "Like-new or better skis", "args": {"category": "skis", "min_condition": "like new"}, "expected": ["L013"]},
+  {"id": "Q08", "request": "A Volkl Mantra", "args": {"query": "Mantra"}, "expected": ["L005"]},
+  {"id": "Q09", "request": "A snowboard around 158cm", "args": {"category": "snowboards", "min_length_cm": 150, "max_length_cm": 165}, "expected": []},
+  {"id": "Q10", "request": "Bindings under $200", "args": {"category": "bindings", "max_price": 200}, "expected": ["L014"]},
+  {"id": "Q11", "request": "A helmet", "args": {"category": "helmets"}, "expected": ["L006"]},
+  {"id": "Q12", "request": "Touring ski boots size 28.5", "args": {"category": "ski boots", "boot_size_mondo": 28.5}, "expected": ["L018"]},
+  {"id": "Q13", "request": "Skis 180cm or longer, excellent condition or better", "args": {"category": "skis", "min_length_cm": 180, "min_condition": "excellent"}, "expected": ["L016", "L024"]},
+  {"id": "Q14", "request": "Anything from Salomon", "args": {"brand": "Salomon"}, "expected": ["L002", "L018", "L021"]},
+  {"id": "Q15", "request": "Women's ski boots", "args": {"category": "ski boots", "gender": "womens"}, "expected": ["L003", "L008", "L012", "L018"]}
+]

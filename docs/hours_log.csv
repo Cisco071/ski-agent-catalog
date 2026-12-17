@@ -1,0 +1,16 @@
+Date,Activity,Task,Hours,Notes
+2026-10-23,Reviewed the study plan template; wrote and submitted the independent study request,Project selection and problem definition,,Add your hours
+2026-11-03,Scoped the agent-to-agent idea with a classmate (co-builder); sent the scope to Prof. Mas (confirmed in scope),Project selection and problem definition,,Add your hours
+2026-11-12,AI Entrepreneurship Meetup and Founder Matching: discussed the agent catalog idea with peers who may join the class and the team,Project selection and problem definition,2,"4-6 pm, Haas N100"
+,"Problem definition: over the week before Thanksgiving, tried to get AI agents to find secondhand ski gear for a Thanksgiving trip; they could not find what we wanted",Project selection and problem definition,2,"Week before Thanksgiving (Nov 26); spread over several attempts, not one session"
+2026-12-01,User interview: Haas MBA classmate on which category to start with and how to fill the catalog and onboard sellers,Research and project design,1,
+2026-12-02,Weekly team meeting on the agentic commerce catalog,Research and project design,1,
+2026-12-09,User interview: product team lead at a DTC e-commerce brand on how AI agents read catalogs and why secondhand listings fail,Research and project design,1,
+2026-12-09,User interview: frequent online shopper and seller,Research and project design,1,Notes pending
+2026-12-09,Weekly team meeting on the agentic commerce catalog,Research and project design,1,
+,Mystery shopping: talked with staff at a store that sells used ski equipment,Research and project design,1,Add the date
+2026-12-16,Weekly team meeting on the agentic commerce catalog,Research and project design,1,
+2026-12-16,Narrowed the project to a secondhand ski gear catalog for agents; defined fields and success criteria,Project selection and problem definition,,Add your hours
+2026-12-16,"Built the enrichment step, catalog and MCP server, using Claude as a coding assistant",Implementation,,Add your hours
+2026-12-16,Wrote tests and the evaluation; reviewed held-out results and errors,"Testing, evaluation and iteration",,Add your hours
+2026-12-17,"Wrote the delivery note, README and this log","Documentation, hour log and submission",,Add your hours

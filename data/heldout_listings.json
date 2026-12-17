@@ -1,0 +1,17 @@
+[
+  {"id": "H001", "text": "Selling my Salomon Stance 96 skis, 176, ridden about 10 days, look great", "price_usd": 390, "location": "Berkeley, CA", "posted": "2026-12-10", "status": "available"},
+  {"id": "H002", "text": "atomic hawx ultra 130 ski boot sz 25.5 good shape", "price_usd": 200, "location": "Truckee, CA", "posted": "2026-12-11", "status": "available"},
+  {"id": "H003", "text": "Girls skis 100cm Rossignol Experience Pro with bindings", "price_usd": 70, "location": "Reno, NV", "posted": "2026-12-11", "status": "available"},
+  {"id": "H004", "text": "Faction Prodigy 2.0 178cm, park skis, beat up but rideable", "price_usd": 150, "location": "Tahoe City, CA", "posted": "2026-12-12", "status": "available"},
+  {"id": "H005", "text": "POC Obex helmet medium, excellent", "price_usd": 80, "location": "Oakland, CA", "posted": "2026-12-12", "status": "available"},
+  {"id": "H006", "text": "Volkl Kendo 88, 170cm, 2021, good condition, Marker bindings", "price_usd": 260, "location": "San Jose, CA", "posted": "2026-12-12", "status": "available"},
+  {"id": "H007", "text": "Women's Tecnica Cochise 105 boots, 23.5, like new", "price_usd": 260, "location": "Berkeley, CA", "posted": "2026-12-13", "status": "available"},
+  {"id": "H008", "text": "Burton snowboard boots mens 10, fair", "price_usd": 50, "location": "Sacramento, CA", "posted": "2026-12-13", "status": "available"},
+  {"id": "H009", "text": "Blizzard Rustler 10 skis 180 cm excellent condition", "price_usd": 470, "location": "Mammoth Lakes, CA", "posted": "2026-12-13", "status": "available"},
+  {"id": "H010", "text": "K2 skis 150cm kids/teen, ok condition", "price_usd": 90, "location": "San Francisco, CA", "posted": "2026-12-14", "status": "available"},
+  {"id": "H011", "text": "Arc'teryx Sabre ski jacket men's M good", "price_usd": 260, "location": "Palo Alto, CA", "posted": "2026-12-14", "status": "available"},
+  {"id": "H012", "text": "Head Supershape e-Magnum 163cm with bindings, like new", "price_usd": 420, "location": "South Lake Tahoe, CA", "posted": "2026-12-14", "status": "available"},
+  {"id": "H013", "text": "Nordica Santa Ana 93 women's skis 158 good", "price_usd": 280, "location": "Truckee, CA", "posted": "2026-12-15", "status": "available"},
+  {"id": "H014", "text": "Tyrolia Attack 14 bindings, used good", "price_usd": 120, "location": "Reno, NV", "posted": "2026-12-15", "status": "available"},
+  {"id": "H015", "text": "Lange Shadow 120 MV boots 29.5 brand new", "price_usd": 480, "location": "Tahoe City, CA", "posted": "2026-12-15", "status": "available"}
+]
