@@ -1,6 +1,6 @@
 """Check a hand-collected real-listing test set without revealing its contents.
 
-    python evals/check_test_set.py rei     # checks data/real_listings_rei.json + data/real_gold_rei.json
+    python evals/check_test_set.py sidelineswap   # checks data/real_listings_sidelineswap.json + data/real_gold_sidelineswap.json
 
 Problems are reported by listing id and field name only, never with listing text or
 values, so the set can be validated while it is frozen (CLAUDE.md rule 1). When there
