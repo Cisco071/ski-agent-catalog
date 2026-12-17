@@ -126,7 +126,7 @@ class Catalog:
         for c in JSON_COLUMNS:
             d[c] = json.loads(d[c])
         if not full:
-            d = {k: d[k] for k in ("id", "title", "price", "currency", "condition", "length_cm",
+            d = {k: d[k] for k in ("id", "title", "price", "currency", "condition", "source_condition", "length_cm",
                                    "waist_mm", "boot_size_mondo", "brake_width_mm", "gender", "location", "availability",
                                    "url", "category_page", "source", "original_url", "posted", "collected")}
         return {k: v for k, v in d.items() if v is not None}

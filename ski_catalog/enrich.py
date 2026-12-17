@@ -269,9 +269,17 @@ def _faqs(rec: dict[str, Any], text: str) -> list[dict[str, str]]:
         size_bits.append(f"{rec['brake_width_mm']} mm brake (fits skis up to that waist width)")
     faqs.append({"q": "What size is it?",
                  "a": ", ".join(size_bits) if size_bits else "The seller has not given a size yet."})
-    faqs.append({"q": "What condition is it in?",
-                 "a": (f"Seller describes it as {rec['condition']}: \"{text}\"" if rec.get("condition")
-                       else "The seller has not described the condition yet.")})
+    label, source = rec.get("source_condition"), rec.get("source") or "the source"
+    if rec.get("condition"):
+        cond = f"Seller describes it as {rec['condition']}: \"{text}\""
+    elif label == "Used":
+        cond = (f"The seller marked it Used on {source} but gave no grade ({source} offers only New or Used). "
+                "Ask the seller, or check the photos on the original listing.")
+    elif label:
+        cond = f"{source} lists it as \"{label}\", which the catalog could not place on its scale."
+    else:
+        cond = "The seller has not described the condition yet."
+    faqs.append({"q": "What condition is it in?", "a": cond})
     if rec["category"] == "skis":
         if re.search(r"\b(without|no|w/o)\s+bindings", low):
             answer = "No, sold without bindings."
