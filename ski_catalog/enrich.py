@@ -258,8 +258,14 @@ def _faqs(rec: dict[str, Any], text: str) -> list[dict[str, str]]:
         has_bindings = bool(re.search(r"(w/|with|incl\w*)\s*\w*\s*bindings|bindings included", low))
         faqs.append({"q": "Are bindings included?",
                      "a": "Yes, bindings are included." if has_bindings else "Not stated; assume skis only."})
-    faqs.append({"q": "How do I get it?",
-                 "a": f"Local pickup in {rec['location']}. Shipping is not offered unless the seller agrees."})
+    loc = rec.get("location") or ""
+    if loc.endswith("(ships)"):
+        shop = loc.removesuffix("(ships)").strip()
+        how = f"It ships from {shop}. Buy it on the original listing page" + (
+            f": {rec['original_url']}" if rec.get("original_url") else ".")
+    else:
+        how = f"Local pickup in {loc or 'the area given'}. Shipping is not offered unless the seller agrees."
+    faqs.append({"q": "How do I get it?", "a": how})
     faqs.append({"q": "Is it still available?",
                  "a": ("Yes, as of the last catalog update." if rec["availability"] == "in_stock"
                        else f"No, it has sold. See similar items at {rec['category_page']}.")})

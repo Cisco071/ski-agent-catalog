@@ -10,7 +10,8 @@ A niche product catalog that AI agents query instead of browsing the web, starti
 
 ```bash
 pip install -r requirements.txt
-python -m ski_catalog.build      # rebuild catalog.db
+python -m ski_catalog.build      # rebuild catalog.db (synthetic; --real for the public connector)
+TRANSPORT=http python server.py  # remote MCP server at http://localhost:8000/mcp
 python -m pytest                 # all tests must pass before any commit
 python evals/run_evals.py        # regenerates evals/eval_report.md
 ```

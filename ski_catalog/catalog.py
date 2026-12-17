@@ -20,6 +20,17 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "catalog.db"
 DEFAULT_LISTINGS = ROOT / "data" / "raw_listings.json"
 
+CATEGORIES = ["skis", "ski boots", "bindings", "snowboards", "snowboard boots", "snowboard bindings",
+              "helmets", "goggles", "poles", "outerwear"]
+GENDERS = ["womens", "mens", "kids"]
+MAX_QUERY_CHARS = 200
+MAX_QUERY_TERMS = 20
+
+
+def REAL_LISTING_FILES() -> list[Path]:
+    """Hand-collected real listing snapshots (data/real_listings_<source>.json)."""
+    return sorted((ROOT / "data").glob("real_listings_*.json"))
+
 COLUMNS = ["id", "title", "brand", "model", "category", "condition", "gender", "age_group", "year",
            "length_cm", "waist_mm", "boot_size_mondo", "brake_width_mm", "style", "price", "currency", "availability",
            "target_country", "location", "posted", "original_url", "description", "url",
@@ -28,8 +39,16 @@ JSON_COLUMNS = ["missing_fields", "seller_prompts", "faqs"]
 
 
 def build(listings_path: Path = DEFAULT_LISTINGS, db_path: Path = DEFAULT_DB) -> int:
-    raw = json.loads(Path(listings_path).read_text())
-    records = [enrich(r) for r in raw]
+    return _build_records([enrich(r) for r in json.loads(Path(listings_path).read_text())], db_path)
+
+
+def build_real(db_path: Path = DEFAULT_DB) -> int:
+    """The public catalog: real listings only, never the synthetic examples."""
+    raw = [r for f in REAL_LISTING_FILES() for r in json.loads(f.read_text())]
+    return _build_records([enrich(r) for r in raw], db_path)
+
+
+def _build_records(records: list[dict[str, Any]], db_path: Path) -> int:
     db_path = Path(db_path)
     if db_path.exists():
         db_path.unlink()
@@ -48,13 +67,42 @@ def build(listings_path: Path = DEFAULT_LISTINGS, db_path: Path = DEFAULT_DB) ->
     return len(records)
 
 
+def _check_number(name: str, value, lo: float = 0, hi: float | None = None):
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a number.")
+    if value < lo or (hi is not None and value > hi):
+        raise ValueError(f"{name} must be {lo} or more" + (f" and at most {hi}." if hi is not None else "."))
+    return value
+
+
+def _check_choice(name: str, value, options: list[str]):
+    if value is None or value == "":
+        return None
+    v = str(value).strip().lower()
+    if v not in options:
+        raise ValueError(f"Unknown {name} '{value}'. Use one of: {', '.join(options)}.")
+    return v
+
+
 class Catalog:
-    def __init__(self, db_path: Path = DEFAULT_DB):
+    def __init__(self, db_path: Path = DEFAULT_DB, read_only: bool = False):
         db_path = Path(db_path)
-        if not db_path.exists():
-            build(db_path=db_path)
-        self.con = sqlite3.connect(db_path, check_same_thread=False)
+        if read_only:
+            if not db_path.exists():
+                raise FileNotFoundError(f"No catalog at {db_path}. Build it first: python -m ski_catalog.build")
+            self.con = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True, check_same_thread=False)
+        else:
+            if not db_path.exists():
+                build(db_path=db_path)
+            self.con = sqlite3.connect(db_path, check_same_thread=False)
         self.con.row_factory = sqlite3.Row
+
+    def count(self) -> dict[str, int]:
+        total, live = self.con.execute(
+            "SELECT COUNT(*), SUM(availability = 'in_stock') FROM listings").fetchone()
+        return {"listings": total, "in_stock": live or 0}
 
     def _row(self, row: sqlite3.Row, full: bool = False) -> dict[str, Any]:
         d = dict(row)
@@ -63,7 +111,7 @@ class Catalog:
         if not full:
             d = {k: d[k] for k in ("id", "title", "price", "currency", "condition", "length_cm",
                                    "waist_mm", "boot_size_mondo", "brake_width_mm", "gender", "location", "availability",
-                                   "url", "category_page", "source")}
+                                   "url", "category_page", "source", "original_url", "posted")}
         return {k: v for k, v in d.items() if v is not None}
 
     def search(self, query: str = "", category: str | None = None, brand: str | None = None,
@@ -72,9 +120,24 @@ class Catalog:
                max_waist_mm: float | None = None, max_price: float | None = None,
                min_condition: str | None = None, gender: str | None = None,
                include_sold: bool = False, limit: int = 10) -> dict[str, Any]:
+        # Validate every filter first, so a caller gets a clear message instead of an empty result.
+        category = _check_choice("category", category, CATEGORIES)
+        min_condition = _check_choice("min_condition", min_condition, CONDITION_ORDER)
+        gender = _check_choice("gender", gender, GENDERS)
+        for name, value in (("min_length_cm", min_length_cm), ("max_length_cm", max_length_cm),
+                            ("min_waist_mm", min_waist_mm), ("max_waist_mm", max_waist_mm),
+                            ("max_price", max_price)):
+            _check_number(name, value)
+        _check_number("boot_size_mondo", boot_size_mondo, 15, 35)
+        for lo_name, lo, hi_name, hi in (("min_length_cm", min_length_cm, "max_length_cm", max_length_cm),
+                                         ("min_waist_mm", min_waist_mm, "max_waist_mm", max_waist_mm)):
+            if lo is not None and hi is not None and lo > hi:
+                raise ValueError(f"{lo_name} ({lo}) is larger than {hi_name} ({hi}).")
+        query = (query or "")[:MAX_QUERY_CHARS]
+
         where, params = [], []
         if category:
-            where.append("l.category = ?"); params.append(category.lower())
+            where.append("l.category = ?"); params.append(category)
         if brand:
             where.append("lower(l.brand) = ?"); params.append(brand.lower())
         if min_length_cm is not None:
@@ -91,16 +154,17 @@ class Catalog:
         if max_price is not None:
             where.append("l.price <= ?"); params.append(max_price)
         if min_condition:
-            ok = CONDITION_ORDER[: CONDITION_ORDER.index(min_condition.lower()) + 1]
+            ok = CONDITION_ORDER[: CONDITION_ORDER.index(min_condition) + 1]
             where.append(f"l.condition IN ({', '.join('?' * len(ok))})"); params += ok
         if gender:
             # Unisex gear fits anyone except where the buyer asked for kids' sizes.
-            g = gender.lower()
+            g = gender
             where.append("l.gender IN (?, 'unisex')" if g != "kids" else "l.gender = ?"); params.append(g)
         if not include_sold:
             where.append("l.availability = 'in_stock'")
 
         terms = [t for t in "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in query).split() if t]
+        terms = terms[:MAX_QUERY_TERMS]
         if terms:
             fts = " OR ".join(f'"{t}"' for t in terms)
             sql = ("SELECT l.*, bm25(listings_fts) AS score FROM listings_fts f JOIN listings l ON l.id = f.id "
@@ -113,7 +177,8 @@ class Catalog:
             rows = self.con.execute(sql, params + [limit]).fetchall()
         results = [self._row(r) for r in rows]
         return {"count": len(results), "results": results,
-                "source": "Secondhand ski agent catalog (prices in USD, local pickup)"}
+                "note": ("Prices in USD. Each result names its source; 'posted' is when the listing was posted or "
+                         "collected, so confirm it is still available at original_url before buying.")}
 
     def get(self, listing_id: str) -> dict[str, Any]:
         row = self.con.execute("SELECT * FROM listings WHERE id = ?", [listing_id.upper()]).fetchone()
