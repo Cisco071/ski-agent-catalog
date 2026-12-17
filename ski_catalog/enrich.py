@@ -14,6 +14,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .sources import adapt
+
 BRANDS = [
     "The North Face", "Black Crows", "Atomic", "Salomon", "Rossignol", "Volkl", "Völkl",
     "K2", "Head", "Nordica", "Blizzard", "Line", "Armada", "Burton", "Tecnica", "Lange",
@@ -309,7 +311,11 @@ def enrich(raw: dict[str, Any]) -> dict[str, Any]:
         "original_url": raw.get("original_url"),
         "description": text,
         "url": f"/listing/{raw['id']}",
+        "source": raw.get("source") or "seller",
+        "source_condition": None,
     }
+    # The source's own fields (such as a retailer's condition grade) beat the free-text guess.
+    rec.update(adapt(raw))
     rec["age_group"] = "kids" if rec["gender"] == "kids" else "adult"
     rec["style"] = ski_style(rec["waist_mm"]) if category == "skis" else None
     title_bits = [brand, model,
