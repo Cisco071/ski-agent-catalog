@@ -27,6 +27,8 @@ python evals/run_evals.py        # regenerates evals/eval_report.md
 
 ## Known weaknesses (from SidelineSwap test set 2, evals/eval_report.md)
 
+- **`data/real_*_sidelineswap3.json` (100 listings, frozen 2026-12-17) is the current test set:** not yet labelled or scored, kept out of the catalog (`UNSCORED_TEST_SETS`). Do not open its listings, and do not glob `data/real_listings_*.json` in a search; check it only with `evals/check_test_set.py sidelineswap3`.
+
 - `data/real_*_sidelineswap2.json` (25 listings) was frozen, labelled blind and scored once on 2026-12-17: 169/175 (97%) at commit `4d18c61`. It is now development data and in the catalog. The next fixes need a new test set, frozen first.
 - Unknown brands are still the main miss (Olin, Shred, Red, Casco, Ramy); a fixed brand list does not scale.
 - SidelineSwap's "Used" carries no grade, so most of its listings have no condition.

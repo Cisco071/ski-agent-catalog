@@ -52,8 +52,8 @@ def test_answer_key_shows_items_dropped_only_for_unknown_condition(real_catalog)
 
 
 def test_answer_key_says_plainly_when_nothing_fits(real_catalog):
-    # No real ski boot is mondo 34 (the largest size the search accepts is 35).
-    entry = answer_key.build_key(real_catalog, {"x": {"category": "ski boots", "boot_size_mondo": 34}})["x"]
+    # No real listing has this brand, whatever the catalog grows to.
+    entry = answer_key.build_key(real_catalog, {"x": {"category": "ski boots", "brand": "No Such Brand"}})["x"]
     assert entry["matches"] == [] and entry["condition_unknown"] == []
     md = answer_key.render({"x": "boots for my wife, 24.5"}, {"x": entry})
     assert "No listing fits" in md

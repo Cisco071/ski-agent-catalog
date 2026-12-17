@@ -119,3 +119,14 @@ def test_scott_is_not_read_inside_other_words():
 ])
 def test_slang_conditions(text, condition):
     assert e(text)["condition"] == condition
+
+
+# "Size 12.5 / Mondo 18.5": the mondo size wins over a US size given first (found on the 900 Dec 17 listings).
+@pytest.mark.parametrize("text,mondo", [
+    ("Rossignol Comp J3 Kids Ski Boots - Size 12.5 / Mondo 18.5 Used | Mondo 18 & 18.5 | Used", 18.5),
+    ("Salomon T1 Kids Ski Boots - Size 11 / Mondo 17 Used | Mondo 17 & 17.5 | Used", 17.0),
+    ("Salomon X3-CS Custom Shell Energyzer 100 Ski Boots - Size 7.5 / Mondo 25.5 Used", 25.5),
+    ("Tecnica Ten.2 ski boots size 27", 27.0),
+])
+def test_mondo_beats_us_size(text, mondo):
+    assert e(text)["boot_size_mondo"] == mondo

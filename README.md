@@ -14,7 +14,7 @@ The catalog is a read-only MCP connector. Its URL is **`https://ski-catalog.onre
 - **Team or Enterprise plans:** an owner adds it under Organization settings > Connectors.
 - **Claude Code:** `claude mcp add --transport http ski-catalog https://ski-catalog.onrender.com/mcp`
 
-Then ask, for example: "Find me used all-mountain skis around 160cm." Claude searches the catalog and links the real listings it finds. The catalog holds 127 real listings (14 from evo.com, 113 from SidelineSwap), collected by hand on Dec 16–17, 2026; some may have sold since, so check the original page.
+Then ask, for example: "Find me used all-mountain skis around 160cm." Claude searches the catalog and links the real listings it finds. The catalog holds 1,027 real listings (14 from evo.com, 1,013 from SidelineSwap), collected by hand on Dec 16–17, 2026; some may have sold since, so check the original page.
 
 **Someone new starts at the server's address.** Opening it in a browser (without `/mcp`) shows a landing page that says what the catalog is, gives the connector address with a copy button, the steps for Claude, Claude Code and other MCP apps, three example requests, and what is in the catalog now. Each example is checked by a test to find at least one real listing, so the page never promises what the catalog does not have.
 
@@ -101,7 +101,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
 | Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. For Phase 4, `evals/answer_key.py` writes what the catalog really holds for each buyer request (the truth each assistant answer is scored against) and `evals/summarize_agent_tasks.py` checks and totals the hand-scored runs in `evals/agent_tasks.md`. |
-| Tests | `tests/` | 184 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Tests | `tests/` | 188 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -111,14 +111,14 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 - *Traceability:* each record keeps the seller's original text, its missing fields and its source.
 - *Workflow design:* a cheap deterministic first pass, with seller follow-up for gaps, before any more expensive model call.
 
-**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap on Dec 16–17 (product name, size, condition, price and link only). On Dec 17, 100 more SidelineSwap listings were collected by hand: 75 are in the catalog (`data/real_listings_sidelineswap_dec17.json`) and 25, picked at random, were a fresh test set kept out of the catalog until it was scored once on Dec 17; they are now in the catalog too (`data/real_listings_sidelineswap2.json`, see `docs/test_sets.md`). Each listing records when it was `collected`; `posted` is when the seller listed it. No personal seller data is stored. The project was built with Claude as a coding assistant.
+**Data.** The development and held-out listings in `data/` are synthetic examples written for this project, modelled on typical marketplace posts. `data/real_listings_evo.json` holds 14 real listings copied by hand from evo.com's public used ski gear pages on 2026-12-16, and `data/real_listings_sidelineswap.json` 13 from SidelineSwap on Dec 16–17 (product name, size, condition, price and link only). On Dec 17, 100 more SidelineSwap listings were collected by hand: 75 are in the catalog (`data/real_listings_sidelineswap_dec17.json`) and 25, picked at random, were a fresh test set kept out of the catalog until it was scored once on Dec 17; they are now in the catalog too (`data/real_listings_sidelineswap2.json`, see `docs/test_sets.md`). Later on Dec 17, Francisco reported copying 1,000 more by hand: 900 are in the catalog (`data/real_listings_sidelineswap_dec17b.json`) and 100, picked at random, are the next test set, kept out of the catalog until it is scored (`data/real_listings_sidelineswap3.json`). Each listing records when it was `collected`; `posted` is when the seller listed it. No personal seller data is stored. The project was built with Claude as a coding assistant.
 
 ## 4. Run it
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 184 tests
+.venv/bin/python -m pytest                 # 188 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -210,7 +210,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 184 of 184 pass |
+| Automated tests | 188 of 188 pass |
 
 **What the tests showed.** On the Phase 1 test (13 listings), the 15 errors came from a few causes: SidelineSwap's own New/Used field wasn't read, five brands weren't known, "Custom Shell" boots were filed as outerwear, "Snowboard or ski Goggles" as a snowboard, and "Jr" wasn't read as kids. Those were fixed after Phase 4, test-first and only against development data (`tests/test_enrich_phase4_fixes.py`), along with the catalog errors the Phase 4 runs exposed: a binding's boot-sole range read as a ski waist, a marketplace size bucket read as a pole length, and wrong "are bindings included?" answers.
 
@@ -228,13 +228,13 @@ The same 10 buyer requests (frozen before any run, `evals/agent_tasks.md`) were 
 **What it showed.**
 - **With the connector, every pick was a real catalog listing with its link, and Claude said plainly what the catalog lacked** ("no boots are labeled exactly 26.0", "no snowboards are listed as made for beginners"). It also caught four catalog errors from the listing text: a ski waist read from a binding range, a boot sized 27/27.5 matched as 26.5, poles stored as 140 cm but titled 155, and a wrong "bindings included" answer.
 - **Without it, web search did better than expected.** It found more listings (SidelineSwap plus Bay Area Craigslist) and gave useful advice. It failed twice: request 2 was answered with skis instead of boots, and request 6's top pick linked to a store's category page, not the item.
-- **The catalog is small.** With 102 listings at the time of the runs (127 now), the connector is limited to what is in it; the web found more and newer gear. Breadth, not accuracy, is the gap to close.
+- **The catalog was small.** With 102 listings at the time of the runs (1,027 now), the connector is limited to what is in it; the web found more and newer gear. Breadth, not accuracy, is the gap to close.
 
 **Caveats.** The protocol asked for a new chat per request; instead each mode ran in one chat (requests 1-6 and 6-10 with the connector, all 10 without), and Claude used the account's saved memory, so later answers lean on earlier ones. The first answer with the connector came before the user asked for catalog-only answers; the rest came after. Links found on the web were not opened to check them (no automatic crawling). One run per request is a small sample. The scoring is by one person (with Claude Code), not blind.
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **44.75 hours are logged so far**; the plan below adds 1.5 more, for 46.25 (45 required). How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **45 hours are logged so far**; the plan below adds 1.5 more, for 46.5 (45 required). How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -276,7 +276,8 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-17 | Loaded 100 hand-collected SidelineSwap listings: froze 25 at random as a fresh test set, added 75 to the catalog (102 live), checked every entry; SidelineSwap adapter (its own category and New/Used field), sizes re-read after a category fix, collected date | Implementation | 0.5 |
 | 2026-12-17 | Phase 4: ran the 10 buyer requests in claude.ai with and without the connector (20 answers), saved and scored them against the answer key, wrote the summary in section 5 | Testing, evaluation and iteration | 1 |
 | 2026-12-17 | Fresh test set: had a separate agent label the 25 listings blind and froze the labels; fixed the Phase 4 and Phase 1 errors test-first on development data; scored the test set once (97%) and added it to the catalog | Testing, evaluation and iteration | 0.25 |
-| | **Logged so far** | | **44.75** |
+| 2026-12-17 | Loaded 1,000 more hand-collected SidelineSwap listings: checked every entry (links, duplicates, no seller data), froze 100 at random as the next test set, added 900 to the catalog (1,027 live); fixed mondo sizes read from a US size first | Implementation | 0.25 |
+| | **Logged so far** | | **45** |
 
 **Plan vs logged**
 
@@ -284,10 +285,10 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 |---|---|---|
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 13 |
-| Implementation | 20 | 11.5 |
+| Implementation | 20 | 11.75 |
 | Testing, evaluation and iteration | 10 | 5.75 |
 | Documentation, hour log and submission | 5 | 2 |
-| **Total** | **45** | **44.75** |
+| **Total** | **45** | **45** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
@@ -299,7 +300,7 @@ Problem definition took longer than planned because the idea was narrowed in sev
 | Dec 17 | Hand-check the 38 SidelineSwap labels written by a Claude agent (13 from Phase 1, 25 from test set 2) | Testing, evaluation and iteration | 1 |
 | | **Total planned** | | **1.5** |
 
-Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, so the plan now reaches 46.25; documentation work makes up the rest of the 48-hour target.
+Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, so the plan now reaches 46.5; documentation work makes up the rest of the 48-hour target.
 
 **After submission** (Dec 17, 2026, end of Fall B): the study continues in AI Entrepreneurship, Spring 2027, with the next steps in section 7.
 
@@ -309,9 +310,9 @@ Documentation time is logged as it is done. The fixes and scoring planned at 4 h
 
 - Rule-based extraction misses brands it does not know (on the SidelineSwap test: Full Tilt, Scott, Obermeyer, Anon, Whitewood) and slang conditions such as "beat up" or "ok condition".
 - Skis listed "with bindings" but without the word "skis" can still be filed as bindings; "shell" in a boot name reads as outerwear; "Jr" is not read as kids.
-- Two sources have adapters (evo, SidelineSwap). SidelineSwap sellers can only mark an item New or Used, and "Used" carries no grade, so 87 of the 127 live listings have no condition and drop out of "good or better" searches.
+- Two sources have adapters (evo, SidelineSwap). SidelineSwap sellers can only mark an item New or Used, and "Used" carries no grade, so 639 of the 1,027 live listings have no condition and drop out of "good or better" searches.
 - The SidelineSwap labels were written by a Claude agent and are not yet checked by hand.
-- Only 127 real listings (14 from evo.com, 113 from SidelineSwap), 22 of them with no recognized brand; the synthetic listings are used only for development and tests. No photos, no live marketplace feed, no payments or seller identity yet.
+- 1,027 real listings (14 from evo.com, 1,013 from SidelineSwap), 351 of them with no recognized brand; the synthetic listings are used only for development and tests. No photos, no live marketplace feed, no payments or seller identity yet.
 - The connector runs on Render's free plan: it sleeps after 15 idle minutes, and the first request after that can take about a minute. Render builds the Docker image; it was never built locally (no Docker on the build machine).
 - The listings were collected on Dec 16–17, 2026, so items may have sold since; results tell Claude to confirm on the original page.
 
@@ -354,7 +355,9 @@ ski-agent-catalog/
 │   ├── real_listings_sidelineswap.json  13 real listings from SidelineSwap (test, scored once; now development)
 │   ├── real_gold_sidelineswap.json      labels for them
 │   ├── real_listings_sidelineswap_dec17.json  75 more SidelineSwap listings (Dec 17, in the catalog)
-│   └── real_listings_sidelineswap2.json  25 SidelineSwap listings, the test set scored once on Dec 17 (97%); now served
+│   ├── real_listings_sidelineswap2.json  25 SidelineSwap listings, the test set scored once on Dec 17 (97%); now served
+│   ├── real_listings_sidelineswap_dec17b.json  900 more SidelineSwap listings (Dec 17)
+│   └── real_listings_sidelineswap3.json  100 SidelineSwap listings frozen as the next test set (not yet scored, not served)
 ├── evals/
 │   ├── buyer_queries.json  15 buyer requests
 │   ├── run_evals.py        evaluation script
@@ -367,7 +370,7 @@ ski-agent-catalog/
 │   ├── summarize_agent_tasks.py  checks and totals the scored Phase 4 runs
 │   ├── agent_runs/         saved assistant answers, one file per run
 │   └── eval_report.md      latest results
-├── tests/                  184 automated tests
+├── tests/                  188 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled

@@ -173,7 +173,10 @@ def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
                 brake = n
                 break
     if category == "ski boots":
-        m = re.search(r"(?:mondo|size)\s*(\d{2}(?:\.5)?)", low) or re.search(r"(\d{2}(?:\.5)?)\s*mondo", low)
+        # "Mondo 18.5" beats a US size given first ("Size 12.5 / Mondo 18.5"); "size 27" is used
+        # only when no mondo number is given.
+        m = (re.search(r"mondo\s*(\d{2}(?:\.5)?)", low) or re.search(r"(\d{2}(?:\.5)?)\s*mondo", low)
+             or re.search(r"size\s*(\d{2}(?:\.5)?)", low))
         if m:
             mondo = float(m.group(1))
         else:
