@@ -22,9 +22,12 @@ BRANDS = [
     "Fischer", "Elan", "Dynastar", "Look", "Marker", "Smith", "Giro", "Oakley",
     "Patagonia", "Leki", "Dalbello", "Faction", "POC", "Tyrolia", "Arc'teryx", "Arc’teryx",
     "Arcteryx", "Scarpa", "Dynafit", "Lib Tech", "Lib-Tech", "GNU", "Jones", "CAPiTA", "Union",
+    # Added after Phase 4 from development listings that had no brand.
+    "Full Tilt", "Scott", "Obermeyer", "Anon", "Whitewood", "Bern", "Bolle", "Bollé", "Uvex",
+    "Spyder", "Columbia", "Flylow", "Kerma", "Exel", "Arbor", "Bataleon",
 ]
 BRAND_CANONICAL = {"völkl": "Volkl", "arc’teryx": "Arc'teryx", "arcteryx": "Arc'teryx",
-                   "lib-tech": "Lib Tech", "capita": "CAPiTA"}
+                   "lib-tech": "Lib Tech", "capita": "CAPiTA", "bollé": "Bolle"}
 # "Season" is a snowboard brand but also an everyday word ("used one season"), so it only
 # counts when capitalised and not counted or qualified like a span of time.
 _SEASON_BRAND = re.compile(r"(?<![A-Za-z])Season(?![A-Za-z])")
@@ -89,15 +92,18 @@ def _find_category(text: str, model_cat: str | None, brand: str | None = None) -
             return "snowboard boots"
         if re.search(r"\bbindings?\b", low):
             return "snowboard bindings"
-    if "snowboard" in low:
-        return "snowboards"
+    # Helmets and goggles are often sold "for snowboard or ski", so they come before snowboards.
     if re.search(r"\bhelmet", low):
         return "helmets"
     if re.search(r"\bgoggles?\b", low):
         return "goggles"
+    if "snowboard" in low:
+        return "snowboards"
     if re.search(r"\bpoles?\b", low):
         return "poles"
-    if re.search(r"\b(jacket|pants|bibs?|shell)\b", low):
+    # "Shell" alone is outerwear, but "Custom Shell" ski boots are boots.
+    if re.search(r"\b(jacket|pants|bibs?)\b", low) or (
+            re.search(r"\bshell\b", low) and not re.search(r"\bboots?\b|mondo", low)):
         return "outerwear"
     if re.search(r"\bboots?\b", low) or "mondo" in low:
         return "ski boots"
@@ -121,8 +127,14 @@ def _numbers(text: str) -> list[tuple[float, str, int]]:
     return out
 
 
+_SIZE_BUCKET = re.compile(r"(?:more|less) than [^|]*")
+_RANGE = re.compile(r"\d{2,3}\s*[-–]\s*\d{2,3}\s*mm")
+
+
 def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
-    low = text.lower()
+    # A marketplace size bucket ("More than 56in (140cm)") is a bound, not the size, and a
+    # range such as "296-324mm" is a binding's boot-sole range, not a ski's waist.
+    low = _RANGE.sub(" ", _SIZE_BUCKET.sub(" ", text.lower()))
     nums = _numbers(low)
     length = waist = mondo = brake = None
     years = {n for n, _, _ in nums if 2000 <= n <= 2030}
@@ -133,8 +145,11 @@ def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
                 length = n
                 break
         if category == "skis":
+            m = re.search(r"(\d{2,3})\s*(?:mm)?\s*waist", low)
+            if m:
+                waist = float(m.group(1))
             for n, after, _ in nums:
-                if after.lstrip().startswith("mm"):
+                if waist is None and after.lstrip().startswith("mm"):
                     waist = n
                     break
             if waist is None:
@@ -144,7 +159,7 @@ def _find_sizes(text: str, category: str | None) -> dict[str, Any]:
                         waist = n
                         break
         if length is None:
-            lo, hi = (100, 205) if category in ("skis", "snowboards") else (80, 150)
+            lo, hi = (100, 205) if category in ("skis", "snowboards") else (80, 170)
             for n, after, _ in nums:
                 if lo <= n <= hi and n != waist and n not in years and not after.lstrip().startswith("mm"):
                     if category == "skis" and n < 130 and waist is None:
@@ -179,11 +194,11 @@ def _find_condition(text: str) -> str | None:
         return "new"
     if "excellent" in low:
         return "excellent"
-    if re.search(r"\b(fair|decent)\b", low):
+    if re.search(r"\b(fair|decent)\b", low) or re.search(r"\bok(ay)? (condition|shape)\b", low):
         return "fair"
     if "damage" in low or "need tune" in low or "needs tune" in low or "worn edges" in low:
         return "fair"
-    if "packed out" in low or re.search(r"\bworn\b", low):
+    if "packed out" in low or "beat up" in low or "beat-up" in low or re.search(r"\bworn\b", low):
         return "worn"
     if re.search(r"\bgood\b", low) or "lightly used" in low or "scratch" in low or "scuff" in low:
         return "good"
@@ -192,7 +207,7 @@ def _find_condition(text: str) -> str | None:
 
 def _find_gender(text: str) -> str:
     low = text.lower()
-    if re.search(r"\b(kids?|junior|youth)\b", low):
+    if re.search(r"\b(kids?|kid's|junior|youth|jr)\b", low):
         return "kids"
     if re.search(r"\bwom[ae]n'?s?\b", low):
         return "womens"
@@ -255,9 +270,13 @@ def _faqs(rec: dict[str, Any], text: str) -> list[dict[str, str]]:
                  "a": (f"Seller describes it as {rec['condition']}: \"{text}\"" if rec.get("condition")
                        else "The seller has not described the condition yet.")})
     if rec["category"] == "skis":
-        has_bindings = bool(re.search(r"(w/|with|incl\w*)\s*\w*\s*bindings|bindings included", low))
-        faqs.append({"q": "Are bindings included?",
-                     "a": "Yes, bindings are included." if has_bindings else "Not stated; assume skis only."})
+        if re.search(r"\b(without|no|w/o)\s+bindings", low):
+            answer = "No, sold without bindings."
+        elif re.search(r"(w/|with|incl\w*|\+|and|&)\s*[\w.\-]*\s*[\w.\-]*\s*[\w.\-]*\s*bindings|bindings included", low):
+            answer = "Yes, bindings are included."
+        else:
+            answer = "Not stated; assume skis only."
+        faqs.append({"q": "Are bindings included?", "a": answer})
     loc = rec.get("location") or ""
     if loc.endswith("(ships)"):
         shop = loc.removesuffix("(ships)").strip()

@@ -126,7 +126,7 @@ def test_sidelineswap_unknown_path_falls_back_to_the_text():
      "snowboarding/snowboards/2-burton-smalls-used", "length_cm", 125),
     ("Salomon X3-CS Custom Shell Energyzer 100 Ski Boots - Size 7.5 / Mondo 25.5 Used | Mondo 25 | Used",
      "skiing/boots/downhill-boots/7-salomon-x3", "boot_size_mondo", 25.5),
-    ("New Rossignol FT-600 155 | More than 56in (140cm) | New", "skiing/poles/6-rossignol-ft600", "length_cm", 140),
+    ("New Rossignol FT-600 155 | More than 56in (140cm) | New", "skiing/poles/6-rossignol-ft600", "length_cm", 155),  # the size bucket "More than 56in (140cm)" is a bound (Phase 4 run 6)
 ])
 def test_sizes_are_read_for_the_corrected_category(text, path, field, value):
     assert _enrich(_ss(text, path))[field] == value

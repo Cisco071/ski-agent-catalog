@@ -7,9 +7,11 @@
    comes from the hand labels, so search is scored against the truth, not against itself.
 4. Sold-item handling: every sold listing must point to a live page, never a dead end.
 
-The frozen real test set (data/real_*_sidelineswap.json) is never read by a normal run. It is
+The frozen real test set (data/real_*_sidelineswap2.json) is never read by a normal run. It is
 scored only with --score-test-set, only once, with the extraction rules committed; the result
-is saved in evals/test_set_scores.json and shown in every later report (CLAUDE.md rule 1).
+is saved in evals/test_set_scores_sidelineswap2.json and shown in every later report (CLAUDE.md
+rule 1). The first SidelineSwap set was the test set in Phase 1; its one score stays in
+evals/test_set_scores.json, and the set itself is now development data.
 
     python evals/run_evals.py                   # development and held-out sets
     python evals/run_evals.py --score-test-set  # once, after the rules are frozen
@@ -30,8 +32,9 @@ from ski_catalog.catalog import Catalog, build  # noqa: E402
 from ski_catalog.enrich import CONDITION_ORDER, enrich, raw_completeness  # noqa: E402
 
 REPORT = ROOT / "evals" / "eval_report.md"
-SCORES = ROOT / "evals" / "test_set_scores.json"
-TEST_SET = "sidelineswap"
+SCORES = ROOT / "evals" / "test_set_scores_sidelineswap2.json"
+TEST_SET = "sidelineswap2"
+PAST_SCORES = ROOT / "evals" / "test_set_scores.json"  # Phase 1 test set (sidelineswap), scored once
 
 FIELDS = ["brand", "category", "length_cm", "boot_size_mondo", "waist_mm", "condition", "gender"]
 
@@ -127,6 +130,7 @@ def main(argv=None):
     elif argv:
         raise SystemExit("Usage: python evals/run_evals.py [--score-test-set]")
     test = json.loads(SCORES.read_text()) if SCORES.exists() else None
+    past = json.loads(PAST_SCORES.read_text()) if PAST_SCORES.exists() else None
     build()
     cat = Catalog()
     raw, gold = load("raw_listings.json"), load("gold_labels.json")
@@ -137,6 +141,8 @@ def main(argv=None):
     ho = enrichment_accuracy(held, held_gold)
     real, real_gold = load("real_listings_evo.json"), load("real_gold_evo.json")
     rl = enrichment_accuracy(real, real_gold)
+    ss_listings = load("real_listings_sidelineswap.json")
+    ss = enrichment_accuracy(ss_listings, load("real_gold_sidelineswap.json"))
 
     before = mean(raw_completeness(r) for r in raw)
     after = mean(enrich(r)["completeness"] for r in raw)
@@ -201,28 +207,43 @@ def main(argv=None):
     L.append(f"| Synthetic listings | Development: rules written against these | {len(raw)} | {dev[0]}/{dev[1]} | {dev[0]/dev[1]:.0%} |")
     L.append(f"| Real evo.com listings (2026-12-16) | Development: Phase 1 fixes made against these | {len(real)} | {rl[0]}/{rl[1]} | {rl[0]/rl[1]:.0%} |")
     L.append(f"| Synthetic held-out listings | Held-out, but partly used to choose Phase 1 fixes (see note) | {len(held)} | {ho[0]}/{ho[1]} | {ho[0]/ho[1]:.0%} |")
+    was = (f" (was the Phase 1 test set: {past['right']}/{past['total']}, {past['right']/past['total']:.0%}, "
+           f"scored once at commit `{past['commit']}`)") if past else ""
+    L.append(f"| Real SidelineSwap listings (2026-12-16) | Development since Phase 1{was}; post-Phase 4 fixes made against "
+             f"these | {len(ss_listings)} | {ss[0]}/{ss[1]} | {ss[0]/ss[1]:.0%} |")
     if test:
-        L.append(f"| Real SidelineSwap listings (2026-12-16) | **Test: frozen before the fixes, scored once** "
+        L.append(f"| Real SidelineSwap listings, set 2 (2026-12-17) | **Test: frozen before the post-Phase 4 fixes, scored once** "
                  f"({test['scored_on']}, commit `{test['commit']}`) | {test['listings']} | {test['right']}/{test['total']} | "
                  f"**{test['right']/test['total']:.0%}** |\n")
     else:
-        L.append("| Real SidelineSwap listings (2026-12-16) | Test: frozen, not yet scored | 13 | | |\n")
-    L.append("Only the SidelineSwap score comes from listings the rules were never changed against. Development scores "
+        L.append("| Real SidelineSwap listings, set 2 (2026-12-17) | Test: frozen, not yet scored | 25 | | |\n")
+    L.append("Only the test-set score comes from listings the rules were never changed against. Development scores "
              "are optimistic by construction. The held-out score is no longer an unseen estimate: Phase 1 added brands "
              "and a category that first showed up as held-out errors (Faction, POC, Tyrolia, Arc'teryx; snowboard boots). "
              "Before Phase 1 the scores were: held-out 91/105 (87%), evo 78/98 (80%).\n")
     if test:
-        L.append("SidelineSwap test-set accuracy by field (scored once; from now on this set is development data too):\n")
+        L.append("SidelineSwap set 2 test accuracy by field (scored once; from now on this set is development data too):\n")
         L.append("| Field | Correct |\n|---|---|")
         for f, (a, b) in test["per_field"].items():
             L.append(f"| {f} | {a}/{b} |")
-        L.append("\nSidelineSwap test-set errors:\n")
+        L.append("\nSidelineSwap set 2 test errors:\n")
         L.append("| Listing | Field | Got | Correct | Listing text |\n|---|---|---|---|---|")
         for e in test["errors"]:
             L.append(f"| {e[0]} | {e[1]} | {e[2]} | {e[3]} | {e[4]} |")
         if not test["errors"]:
             L.append("| none | | | | |")
         L.append("")
+    L.append("SidelineSwap (2026-12-16) accuracy by field (development; the Phase 1 test score above stands):\n")
+    L.append("| Field | Correct |\n|---|---|")
+    for f, (a, b) in ss[2].items():
+        L.append(f"| {f} | {a}/{b} |")
+    L.append("\nSidelineSwap (2026-12-16) errors now:\n")
+    L.append("| Listing | Field | Got | Correct | Listing text |\n|---|---|---|---|---|")
+    for e in ss[3]:
+        L.append(f"| {e[0]} | {e[1]} | {e[2]} | {e[3]} | {e[4]} |")
+    if not ss[3]:
+        L.append("| none | | | | |")
+    L.append("")
     L.append("Held-out accuracy by field:\n")
     L.append("| Field | Correct |\n|---|---|")
     for f, (a, b) in ho[2].items():
@@ -244,7 +265,11 @@ def main(argv=None):
     L.append("\nPhase 1 fixes made against the evo listings: a source adapter reads evo's condition grades (Premium, "
              "Standard Plus, Standard, Value…) using evo's Gear Condition Guide; \"Ski Bindings\" is filed as bindings and "
              "a binding's width is stored as its brake width, not a ski waist; a \"W\" suffix marks women's models; "
-             "13 brands and two snowboard categories were added.\n")
+             "13 brands and two snowboard categories were added. Fixes after Phase 4, made against the development "
+             "listings and the Phase 4 runs: a binding's boot-sole range is not read as a ski waist; a marketplace size "
+             "bucket (\"More than 56in (140cm)\") is not read as the length; \"Jr\" means kids; helmets and goggles "
+             "\"for snowboard or ski\" are helmets and goggles; \"Custom Shell\" boots are boots; \"without bindings\" "
+             "and \"skis + bindings\" are answered correctly; \"beat up\" and \"ok condition\" are read; 16 brands added.\n")
     L.append("\n## 2. Agent-readiness (structured fields an agent can filter on)\n")
     L.append(f"- Before enrichment, a listing exposes on average **{before:.0%}** of the fields an agent needs as structured data "
              "(only the price, location and status are fields; everything else is free text).")
