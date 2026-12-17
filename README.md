@@ -96,7 +96,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
 | Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. |
-| Tests | `tests/` | 85 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Tests | `tests/` | 88 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -113,7 +113,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 85 tests
+.venv/bin/python -m pytest                 # 88 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -201,7 +201,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 85 of 85 pass |
+| Automated tests | 88 of 88 pass |
 
 **What the SidelineSwap test showed.** Its 15 errors share the same few causes that evo showed before Phase 1:
 - **Condition (8/13):** SidelineSwap's own "New" field isn't read, because there is no SidelineSwap adapter yet. Each source needs its own adapter.
@@ -213,40 +213,59 @@ Under the project's evaluation rule these are not fixed against this set. It is 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **14.5 hours are logged so far**, counting each interview as 1 hour; rows marked *add* still need the real time spent.
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **30.5 hours are logged so far**, with 14.5 to go. How the hours were measured:
+- Meetings and events use their calendar length.
+- Each interview counts as 1 hour.
+- The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
+- Claude Code sessions are measured from session and commit timestamps.
+
+A test (`tests/test_hours_log.py`) checks that this table and the totals below match the CSV.
 
 | Date | Activity | Task | Hours |
 |---|---|---|---|
-| 2026-10-23 | Reviewed the study plan template; submitted the independent study request | Project selection and problem definition | *add* |
-| 2026-10-30 | Lovable prototype (Merchant Ready) during the Tech and AI Summit: audits whether a store's catalog is ready for AI shopping assistants | Project selection and problem definition | 2 |
-| 2026-11-01 | Lovable prototype, continued: concluded that rating sites is not the way forward; seller content should move into a shared repository instead | Project selection and problem definition | 1 |
-| 2026-11-03 | Meeting with a classmate (co-builder): scoped the agent-to-agent idea; sent scope to Prof. Mas | Project selection and problem definition | *add* |
-| 2026-11-10 | "Applied AI chat" with the co-builder and an Evening & Weekend MBA student (Evening & Weekend MBA), 12:00–12:30 | Project selection and problem definition | 0.5 |
-| 2026-11-12 | AI Entrepreneurship Meetup and Founder Matching: discussed the idea with peers who may join the class and team | Project selection and problem definition | 2 |
-| Week before Thanksgiving | Problem definition: tried, over several attempts, to get AI agents to find secondhand ski gear; they could not | Project selection and problem definition | 2 |
-| 2026-12-01 | Interview: Haas MBA classmate | Research and project design | 1 |
-| 2026-12-02 | Weekly team meeting | Research and project design | 1 |
-| 2026-12-09 | Interview: e-commerce product team lead | Research and project design | 1 |
-| 2026-12-09 | Interview: frequent online shopper and seller | Research and project design | 1 |
-| 2026-12-09 | Weekly team meeting | Research and project design | 1 |
-| *add date* | Mystery shopping at a used ski equipment store | Research and project design | 1 |
-| 2026-12-16 | Weekly team meeting | Research and project design | 1 |
-| 2026-12-16 | Narrowed scope to secondhand ski gear; defined fields and success criteria | Project selection and problem definition | *add* |
-| 2026-12-16 | Built enrichment, catalog and MCP server (with Claude as coding assistant) | Implementation | *add* |
-| 2026-12-16 | Wrote tests and evaluation; reviewed held-out errors | Testing, evaluation and iteration | *add* |
-| 2026-12-17 | Wrote the delivery note, README and hours log | Documentation, hour log and submission | *add* |
-| | **Logged so far** | | **14.5** |
+| 2026-10-23 | Reviewed the study plan template; wrote and submitted the independent study request | Project selection and problem definition | 2 |
+| 2026-10-30 | Lovable prototype (Merchant Ready), built during the Haas Tech and AI Summit 2026: audits whether an online store's catalog is ready for AI shopping assistants and suggests fixes | Project selection and problem definition | 2 |
+| 2026-11-01 | Lovable prototype, continued: learned that rating sites is not the solution, and that seller content should move into a shared repository connecting sellers and agents | Project selection and problem definition | 1 |
+| 2026-11-03 | Meeting with a classmate (co-builder): scoped the agent-to-agent idea; sent the scope to Prof. Mas (confirmed in scope) | Project selection and problem definition | 2 |
+| 2026-11-10 | Applied AI chat with the co-builder and an Evening & Weekend MBA student (Evening & Weekend MBA, was going to join the team): kept building the idea together; the team did not move forward and the co-builder later left the project | Project selection and problem definition | 0.5 |
+| 2026-11-12 | AI Entrepreneurship Meetup and Founder Matching: discussed the agent catalog idea with peers who may join the class and the team | Project selection and problem definition | 2 |
+| Week before Thanksgiving | Problem definition: over the week before Thanksgiving, tried to get AI agents to find secondhand ski gear for a Thanksgiving trip; they could not find what we wanted | Project selection and problem definition | 2 |
+| 2026-12-01 | User interview: Haas MBA classmate on which category to start with and how to fill the catalog and onboard sellers | Research and project design | 1 |
+| 2026-12-02 | Weekly team meeting on the agentic commerce catalog | Research and project design | 1 |
+| 2026-12-07 | Mystery shopping: talked with staff at a store that sells used ski equipment | Research and project design | 1 |
+| 2026-12-09 | User interview: product team lead at a DTC e-commerce brand on how AI agents read catalogs and why secondhand listings fail | Research and project design | 1 |
+| 2026-12-09 | User interview: frequent online shopper and seller | Research and project design | 1 |
+| 2026-12-09 | Weekly team meeting on the agentic commerce catalog | Research and project design | 1 |
+| 2026-12-16 | Weekly team meeting on the agentic commerce catalog | Research and project design | 1 |
+| 2026-12-16 | Narrowed the project to a secondhand ski gear catalog for agents; defined fields and success criteria | Project selection and problem definition | 1 |
+| 2026-12-16 | First build: enrichment step, catalog and MCP server (stdio), using Claude as a coding assistant | Implementation | 5 |
+| 2026-12-16 | First build: tests and evaluation; reviewed held-out results and the evo real-listing errors (80%) | Testing, evaluation and iteration | 3 |
+| 2026-12-16 | First build: wrote the delivery note, README and hours log | Documentation, hour log and submission | 1 |
+| 2026-12-16 | Claude Code session, Phase 1: collected, labelled and froze 13 real SidelineSwap listings as a test set; fixed extraction bugs, added source adapters; scored the test set once (84%) | Testing, evaluation and iteration | 1.25 |
+| 2026-12-16 | Claude Code session, Phases 2-3: remote MCP server over HTTP, rate limit, read-only checks, MCP Inspector test, Dockerfile and Render config | Implementation | 0.25 |
+| 2026-12-16 | Documented the prework (Lovable prototype, meetings with the co-builder), filled in this log, scheduled the next work sessions | Documentation, hour log and submission | 0.5 |
+| | **Logged so far** | | **30.5** |
 
 **Plan vs logged**
 
 | Task | Planned | Logged so far |
 |---|---|---|
-| Project selection and problem definition | 4 | 7.5 |
+| Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 7 |
-| Implementation | 20 | 0 |
-| Testing, evaluation and iteration | 10 | 0 |
-| Documentation, hour log and submission | 5 | 0 |
-| **Total** | **45** | **14.5** |
+| Implementation | 20 | 5.25 |
+| Testing, evaluation and iteration | 10 | 4.25 |
+| Documentation, hour log and submission | 5 | 1.5 |
+| **Total** | **45** | **30.5** |
+
+Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
+
+**Scheduled next** (Berkeley calendar, 10:00–11:30 am PT; hours are logged after each session):
+
+| Date | Session | Task |
+|---|---|---|
+| 2026-12-17 | Go live: push to GitHub, deploy on Render, try the connector in Claude | Implementation |
+| 2026-12-21 | Phase 4: write buyer tasks, run them with and without the connector, record results | Testing, evaluation and iteration |
+| 2026-12-22 | Phase 5 design: seller sign-in, SidelineSwap adapter and fresh test set, Spring 2027 plan | Research and project design |
 
 ## 7. Limitations and next steps
 
@@ -302,7 +321,7 @@ ski-agent-catalog/
 │   ├── check_test_set.py   validates a test set without showing it
 │   ├── label_test_set.py   terminal labelling helper
 │   └── eval_report.md      latest results
-├── tests/                  85 automated tests
+├── tests/                  88 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled
