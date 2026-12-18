@@ -232,6 +232,8 @@ The same 10 buyer requests (frozen before any run, `evals/agent_tasks.md`) were 
 
 **Caveats.** The protocol asked for a new chat per request; instead each mode ran in one chat (requests 1-6 and 6-10 with the connector, all 10 without), and Claude used the account's saved memory, so later answers lean on earlier ones. The first answer with the connector came before the user asked for catalog-only answers; the rest came after. Links found on the web were not opened to check them (no automatic crawling). One run per request is a small sample. The scoring is by one person (with Claude Code), not blind.
 
+**A first-time user (Part C).** On Dec 17 a classmate who had not seen the project started from the public address alone, added the connector and asked Claude for gear, without help. They found the steps "very intuitive", got stuck nowhere, got real listings with links, saw nothing wrong, and would use it again, because they need very specific gear on a tight budget and it saves time hunting for deals. This is one self-reported, unobserved try with no timings (`evals/agent_tasks.md`, Part C).
+
 ## 6. Hours report
 
 The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **52 hours are logged so far** (45 required); the plan below adds 0.5 more, for 52.5. How the hours were measured:

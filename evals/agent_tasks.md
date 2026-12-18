@@ -85,13 +85,17 @@ Score each answer on five checks: **Size** is right, **Condition** meets the req
 
 The checks above test the assistant. This one tests whether a stranger can get to it at all. Ask someone who has not seen the project (a classmate, ideally not technical) to start from the public address alone, with no help from you. Note where they get stuck.
 
+**Run on 2026-12-17.** One classmate who had not seen the project. They got only the public address and a task (find used ski gear they would actually want), with the instruction not to ask for help. They answered five written questions afterwards. Nobody watched, and they did not time the steps, so the minutes are not recorded.
+
 | Step | Done without help? | Minutes | Where they got stuck |
 |---|---|---|---|
-| Opened the address and understood what it is | | | |
-| Added the connector in Claude | | | |
-| Turned it on in a chat | | | |
-| Asked for something and got a listing with a link | | | |
-| Would they use it again? Why or why not? | | | |
+| Opened the address and understood what it is | Yes: "very intuitive, easy to understand the steps" | not recorded | nowhere |
+| Added the connector in Claude | Yes | not recorded | nowhere ("I did not feel any step was confused") |
+| Turned it on in a chat | Yes | not recorded | nowhere |
+| Asked for something and got a listing with a link | Yes: the links were "real listings on an official re-saler website" | not recorded | nothing seemed wrong or missing |
+| Would they use it again? Why or why not? | Yes | | They need very specific gear on a tight budget, and like that it saves time hunting for deals online |
+
+**Caveats.** One person, self-reported and unobserved, with no timings. A classmate may be kind, and nobody recorded which Claude plan they used, so this shows the path can work, not how often it does. It did not test someone who has never added a connector or who is on Claude's free plan.
 
 ## Catalog errors the runs surfaced
 
