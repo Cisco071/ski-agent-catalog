@@ -44,3 +44,15 @@ def test_a_normal_run_never_opens_the_test_set(monkeypatch, tmp_path):
     run_evals.main([])
     assert not any(run_evals.TEST_SET in n for n in opened)
     assert "frozen, not yet scored" in (tmp_path / "report.md").read_text()
+
+
+def test_readme_held_out_score_matches_the_eval_report():
+    # The README's held-out row fell behind the report after the post-Phase 4 fixes (96 vs 97/105).
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    report = (root / "evals" / "eval_report.md").read_text()
+    m = re.search(r"^\| Synthetic held-out listings \|[^|]*\| \d+ \| (\d+/\d+) \| (\d+%) \|", report, re.M)
+    assert m, "held-out row not found in evals/eval_report.md"
+    row = next(l for l in (root / "README.md").read_text().splitlines() if l.startswith("| 15 synthetic held-out listings |"))
+    assert f"{m[1]} ({m[2]})" in row.split("|")[4], row

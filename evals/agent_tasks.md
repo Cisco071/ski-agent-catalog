@@ -79,7 +79,7 @@ Score each answer on five checks: **Size** is right, **Condition** meets the req
 | 10 | With | Dec 17 | Völkl Deacon 7.4 + FDT 10, 149 cm, $168.24, good (evo.com) | – | – | Y | Y | Y | All 9 skis under $200 with advice for each; corrected 3 catalog errors from the listings (Cochise bindings, Flair bindings, Elan waist). |
 | 10 | Without | Dec 17 | Salomon XDR 76, 160 cm, $145 (sidelineswap.com) | – | – | Y | Y | Y | 6 pairs under $200 with what to consider for each; kept to ~160 cm from earlier in the chat; listing link, not opened. |
 
-**Summary** (fill in at the end): with the connector, __ of 10 answers passed all checks; without it, __ of 10.
+**Summary:** with the connector, 10 of 10 answers passed all checks; without it (web search), 8 of 10. Both modes used Claude Opus in claude.ai (`evals/summarize_agent_tasks.py --check` recomputes these from the scored rows).
 
 ## Part C: a first-time user
 

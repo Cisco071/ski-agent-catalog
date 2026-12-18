@@ -105,7 +105,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
 | Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. For Phase 4, `evals/answer_key.py` writes what the catalog really holds for each buyer request (the truth each assistant answer is scored against) and `evals/summarize_agent_tasks.py` checks and totals the hand-scored runs in `evals/agent_tasks.md`. |
-| Tests | `tests/` | 197 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Tests | `tests/` | 198 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -122,7 +122,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 197 tests
+.venv/bin/python -m pytest                 # 198 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -203,7 +203,7 @@ Scores are reported by the role each set played:
 | 25 real SidelineSwap listings, set 2 (Dec 17) | **Test**: frozen and labelled before the post-Phase 4 fixes, scored once | not collected | not collected; **169/175 (97%)** after the post-Phase 4 fixes |
 | 13 real SidelineSwap listings (Dec 16) | Test in Phase 1, scored once; development since | not collected | **76/91 (84%)**, the Phase 1 test score; 90/91 (99%) now, after fixes made against them |
 | 14 real evo.com listings | Development: Phase 1 fixes were made against these | 78/98 (80%) | 98/98 (100%) |
-| 15 synthetic held-out listings | Held-out, but partly used to choose Phase 1 fixes | 91/105 (87%) | 96/105 (91%) |
+| 15 synthetic held-out listings | Held-out, but partly used to choose Phase 1 fixes | 91/105 (87%) | 96/105 (91%) after Phase 1; 97/105 (92%) now, after the post-Phase 4 fixes |
 | 30 synthetic development listings | Development: rules written against these | 210/210 | 210/210 |
 
 The evo and development scores are optimistic by construction. The held-out score is no longer unseen: four brands and the snowboard-boots category that Phase 1 added first appeared as held-out errors.
@@ -214,7 +214,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 197 of 197 pass |
+| Automated tests | 198 of 198 pass |
 
 **What the tests showed.** On the Phase 1 test (13 listings), the 15 errors came from a few causes: SidelineSwap's own New/Used field wasn't read, five brands weren't known, "Custom Shell" boots were filed as outerwear, "Snowboard or ski Goggles" as a snowboard, and "Jr" wasn't read as kids. Those were fixed after Phase 4, test-first and only against development data (`tests/test_enrich_phase4_fixes.py`), along with the catalog errors the Phase 4 runs exposed: a binding's boot-sole range read as a ski waist, a marketplace size bucket read as a pole length, and wrong "are bindings included?" answers.
 
@@ -379,7 +379,7 @@ ski-agent-catalog/
 │   ├── summarize_agent_tasks.py  checks and totals the scored Phase 4 runs
 │   ├── agent_runs/         saved assistant answers, one file per run
 │   └── eval_report.md      latest results
-├── tests/                  197 automated tests
+├── tests/                  198 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── hours_log.xlsx          the same log in Excel, with totals by task (formulas)
