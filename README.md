@@ -16,7 +16,7 @@ The catalog is a read-only MCP connector. Its URL is **`https://ski-catalog.onre
 
 Then ask, for example: "Find me used all-mountain skis around 160cm." Claude searches the catalog and links the real listings it finds. The catalog holds 1,027 real listings (14 from evo.com, 1,013 from SidelineSwap), collected by hand on Dec 16–17, 2026; some may have sold since, so check the original page.
 
-**Someone new starts at the server's address.** Opening it in a browser (without `/mcp`) shows a landing page that says what the catalog is, gives the connector address with a copy button, the steps for Claude, Claude Code and other MCP apps, three example requests, and what is in the catalog now. Each example is checked by a test to find at least one real listing, so the page never promises what the catalog does not have.
+**Someone new starts at the server's address.** Opening it in a browser (without `/mcp`) shows a landing page that says what the catalog is, gives the connector address with a copy button, the steps for Claude, Claude Code and other MCP apps, three example requests, what is in the catalog now, and when it was last updated. Each example is checked by a test to find at least one real listing, so the page never promises what the catalog does not have.
 
 ![The live landing page at https://ski-catalog.onrender.com, on a narrow screen](docs/images/landing_page.jpg)
 
@@ -101,7 +101,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 | Catalog | `ski_catalog/catalog.py` | SQLite with full-text search and structured filters (size, budget, minimum condition, gender). Sold items are hidden from search and redirect to their category page. |
 | MCP server | `server.py` | Four read-only tools for Claude: `search_catalog`, `get_listing`, `browse_category`, `list_category_pages`. Runs over stdio locally, or as a hosted connector over MCP Streamable HTTP at `/mcp`, with a `/health` endpoint and per-IP rate limiting. Every tool is annotated read-only, `limit` is capped at 25, and bad filter values get a clear error. Its instructions tell Claude to turn a request into filters, quote price, condition and source, and link the original listing. |
 | Evaluation | `evals/run_evals.py` | Scores enrichment and search against hand labels; writes `evals/eval_report.md`. A frozen real test set is scored only once, on request (`--score-test-set`). `evals/check_test_set.py` and `evals/label_test_set.py` help collect a new test set without the code author seeing it. For Phase 4, `evals/answer_key.py` writes what the catalog really holds for each buyer request (the truth each assistant answer is scored against) and `evals/summarize_agent_tasks.py` checks and totals the hand-scored runs in `evals/agent_tasks.md`. |
-| Tests | `tests/` | 193 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
+| Tests | `tests/` | 192 automated tests, including one that starts the server over stdio the way Claude Desktop does and one that starts it over Streamable HTTP the way a hosted connector runs. |
 
 **Course foundations applied (MBA 290T)**
 
@@ -118,7 +118,7 @@ Interviews were tracked in the team's interview tracker, with notes recorded in 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m ski_catalog.build      # builds catalog.db from data/raw_listings.json (synthetic)
-.venv/bin/python -m pytest                 # 193 tests
+.venv/bin/python -m pytest                 # 192 tests
 .venv/bin/python evals/run_evals.py        # writes evals/eval_report.md
 ```
 
@@ -210,7 +210,7 @@ The evo and development scores are optimistic by construction. The held-out scor
 | Search on development listings, 15 buyer requests | 100% precision and recall |
 | Agent-readable fields per listing, before and after enrichment | 0% before (only price, location and status are fields), 68% after |
 | Sold items that return a live category page instead of a dead link | 2 of 2 |
-| Automated tests | 193 of 193 pass |
+| Automated tests | 192 of 192 pass |
 
 **What the tests showed.** On the Phase 1 test (13 listings), the 15 errors came from a few causes: SidelineSwap's own New/Used field wasn't read, five brands weren't known, "Custom Shell" boots were filed as outerwear, "Snowboard or ski Goggles" as a snowboard, and "Jr" wasn't read as kids. Those were fixed after Phase 4, test-first and only against development data (`tests/test_enrich_phase4_fixes.py`), along with the catalog errors the Phase 4 runs exposed: a binding's boot-sole range read as a ski waist, a marketplace size bucket read as a pole length, and wrong "are bindings included?" answers.
 
@@ -371,7 +371,7 @@ ski-agent-catalog/
 │   ├── summarize_agent_tasks.py  checks and totals the scored Phase 4 runs
 │   ├── agent_runs/         saved assistant answers, one file per run
 │   └── eval_report.md      latest results
-├── tests/                  193 automated tests
+├── tests/                  192 automated tests
 └── docs/
     ├── hours_log.csv           45-hour log
     ├── test_sets.md            frozen test sets: hashes, condition mapping, how labelled

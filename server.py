@@ -161,18 +161,13 @@ EXAMPLES = [
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def date_range(lo: str | None, hi: str | None) -> str:
-    """'2026-12-16', '2026-12-17' -> 'Dec 16–17, 2026'."""
-    if not lo or not hi:
+def format_date(day: str | None) -> str:
+    """'2026-12-17' -> 'Dec 17, 2026'."""
+    if not day:
         return "date unknown"
-    (y1, m1, d1), (y2, m2, d2) = ([int(x) for x in v[:10].split("-")] for v in (lo, hi))
-    if (y1, m1, d1) == (y2, m2, d2):
-        return f"{_MONTHS[m1 - 1]} {d1}, {y1}"
-    if (y1, m1) == (y2, m2):
-        return f"{_MONTHS[m1 - 1]} {d1}–{d2}, {y1}"
-    if y1 == y2:
-        return f"{_MONTHS[m1 - 1]} {d1} – {_MONTHS[m2 - 1]} {d2}, {y1}"
-    return f"{_MONTHS[m1 - 1]} {d1}, {y1} – {_MONTHS[m2 - 1]} {d2}, {y2}"
+    y, m, d = (int(x) for x in day[:10].split("-"))
+    return f"{_MONTHS[m - 1]} {d}, {y}"
+
 
 _PAGE_CSS = """
 :root{--ink:#14202b;--muted:#5b6b78;--line:#dfe6ec;--bg:#f6f9fb;--card:#fff;--accent:#0b5cad;--accent-bg:#e8f1fb}
@@ -198,14 +193,14 @@ def landing_html(base: str, overview: dict, counts: dict) -> str:
     rows = "".join(f"<tr><td>{e(_CATEGORY_NAMES.get(c, c.capitalize()))}</td><td class=n>{n}</td></tr>"
                    for c, n in overview["categories"].items())
     asks = "".join(f'<p class=ask>"{e(q)}"</p>' for q, _ in EXAMPLES)
-    when = e(date_range(overview["collected_from"], overview["collected_to"]))
+    updated = e(format_date(overview["collected_to"]))  # newest listing copied into the catalog
     return f"""<!DOCTYPE html>
 <html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Secondhand Ski Catalog for AI assistants</title><style>{_PAGE_CSS}</style></head>
 <body><main>
 <h1>Secondhand ski gear your AI assistant can search</h1>
 <p class=lede>Connect this catalog to Claude or another AI assistant, then ask for used ski gear the way you would ask a friend. It answers with real listings, sizes, condition, price and a link to buy.</p>
-<p class=stats>{counts["in_stock"]} listings available &middot; from {sources} &middot; collected {when}</p>
+<p class=stats>{counts["in_stock"]} listings available &middot; from {sources} &middot; Last updated {updated}</p>
 
 <h2>1. Copy the connector address</h2>
 <div class="card url"><code id=u>{url}</code><button type=button onclick="navigator.clipboard.writeText(document.getElementById('u').textContent);this.textContent='Copied'">Copy</button></div>

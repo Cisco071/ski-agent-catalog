@@ -77,15 +77,21 @@ def test_every_example_on_the_page_finds_a_real_listing(real_catalog, prompt, fi
     assert real_catalog.search(**filters)["results"], f"example finds nothing: {prompt}"
 
 
-@pytest.mark.parametrize("lo, hi, expected", [
-    ("2026-12-17", "2026-12-17", "Dec 17, 2026"),
-    ("2026-12-16", "2026-12-17", "Dec 16–17, 2026"),
-    ("2026-11-30", "2026-12-17", "Nov 30 – Dec 17, 2026"),
-    ("2025-12-30", "2026-01-02", "Dec 30, 2025 – Jan 2, 2026"),
-    (None, None, "date unknown"),
+@pytest.mark.parametrize("day, expected", [
+    ("2026-12-17", "Dec 17, 2026"),
+    ("2026-01-02T10:00:00", "Jan 2, 2026"),
+    (None, "date unknown"),
 ])
-def test_collection_dates_read_naturally(lo, hi, expected):
-    assert server.date_range(lo, hi) == expected
+def test_last_updated_reads_naturally(day, expected):
+    assert server.format_date(day) == expected
+
+
+def test_page_shows_one_last_updated_date_not_collection_dates():
+    page = server.landing_html("https://x.org", {"categories": {"skis": 1}, "sources": {"evo.com": 1},
+                                                 "collected_from": "2026-12-16", "collected_to": "2026-12-17"},
+                               {"listings": 1, "in_stock": 1})
+    assert "Last updated Dec 17, 2026" in page
+    assert "collected" not in page.lower() and "Dec 16" not in page
 
 
 def test_connector_address_and_command_wrap_on_narrow_screens():
