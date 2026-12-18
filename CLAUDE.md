@@ -4,7 +4,7 @@ Context for Claude Code working in this repository. The task list is in `docs/CL
 
 ## What this is
 
-A niche product catalog that AI agents query instead of browsing the web, starting with secondhand ski gear. Free-text listings are turned into structured records (`ski_catalog/enrich.py`), stored in SQLite with full-text search (`ski_catalog/catalog.py`), and exposed to Claude as MCP tools (`server.py`). It is an MBA 293 independent study (Haas, Prof. Alexandre Mas) that continues in AI Entrepreneurship, Spring 2027.
+A niche product catalog that AI agents query instead of browsing the web, starting with secondhand ski gear. Free-text listings are turned into structured records (`ski_catalog/enrich.py`), stored in SQLite with full-text search (`ski_catalog/catalog.py`), and exposed to Claude as MCP tools (`server.py`). It is a prototype: the long-term product is a vendor-to-agent marketplace where small used-gear vendors enter their own inventory and AI agents search it for buyers, starting with skis and expanding to other sports. It is an MBA 293 independent study (Haas, Prof. Alexandre Mas) that continues in AI Entrepreneurship, Spring 2027.
 
 ## Commands
 

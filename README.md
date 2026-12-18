@@ -6,6 +6,11 @@ Code: https://github.com/Cisco071/ski-agent-catalog · Live connector: https://s
 
 A niche product catalog that AI agents query directly instead of browsing the web, starting with secondhand ski gear. It turns messy free-text listings ("salomon qst 98 171 cm good condition") into structured, agent-readable records and exposes them to Claude through an MCP server.
 
+**This is a prototype.** Its listings were collected by hand from two public sites to test one question: do AI assistants give better answers about secondhand gear when they can query a structured niche catalog instead of the open web? The long-term product, which continues in AI Entrepreneurship (Spring 2027), is a vendor-to-agent marketplace:
+- **Small vendors of used equipment** (local shops, consignment stores, individual sellers) enter their own inventory, with the catalog asking for the missing details (size, condition, brand) before a listing goes live.
+- **AI agents** search that inventory on behalf of buyers and send them to the vendor, so a shopper with a specific need and a tight budget finds the right item without hours of searching.
+- **Skis first, then other sports** (bikes, climbing, golf and other gear with sizes and condition grades), reusing the same structure.
+
 ## Use it in Claude
 
 The catalog is a read-only MCP connector. Its URL is **`https://ski-catalog.onrender.com/mcp`** (live on Render's free plan since Dec 16, 2026; the first request after 15 idle minutes can take up to a minute while it wakes up). Open **https://ski-catalog.onrender.com** in a browser for the landing page.
@@ -236,7 +241,7 @@ The same 10 buyer requests (frozen before any run, `evals/agent_tasks.md`) were 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **52.5 hours are logged so far** (45 required); every planned item is done. How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **52.5 hours are logged so far** (45 required); the plan below adds 2 more for documentation, for 54.5. How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -297,7 +302,14 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
-Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, and collecting the 1,000 listings added 6, so the log is past the 48-hour target. Every planned item is now done and logged.
+**Plan to finish (not yet logged).** Each item moves into the log above with its real time once it is done; until then it is not counted.
+
+| When | Work | Task | Planned hours |
+|---|---|---|---|
+| Dec 17–18 | Prepare the submission documentation | Documentation, hour log and submission | 2 |
+| | **Total planned** | | **2** |
+
+The fixes and scoring planned at 4 hours took 15 minutes with agents, and collecting the 1,000 listings added 6, so the log is past the 48-hour target.
 
 **After submission** (Dec 17, 2026, end of Fall B): the study continues in AI Entrepreneurship, Spring 2027, with the next steps in section 7.
 
@@ -305,8 +317,8 @@ Documentation time is logged as it is done. The fixes and scoring planned at 4 h
 
 **Limitations**
 
-- Rule-based extraction misses brands it does not know (on the SidelineSwap test: Full Tilt, Scott, Obermeyer, Anon, Whitewood) and slang conditions such as "beat up" or "ok condition".
-- Skis listed "with bindings" but without the word "skis" can still be filed as bindings; "shell" in a boot name reads as outerwear; "Jr" is not read as kids.
+- Rule-based extraction misses brands it does not know: on test set 2, Olin, Shred, Red, Casco and Ramy. A fixed brand list does not scale; vendors entering their own brand would.
+- Skis listed "with bindings" but without the word "skis" can still be filed as bindings, and kids' items named without a kids word ("Fun Girl") are read as unisex.
 - Two sources have adapters (evo, SidelineSwap). SidelineSwap sellers can only mark an item New or Used, and "Used" carries no grade, so 639 of the 1,027 live listings have no graded condition and drop out of "good or better" searches. Every SidelineSwap result still shows the seller's New or Used (`source_condition`: 646 Used, 367 New), and the condition answer says "marked Used, no grade given"; a grade is kept when the listing text gives one.
 - The SidelineSwap labels were written by a Claude agent; one person checked them by hand and approved them with no corrections, so they have no second-reader agreement figure.
 - 1,027 real listings (14 from evo.com, 1,013 from SidelineSwap), 351 of them with no recognized brand; the synthetic listings are used only for development and tests. No photos, no live marketplace feed, no payments or seller identity yet.
@@ -315,9 +327,10 @@ Documentation time is logged as it is done. The fixes and scoring planned at 4 h
 
 **Next steps**
 
-Phases 1–4 of the build brief for Claude Code (`docs/CLAUDE_CODE_BRIEF.md`, with project rules in `CLAUDE.md`) are done: fixes for the bugs found on real listings, source adapters, the hosted connector, and the with/without comparison. Continuing in AI Entrepreneurship, Spring 2027:
+Phases 1–4 of the build brief for Claude Code (`docs/CLAUDE_CODE_BRIEF.md`, with project rules in `CLAUDE.md`) are done: fixes for the bugs found on real listings, source adapters, the hosted connector, and the with/without comparison. The prototype showed that agents use the catalog well; its limit is breadth, because hand-collected listings do not scale. Continuing in AI Entrepreneurship, Spring 2027, the next steps move it from a prototype toward the vendor-to-agent marketplace described at the top:
 
-- Phase 5 of the brief, design first: `create_listing` and `update_listing` tools for sellers, behind OAuth sign-in and kept apart from the public read-only tools.
+- **Vendors enter their own listings.** Phase 5 of the brief, design first: `create_listing` and `update_listing` tools for sellers, behind OAuth sign-in and kept apart from the public read-only tools. Start with a few small used-gear shops.
+- **Expand to other sports** once ski vendors use it, reusing the same listing structure with each sport's own sizes.
 - Brands without a fixed list (ask the seller, or a model fallback), checked on another fresh test set frozen before any fix.
 
 - Fill the catalog with a live feed from one or two niche secondhand marketplaces (Dec 1 interview).
