@@ -236,7 +236,7 @@ The same 10 buyer requests (frozen before any run, `evals/agent_tasks.md`) were 
 
 ## 6. Hours report
 
-The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **52 hours are logged so far** (45 required); the plan below adds 0.5 more, for 52.5. How the hours were measured:
+The 45-hour requirement is tracked in the hours log (`docs/hours_log.csv`, also kept as a shared spreadsheet). **52.5 hours are logged so far** (45 required); every planned item is done. How the hours were measured:
 - Meetings and events use their calendar length.
 - Each interview counts as 1 hour.
 - The first build, done before the Claude Code sessions, is an estimate made afterwards (about 10 hours, split across its four rows).
@@ -281,7 +281,8 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | 2026-12-17 | Collected 1,000 more SidelineSwap listings: screenshots of the public listing pages, transcribed into rows by an AI assistant, then checked | Implementation | 6 |
 | 2026-12-17 | Loaded the 1,000 SidelineSwap listings: checked every entry (links, duplicates, no seller data), froze 100 at random as the next test set, added 900 to the catalog (1,027 live); fixed mondo sizes read from a US size first | Implementation | 0.25 |
 | 2026-12-17 | Hand-checked all 38 SidelineSwap labels written by a Claude agent (13 from Phase 1, 25 from test set 2) against each listing's text and link in a review sheet; approved with no corrections | Testing, evaluation and iteration | 1 |
-| | **Logged so far** | | **52** |
+| 2026-12-17 | First-time user test (Phase 4, Part C): sent a classmate the public address and a task with no help, collected their answers, recorded them with caveats | Testing, evaluation and iteration | 0.5 |
+| | **Logged so far** | | **52.5** |
 
 **Plan vs logged**
 
@@ -290,20 +291,13 @@ A test (`tests/test_hours_log.py`) checks that this table and the totals below m
 | Project selection and problem definition | 4 | 12.5 |
 | Research and project design | 6 | 13 |
 | Implementation | 20 | 17.75 |
-| Testing, evaluation and iteration | 10 | 6.75 |
+| Testing, evaluation and iteration | 10 | 7.25 |
 | Documentation, hour log and submission | 5 | 2 |
-| **Total** | **45** | **52** |
+| **Total** | **45** | **52.5** |
 
 Problem definition took longer than planned because the idea was narrowed in several steps (section 1); implementation is under plan because Claude Code did much of the typing.
 
-**Plan to finish (not yet logged).** Target: 48 hours or more, a margin above the 45 required. Each item moves into the log above with its real time once it is done; until then it is not counted.
-
-| When | Work | Task | Planned hours |
-|---|---|---|---|
-| Dec 17 | First-time user test (Phase 4, Part C) | Testing, evaluation and iteration | 0.5 |
-| | **Total planned** | | **0.5** |
-
-Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, and collecting the 1,000 listings added 6, so the log is past the 48-hour target.
+Documentation time is logged as it is done. The fixes and scoring planned at 4 hours took 15 minutes with agents, and collecting the 1,000 listings added 6, so the log is past the 48-hour target. Every planned item is now done and logged.
 
 **After submission** (Dec 17, 2026, end of Fall B): the study continues in AI Entrepreneurship, Spring 2027, with the next steps in section 7.
 
