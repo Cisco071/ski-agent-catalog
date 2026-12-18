@@ -1,7 +1,7 @@
 # Request 3, with the connector
 
 - Date: 2026-12-17
-- Claude model: (not recorded yet)
+- Claude model: Claude Opus in claude.ai (reported by Francisco; exact version not recorded)
 - Setup: Ski catalog connector ON; asked at 12:03 pm in a shared chat (see protocol notes)
 - Request as sent: Skis for my kid, about 135 cm.
 - Follow-up questions Claude asked (and what you answered): none answered; Claude asked for details at the end

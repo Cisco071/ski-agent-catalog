@@ -1,7 +1,7 @@
 # Request 7, without the connector
 
 - Date: 2026-12-17
-- Claude model: (not recorded yet)
+- Claude model: Claude Opus in claude.ai (reported by Francisco; exact version not recorded)
 - Setup: Ski catalog connector OFF, web search ON; asked at 12:33 pm in a shared chat (see protocol notes)
 - Request as sent: Find me a boot for skiing, size 26
 - Follow-up questions Claude asked (and what you answered): none answered

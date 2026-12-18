@@ -1,7 +1,7 @@
 # Request 1, with the connector
 
 - Date: 2026-12-17
-- Claude model: (not recorded yet)
+- Claude model: Claude Opus in claude.ai (reported by Francisco; exact version not recorded)
 - Setup: Ski catalog connector ON; asked at 11:57 am in a shared chat (see protocol notes)
 - Request as sent: Find me used all-mountain skis around 160 cm, under $400.
 - Follow-up questions Claude asked (and what you answered): none answered; Claude asked for details at the end

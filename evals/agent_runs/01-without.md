@@ -1,7 +1,7 @@
 # Request 1, without the connector
 
 - Date: 2026-12-17
-- Claude model: (not recorded yet)
+- Claude model: Claude Opus in claude.ai (reported by Francisco; exact version not recorded)
 - Setup: Ski catalog connector OFF, web search ON; asked at 12:27 pm in a shared chat (see protocol notes)
 - Request as sent (with a stray "1." line first): Find me used all-mountain skis around 160 cm, under $400.
 - Follow-up questions Claude asked (and what you answered): none answered
